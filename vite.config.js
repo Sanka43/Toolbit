@@ -1,18 +1,20 @@
 import { defineConfig } from 'vite';
 import laravel from 'laravel-vite-plugin';
-import { bunny } from 'laravel-vite-plugin/fonts';
 import tailwindcss from '@tailwindcss/vite';
+
+// Global entries shared by every page.
+const globalEntries = ['resources/css/app.css', 'resources/js/app.js'];
+
+// Module entries (Phase 2): each tool module registers its own explicit
+// entries here, e.g. 'modules/WordCounter/Assets/js/word-counter.js'.
+// Never serve raw module source from public/.
+const moduleEntries = [];
 
 export default defineConfig({
     plugins: [
         laravel({
-            input: ['resources/css/app.css', 'resources/js/app.js'],
+            input: [...globalEntries, ...moduleEntries],
             refresh: true,
-            fonts: [
-                bunny('Instrument Sans', {
-                    weights: [400, 500, 600],
-                }),
-            ],
         }),
         tailwindcss(),
     ],
