@@ -3,7 +3,7 @@
 Read this file and `HANDOFF.md` first. Full spec: `docs/BLUEPRINT.md` (open only the section your brief names). Team/owners: `docs/TEAM.md`.
 
 ## Stack
-Laravel (PHP 8.2+), Blade, Tailwind, Alpine.js/vanilla JS, Vite, MySQL, Pest/PHPUnit, GitHub Actions, Nginx, Cloudflare.
+Laravel 13 (PHP 8.3+), Blade, Tailwind, Alpine.js/vanilla JS, Vite, MySQL, Pest/PHPUnit, GitHub Actions, Nginx, Cloudflare.
 
 ## Architecture (non-negotiable)
 - Each tool = independent module in `modules/<StudlyName>/` (module.json, routes/, Http/Controllers/, Services/, Views/, Assets/js|css, Content/*.md, Tests/). Namespace `Modules\<StudlyName>\` (PSR-4).
