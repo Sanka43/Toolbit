@@ -77,3 +77,12 @@ it('renders the ad slot when ads are enabled', function () {
     $this->blade('<x-ad-slot name="home-banner" />')->assertSee('data-ad-slot="home-banner"', false);
     $this->blade('<x-ad-slot name="unknown" />')->assertDontSee('data-ad-slot', false);
 });
+
+it('ignores array search queries', function () {
+    $this->get('/all-tools?q[]=x')->assertOk();
+});
+
+it('noindexes empty categories and avoids double brand in titles', function () {
+    $this->get('/text-tools')->assertSee('noindex, follow', false);
+    $this->get('/about')->assertSee('<title>About Toolbit</title>', false);
+});

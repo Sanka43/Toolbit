@@ -25,7 +25,8 @@ class SiteController extends Controller
 
     public function allTools(Request $request): View
     {
-        $q = trim((string) $request->query('q', ''));
+        $q = $request->query('q', '');
+        $q = is_string($q) ? trim($q) : '';
         $q = mb_substr($q, 0, 100);
 
         $tools = Tool::published()->with('category')

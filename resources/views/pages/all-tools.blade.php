@@ -16,7 +16,7 @@
             <div class="mt-10 flex flex-col items-start gap-2">
                 <x-icons.search class="size-8 text-ink-faint" />
                 @if ($q !== '')
-                    <p class="text-ink-muted">No tools match “{{ $q }}”.</p>
+                    <p class="break-words [overflow-wrap:anywhere] text-ink-muted">No tools match “{{ $q }}”.</p>
                 @else
                     <p class="text-ink-muted">The first tools are being built and tested. They will appear here once they work.</p>
                 @endif

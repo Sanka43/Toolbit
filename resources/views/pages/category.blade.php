@@ -2,6 +2,7 @@
     :title="($page['title'] ?? $category->name.' Tools').' | Toolbit'"
     :description="$page['description'] ?? $category->description ?? 'Free '.$category->name.' tools on Toolbit.'"
     :canonical="url('/'.$category->slug)"
+    :robots="$tools->isEmpty() ? 'noindex, follow' : null"
     :breadcrumbs="[['label' => 'Home', 'url' => url('/')], ['label' => $category->name]]">
     <div class="mx-auto max-w-6xl px-4 pb-4 sm:px-6 lg:px-8">
         <div class="mt-4 flex items-center gap-4">

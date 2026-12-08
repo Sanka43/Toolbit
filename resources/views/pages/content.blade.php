@@ -1,5 +1,5 @@
 <x-layouts.app
-    :title="$page['title'].' | Toolbit'"
+    :title="str_contains($page['title'], 'Toolbit') ? $page['title'] : $page['title'].' | Toolbit'"
     :description="$page['description']"
     :canonical="url('/'.$slug)"
     :breadcrumbs="[['label' => 'Home', 'url' => url('/')], ['label' => \Illuminate\Support\Str::of($page['title'])->before(' Toolbit')->trim()->value() ?: $page['title']]]">
