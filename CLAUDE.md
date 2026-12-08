@@ -6,11 +6,11 @@ Read this file and `HANDOFF.md` first. Full spec: `docs/BLUEPRINT.md` (open only
 Laravel 13 (PHP 8.3+), Blade, Tailwind, Alpine.js/vanilla JS, Vite, MySQL, Pest/PHPUnit, GitHub Actions, Nginx, Cloudflare.
 
 ## Architecture (non-negotiable, changed 2026-12-08)
-- Toolbit is a **catalogue**: tools are built and released in their own GitHub repos (`Sanka43/*`). No tool runs on toolbit.vip; no uploads, no tool processing.
+- Toolbit is a **catalogue**: tools are built and released in their own public GitHub repos, under any account or org (`owner/repo` in `tool.json`). Private repos are not supported. No tool runs on toolbit.vip; no uploads, no tool processing.
 - Each tool = data folder `tools/<slug>/` (`tool.json` + `index.md` + optional supporting `*.md` + `screenshots/`). No PHP per tool. Schema: `docs/tool-manifest.md` (Phase 2).
 - Shared code: `app/Core/` (ToolRegistry, ToolManifest, ReleaseResolver, SeoManager, ContentManager), `resources/views/{layouts,components,tools}`.
 - `tool.json` is data, never code. `tools:sync` validates it into the `tools` table; only `published` tools are public/sitemap.
-- Download button: latest-release asset URL (primary) → repo releases page (fallback). Links only to allow-listed GitHub hosts. GitHub API only server-side, cached; token only in server `.env`.
+- Download button: latest-release asset URL (primary) → repo releases page (fallback). Links only to allow-listed GitHub hosts (`github.com`, `objects.githubusercontent.com`, `release-assets.githubusercontent.com`) and must belong to the tool's declared repo. GitHub API only server-side, cached; token only in server `.env`.
 - Each tool may own its design via optional `resources/views/tools/<slug>.blade.php`; the default page is section-based. Never force one look that hides a tool's differences.
 - URLs are root-level: `/<tool-slug>`, `/<tool-slug>/how-to-install`. Never `/tools/...`. Tool routes register before the `/{category}` catch-all.
 - Screenshots go through the build/asset step; never serve raw source from `public/`.

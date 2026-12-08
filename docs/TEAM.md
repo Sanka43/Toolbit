@@ -37,13 +37,13 @@ Tools are built in their own GitHub repos; toolbit.vip only hosts their pages (B
 
 | # | Task | Owner | Done when |
 |---|---|---|---|
-| 2.1 | `docs/tool-manifest.md` (schema per BLUEPRINT §6) + `ToolManifest` validator (required fields, GitHub host allow-list) | Forge | Unit tests: valid, missing field, bad host, slug≠folder |
+| 2.1 | `docs/tool-manifest.md` (schema per BLUEPRINT §6) + `ToolManifest` validator (required fields, `owner/repo` any owner, GitHub host allow-list, link must match declared repo) | Forge | Unit tests: valid, missing field, bad host, link to other repo, slug≠folder |
 | 2.2 | Migration: tools table per §11 (drop `module_name`, add repo/download/version/platforms/…); `tools:sync` | Forge | Sync idempotent; invalid manifest fails with message |
 | 2.3 | ToolRegistry feeding homepage, categories, All Tools, search, related tools; tool routes before `/{category}` | Forge | Only published tools listed; category goes indexable when it has one |
 | 2.4 | Tool page section specs + download button, platform badges, screenshot gallery, release info | Iris | `docs/design/tool-page.md` approved by Atlas |
 | 2.5 | Default tool page + supporting pages + components; per-tool view override; screenshots via Vite; GA4 `download_clicked` | Pixel | 360px + desktop; button resolves asset → fallback |
 | 2.6 | `php artisan tool:create <slug>` scaffold (draft) | Forge | Generated folder passes sync |
-| 2.7 | First real tool: data + copy (index, how-to-install) from a Sanka43 repo | Quill (Forge fills tool.json) | Real screenshots, working download link |
+| 2.7 | First real tool: data + copy (index, how-to-install) from a real public tool repo (any owner) | Quill (Forge fills tool.json) | Real screenshots, working download link |
 | 2.8 | Staging deploy + `tools:sync` in deploy | Bolt | Staging serves the first tool page |
 | 2.9 | M2 review on the diff | Vera, Aegis | Signed off |
 

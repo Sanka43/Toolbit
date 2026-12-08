@@ -18,7 +18,7 @@ Clean root-level URLs: `/`, `/all-tools`, `/categories`, `/<category-slug>`, `/<
 
 ## 4. Categories & tools
 The 8 categories stay (text-tools, image-tools, pdf-tools, calculators, developer-tools, generators, network-tools, date-time-tools); more can be added if real tools need them.
-The tool list is whatever exists in Sanka's GitHub (`Sanka43`), not a fixed list of web utilities. A tool is published only when its repo is public, it has a working release (or a documented install from the repo), and its page content is written and checked. Empty categories stay noindex.
+The tool list is whatever public GitHub repos we list (any account or org; private repos are not supported because visitors cannot download from them), not a fixed list of web utilities. A tool is published only when its repo is public, it has a working release (or a documented install from the repo), and its page content is written and checked. Empty categories stay noindex.
 
 ## 5. Core architecture: content-driven tool catalogue (MOST IMPORTANT)
 Each tool = one data folder `tools/<slug>/` (no PHP per tool). The app reads it, validates it and renders the tool's pages. Global app handles nav, homepage, categories, tool pages, SEO, blog, sitemap, ads, release sync.
@@ -38,9 +38,9 @@ resources/views/tools/<slug>.blade.php              # optional per-tool design
 ```
 - `tool.json` example:
 ```json
-{"name":"Example Tool","slug":"example-tool","category":"developer-tools","status":"draft","repo":"https://github.com/Sanka43/example-tool","download":{"url":"https://github.com/Sanka43/example-tool/releases/latest/download/example-tool-win-x64.zip","fallback":"https://github.com/Sanka43/example-tool/releases/latest","auto":true,"asset_pattern":"*-win-x64.zip"},"version":"1.2.0","platforms":["windows","macos","linux"],"file_size":"14 MB","license":"MIT","screenshots":[{"file":"main.webp","alt":"Main window"}],"features":["..."],"featured":false}
+{"name":"Example Tool","slug":"example-tool","category":"developer-tools","status":"draft","repo":"some-owner/example-tool","download":{"url":"https://github.com/some-owner/example-tool/releases/latest/download/example-tool-win-x64.zip","fallback":"https://github.com/some-owner/example-tool/releases/latest","auto":true,"asset_pattern":"*-win-x64.zip"},"version":"1.2.0","platforms":["windows","macos","linux"],"file_size":"14 MB","license":"MIT","screenshots":[{"file":"main.webp","alt":"Main window"}],"features":["..."],"featured":false}
 ```
-- `php artisan tools:sync` validates every manifest (required fields, slug = folder, category exists, URLs must be `https://github.com/Sanka43/...` or `objects.githubusercontent.com`, status draft|published) and upserts the `tools` table. Invalid manifests fail CI and are skipped at runtime.
+- `php artisan tools:sync` validates every manifest (required fields, slug = folder, category exists, `repo` is `owner/repo` (any GitHub owner, validated against GitHub's name rules); every link must be `https://` on an allow-listed host (`github.com`, `objects.githubusercontent.com`, `release-assets.githubusercontent.com`) and `github.com` links must start with `https://github.com/<owner>/<repo>/` of that tool (case-insensitive); private repos are rejected when the API reports them (404/private), status draft|published) and upserts the `tools` table. Invalid manifests fail CI and are skipped at runtime.
 - `php artisan tool:create <slug>` scaffolds the folder with `status: draft`.
 
 ## 7. Tool URLs & supporting SEO pages
