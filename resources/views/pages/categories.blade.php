@@ -1,0 +1,12 @@
+<x-layouts.app
+    title="Tool Categories: Text, Image, PDF, Developer and More | Toolbit"
+    description="Browse Toolbit by category: text and writing, image, PDF, calculators, developer, generators, internet and network, and date and time tools."
+    :canonical="url('/categories')"
+    :breadcrumbs="[['label' => 'Home', 'url' => url('/')], ['label' => 'Categories']]">
+    <div class="mx-auto max-w-6xl px-4 pb-12 sm:px-6 lg:px-8">
+        <h1 class="mt-4 mb-6 text-[28px] leading-[34px] font-bold tracking-tight md:mb-8 md:text-4xl md:leading-[44px]">Categories</h1>
+        <div class="grid grid-cols-2 gap-4 md:grid-cols-4">
+            @foreach ($categories as $category)<x-category-card :category="$category" />@endforeach
+        </div>
+    </div>
+</x-layouts.app>
