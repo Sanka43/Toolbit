@@ -1,0 +1,186 @@
+name: Deploy
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  # secrets.* is not allowed in job-level `if`, so expose a flag from a tiny job.
+  gate:
+    runs-on: ubuntu-latest
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.head_branch == 'main')
+    outputs:
+      enabled: ${{ steps.check.outputs.enabled }}
+    steps:
+      - id: check
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+        run: |
+          if [ -n "$DEPLOY_HOST" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::DEPLOY_HOST secret not set - skipping deploy."
+          fi
+
+  deploy:
+    needs: gate
+    if: needs.gate.outputs.enabled == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: production
+    env:
+      DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+      DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+      DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+      DEPLOY_PORT: ${{ secrets.DEPLOY_PORT || '22' }}
+      DEPLOY_URL: ${{ secrets.DEPLOY_URL }}
+      DEPLOY_RELOAD_CMD: ${{ secrets.DEPLOY_RELOAD_CMD || 'sudo /usr/bin/systemctl reload php8.4-fpm' }}
+      KEEP_RELEASES: '5'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+      - name: Release id
+        id: rel
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, intl, pdo_mysql, gd, zip, bcmath, fileinfo
+          coverage: none
+          tools: composer:v2
+
+      - name: Composer install (prod)
+        run: composer install --no-dev --no-interaction --prefer-dist --no-progress --optimize-autoloader
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Build assets
+        run: |
+          npm ci
+          npm run build
+
+      - name: Setup SSH
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 644 ~/.ssh/known_hosts
+          cat > ~/.ssh/config <<CFG
+          Host deploy
+            HostName $DEPLOY_HOST
+            User $DEPLOY_USER
+            Port $DEPLOY_PORT
+            IdentityFile ~/.ssh/deploy_key
+            IdentitiesOnly yes
+            StrictHostKeyChecking yes
+          CFG
+
+      - name: Upload release
+        env:
+          SHA: ${{ steps.rel.outputs.sha }}
+        run: |
+          ssh deploy "mkdir -p '$DEPLOY_PATH/releases/$SHA' '$DEPLOY_PATH/shared/storage'"
+          rsync -az --delete \
+            --exclude='.git' --exclude='.github' --exclude='node_modules' \
+            --exclude='.env' --exclude='storage' --exclude='tests' \
+            --exclude='public/hot' \
+            ./ "deploy:$DEPLOY_PATH/releases/$SHA/"
+
+      - name: Activate release
+        env:
+          SHA: ${{ steps.rel.outputs.sha }}
+        run: |
+          ssh deploy bash -s -- "$DEPLOY_PATH" "$SHA" "$KEEP_RELEASES" <<'REMOTE'
+          set -euo pipefail
+          BASE="$1"; SHA="$2"; KEEP="$3"
+          REL="$BASE/releases/$SHA"
+          test -f "$BASE/shared/.env" || { echo "Missing $BASE/shared/.env"; exit 1; }
+          # seed shared storage skeleton on first deploy
+          mkdir -p "$BASE/shared/storage"/{app/public,framework/{cache/data,sessions,views},logs}
+          ln -sfn "$BASE/shared/.env" "$REL/.env"
+          rm -rf "$REL/storage"
+          ln -sfn "$BASE/shared/storage" "$REL/storage"
+          mkdir -p "$REL/bootstrap/cache"
+          cd "$REL"
+          php artisan storage:link --force >/dev/null 2>&1 || true
+          php artisan migrate --force
+          php artisan config:cache
+          php artisan route:cache
+          php artisan view:cache
+          # remember previous release for rollback
+          if [ -L "$BASE/current" ]; then readlink -f "$BASE/current" > "$BASE/.previous_release"; fi
+          # atomic switch
+          ln -sfn "$REL" "$BASE/current.tmp"
+          mv -Tf "$BASE/current.tmp" "$BASE/current"
+          REMOTE
+
+      - name: Reload PHP-FPM
+        run: ssh deploy "$DEPLOY_RELOAD_CMD"
+
+      - name: Health check
+        id: health
+        run: |
+          for i in 1 2 3 4 5 6; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 "$DEPLOY_URL" || true)
+            echo "Attempt $i: HTTP $code"
+            if [ "$code" -ge 200 ] && [ "$code" -lt 400 ]; then exit 0; fi
+            sleep 5
+          done
+          echo "::error::Health check failed for $DEPLOY_URL"
+          exit 1
+
+      - name: Rollback on failed health check
+        if: failure() && steps.health.outcome == 'failure'
+        run: |
+          ssh deploy bash -s -- "$DEPLOY_PATH" <<'REMOTE'
+          set -euo pipefail
+          BASE="$1"
+          PREV=$(cat "$BASE/.previous_release" 2>/dev/null || true)
+          if [ -n "$PREV" ] && [ -d "$PREV" ]; then
+            ln -sfn "$PREV" "$BASE/current.tmp"
+            mv -Tf "$BASE/current.tmp" "$BASE/current"
+            echo "Rolled back to $PREV"
+          else
+            echo "No previous release to roll back to"
+          fi
+          REMOTE
+          ssh deploy "$DEPLOY_RELOAD_CMD"
+
+      - name: Prune old releases
+        if: success()
+        run: |
+          ssh deploy bash -s -- "$DEPLOY_PATH" "$KEEP_RELEASES" <<'REMOTE'
+          set -euo pipefail
+          cd "$1/releases"
+          CUR=$(basename "$(readlink -f "$1/current")")
+          ls -1t | grep -vx "$CUR" | tail -n +"$2" | xargs -r rm -rf
+          REMOTE
+
+      - name: Cleanup SSH key
+        if: always()
+        run: rm -f ~/.ssh/deploy_key
