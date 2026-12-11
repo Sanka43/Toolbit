@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\SiteController;
+use App\Http\Controllers\ToolController;
 use Illuminate\Support\Facades\Route;
 
 Route::controller(SiteController::class)->group(function () {
@@ -12,10 +13,11 @@ Route::controller(SiteController::class)->group(function () {
     foreach (['about', 'contact', 'privacy'] as $slug) {
         Route::get("/{$slug}", 'page')->defaults('slug', $slug)->name("pages.{$slug}");
     }
+});
 
-    // Category pages: root-level, must stay last. Unknown slugs 404 in the controller
-    // (only published categories from the DB resolve).
-    Route::get('/{category}', 'category')
-        ->where('category', '[a-z0-9]+(?:-[a-z0-9]+)*')
-        ->name('categories.show');
+// Root-level tool and category pages: must stay last. Tool pages resolve first; an unknown slug falls
+// through to a published category, otherwise 404. Tool slugs can't equal a category (tools:sync).
+Route::controller(ToolController::class)->where(['slug' => '[a-z0-9]+(?:-[a-z0-9]+)*', 'page' => '[a-z0-9]+(?:-[a-z0-9]+)*'])->group(function () {
+    Route::get('/{slug}/{page}', 'page')->name('tools.page');
+    Route::get('/{slug}', 'show')->name('tools.show');
 });

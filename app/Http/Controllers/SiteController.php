@@ -3,22 +3,22 @@
 namespace App\Http\Controllers;
 
 use App\Core\ContentManager;
+use App\Core\ToolRegistry;
 use App\Models\BlogPost;
 use App\Models\Category;
-use App\Models\Tool;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class SiteController extends Controller
 {
-    public function __construct(private ContentManager $content) {}
+    public function __construct(private ContentManager $content, private ToolRegistry $tools) {}
 
     public function home(): View
     {
         return view('pages.home', [
             'categories' => $this->publishedCategories(),
-            'popularTools' => Tool::published()->with('category')->where('is_featured', true)->orderBy('sort_order')->limit(6)->get(),
-            'recentTools' => Tool::published()->with('category')->latest()->limit(6)->get(),
+            'popularTools' => $this->tools->featured(6),
+            'recentTools' => $this->tools->recent(6),
             'posts' => BlogPost::published()->latest('published_at')->limit(3)->get(),
         ]);
     }
@@ -29,16 +29,12 @@ class SiteController extends Controller
         $q = is_string($q) ? trim($q) : '';
         $q = mb_substr($q, 0, 100);
 
-        $tools = Tool::published()->with('category')
-            ->when($q !== '', fn ($query) => $query->where(fn ($w) => $w
-                ->where('name', 'like', '%'.addcslashes($q, '%_\\').'%')
-                ->orWhere('description', 'like', '%'.addcslashes($q, '%_\\').'%')))
-            ->orderBy('name')->get();
+        $tools = $q === '' ? $this->tools->all() : $this->tools->search($q);
 
         return view('pages.all-tools', [
             'q' => $q,
             'tools' => $tools,
-            'hasTools' => Tool::published()->exists(),
+            'hasTools' => $this->tools->hasPublished(),
         ]);
     }
 
@@ -55,7 +51,7 @@ class SiteController extends Controller
         return view('pages.category', [
             'category' => $category,
             'page' => $page,
-            'tools' => $category->tools()->published()->orderBy('sort_order')->orderBy('name')->get(),
+            'tools' => $this->tools->inCategory($category),
             'otherCategories' => $this->publishedCategories()->where('id', '!=', $category->id),
         ]);
     }

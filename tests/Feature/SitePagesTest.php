@@ -50,7 +50,7 @@ it('hides homepage tool sections when there are no published tools', function ()
 
 it('shows published tools on the homepage and search', function () {
     Tool::create([
-        'name' => 'Word Counter', 'slug' => 'word-counter', 'module_name' => 'WordCounter',
+        'name' => 'Word Counter', 'slug' => 'word-counter',
         'category_id' => Category::where('slug', 'text-tools')->value('id'),
         'status' => 'published', 'is_featured' => true,
     ]);
@@ -63,7 +63,7 @@ it('shows published tools on the homepage and search', function () {
 it('renders no ad slot when ads are disabled', function () {
     config(['ads.enabled' => false]);
     Tool::create([
-        'name' => 'Word Counter', 'slug' => 'word-counter', 'module_name' => 'WordCounter',
+        'name' => 'Word Counter', 'slug' => 'word-counter',
         'category_id' => Category::where('slug', 'text-tools')->value('id'),
         'status' => 'published', 'is_featured' => true,
     ]);
