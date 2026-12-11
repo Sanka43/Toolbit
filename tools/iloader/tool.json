@@ -2,7 +2,7 @@
     "name": "iloader",
     "slug": "iloader",
     "category": "developer-tools",
-    "status": "draft",
+    "status": "published",
     "repo": "nab138/iloader",
     "description": "Free, open-source desktop sideloader for installing apps such as SideStore on an iPhone or iPad with your Apple ID, on Windows, macOS and Linux.",
     "homepage": "https://iloader.app",
