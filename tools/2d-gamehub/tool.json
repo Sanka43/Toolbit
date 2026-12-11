@@ -35,6 +35,49 @@
             "size_bytes": 6983192
         }
     ],
-    "platforms": ["windows", "android", "linux", "web"],
-    "featured": true
+    "platforms": [
+        "windows",
+        "android",
+        "linux",
+        "web"
+    ],
+    "featured": true,
+    "features": [
+        "Tap Away: Arrow Game: clear the board by tapping arrows that have a free path out.",
+        "Gravity Shift: invert gravity to get through black-and-white rooms.",
+        "Color Switch: hop the ball through the part of each obstacle that matches its colour.",
+        "Tetris: falling blocks with wall kicks, a hold slot and a next-piece preview.",
+        "Bricks Ball Crusher: aim a stream of balls to break numbered bricks.",
+        "Ludo: the classic board game, locally or against computer opponents."
+    ],
+    "screenshots": [
+        {
+            "file": "gamehub-main.jpg",
+            "alt": "GameHub Arcade Library screen showing cards for all six games"
+        },
+        {
+            "file": "gamehub-tap-away.jpg",
+            "alt": "Tap Away: Arrow Game puzzle board"
+        },
+        {
+            "file": "gamehub-gravity.jpg",
+            "alt": "Gravity Shift black-and-white platform room"
+        },
+        {
+            "file": "gamehub-color-switch.jpg",
+            "alt": "Color Switch ball approaching a multi-coloured obstacle"
+        },
+        {
+            "file": "gamehub-tetris.jpg",
+            "alt": "Tetris game in progress with hold and next-piece panels"
+        },
+        {
+            "file": "gamehub-bricks.jpg",
+            "alt": "Bricks Ball Crusher with numbered bricks and a ball stream"
+        },
+        {
+            "file": "gamehub-ludo.jpg",
+            "alt": "Ludo board with coloured pawns"
+        }
+    ]
 }
