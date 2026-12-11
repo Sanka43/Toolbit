@@ -1,5 +1,6 @@
 <?php
 
+use App\Core\StructuredData;
 use App\Core\ToolRegistry;
 use App\Models\Category;
 use App\Models\Tool;
@@ -99,4 +100,26 @@ it('shows the GitHub fallback when a tool has no downloads', function () {
     makeTool('bare-tool', 'games');
 
     $this->get('/bare-tool')->assertOk()->assertSee('View on GitHub')->assertDontSee('Latest release');
+});
+
+it('emits SoftwareApplication and FAQ JSON-LD without ratings', function () {
+    $this->artisan('tools:sync')->assertSuccessful();
+    $html = $this->get('/iloader')->assertOk()->getContent();
+    preg_match_all('#<script type="application/ld\+json">(.*?)</script>#s', $html, $m);
+    $types = collect($m[1])->map(fn ($j) => json_decode($j, true))->keyBy('@type');
+    expect($types)->toHaveKeys(['SoftwareApplication', 'FAQPage', 'BreadcrumbList']);
+    $app = $types['SoftwareApplication'];
+    expect($app['name'])->toBe('iloader')
+        ->and($app['url'])->toBe(url('/iloader'))
+        ->and($app['operatingSystem'])->toBe('Windows, macOS, Linux')
+        ->and($app['downloadUrl'])->toHaveCount(3)
+        ->and($app)->not->toHaveKeys(['aggregateRating', 'review', 'offers']);
+    expect($html)->not->toContain('aggregateRating');
+    expect($types['FAQPage']['mainEntity'][0]['name'])->toBe('Is iloader free?');
+});
+
+it('escapes HTML inside JSON-LD', function () {
+    $json = StructuredData::encode(['name' => '</script><script>alert(1)</script>']);
+    expect($json)->not->toContain('</script>');
+    expect($json)->toContain('\u003C/script\u003E');
 });
