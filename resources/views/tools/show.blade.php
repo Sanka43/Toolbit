@@ -41,10 +41,20 @@
     :description="$page['description'] ?? $tool->description"
     :canonical="url('/'.$tool->slug)"
     :breadcrumbs="[['label' => 'Home', 'url' => url('/')], ['label' => $tool->category->name, 'url' => url('/'.$tool->category->slug)], ['label' => $tool->name]]">
+    @php
+        $sd = app(\App\Core\StructuredData::class);
+        $faq = isset($page['html']) ? $sd->faqPage($page['html']) : null;
+    @endphp
+    <x-slot:head>
+        <script type="application/ld+json">{!! \App\Core\StructuredData::encode($sd->softwareApplication($tool, url('/'.$tool->slug))) !!}</script>
+        @if ($faq)
+            <script type="application/ld+json">{!! \App\Core\StructuredData::encode($faq) !!}</script>
+        @endif
+    </x-slot:head>
 
     {{-- 1. Hero --}}
     <section class="mt-4 border-y border-line bg-bg-subtle py-10 md:py-14">
-        <div class="mx-auto grid max-w-6xl items-start gap-8 px-4 sm:px-6 lg:grid-cols-[1fr_380px] lg:gap-10 lg:px-8">
+        <div class="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] items-start gap-8 px-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-10 lg:px-8">
             <div class="min-w-0">
                 <span class="grid size-16 place-items-center rounded-xl bg-primary-soft text-primary">
                     <x-dynamic-component :component="$tool->category->iconComponent()" class="size-8" />
