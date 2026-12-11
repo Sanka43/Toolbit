@@ -16,7 +16,7 @@ GameHub, also called MAZE ARCADE, is a collection of six 2D arcade, puzzle and b
 - **Bricks Ball Crusher.** Aim a stream of balls to break numbered bricks, with multi-ball combos and power-ups.
 - **Ludo.** The turn-based board game, playable locally or against computer opponents.
 
-## Features
+## What else is included
 
 - One library screen for all six games, with search by name.
 - An automatic graphics profile (AUTO) that adjusts particle effects, glow and frame pacing to suit your device.
