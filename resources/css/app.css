@@ -104,3 +104,59 @@
         line-height: 1.75rem;
     }
 }
+
+/* Numbered install steps (tool-page spec §7) */
+.install-steps ol {
+    list-style: none;
+    padding-left: 0;
+    counter-reset: step;
+}
+.install-steps ol > li {
+    position: relative;
+    padding-left: 2.75rem;
+    min-height: 1.75rem;
+    counter-increment: step;
+}
+.install-steps ol > li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 9999px;
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+.prose-content pre {
+    overflow-x: auto;
+    border-radius: 0.375rem;
+    background: var(--color-bg-subtle);
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    margin-bottom: 1rem;
+}
+.prose-content :not(pre) > code {
+    border-radius: 0.25rem;
+    background: var(--color-bg-subtle);
+    padding: 0.1em 0.3em;
+    overflow-wrap: anywhere;
+}
+.prose-content table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    margin-bottom: 1rem;
+    font-size: 0.875rem;
+    border-collapse: collapse;
+}
+.prose-content th,
+.prose-content td {
+    border: 1px solid var(--color-line);
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+}
