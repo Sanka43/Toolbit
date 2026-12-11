@@ -20,7 +20,12 @@ class ContentManager
             return null;
         }
 
-        $file = base_path("content/{$path}.md");
+        return $this->fromFile(base_path("content/{$path}.md"));
+    }
+
+    /** @return array{title: string, description: string, html: string}|null */
+    public function fromFile(string $file): ?array
+    {
         if (! is_file($file)) {
             return null;
         }
