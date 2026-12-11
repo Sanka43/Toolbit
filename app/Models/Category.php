@@ -37,6 +37,7 @@ class Category extends Model
             'generators' => 'icons.sparkles',
             'network-tools' => 'icons.globe',
             'date-time-tools' => 'icons.clock',
+            'games' => 'icons.gamepad',
             'games' => 'icons.sparkles',
             default => 'icons.logo',
         };
