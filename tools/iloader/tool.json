@@ -1,0 +1,23 @@
+{
+    "name": "iloader",
+    "slug": "iloader",
+    "category": "developer-tools",
+    "status": "draft",
+    "repo": "nab138/iloader",
+    "description": "Free, open-source desktop sideloader for installing apps such as SideStore on an iPhone or iPad with your Apple ID, on Windows, macOS and Linux.",
+    "homepage": "https://iloader.app",
+    "version": "v2.4.3",
+    "released_at": "2026-11-29T22:17:37Z",
+    "license": "MIT",
+    "download": {
+        "url": "https://github.com/nab138/iloader/releases/download/v2.4.3/iloader-windows-x64.exe",
+        "fallback": "https://github.com/nab138/iloader/releases"
+    },
+    "downloads": [
+        {"platform": "windows", "label": "Windows installer (.exe, x64)", "file": "iloader-windows-x64.exe", "url": "https://github.com/nab138/iloader/releases/download/v2.4.3/iloader-windows-x64.exe", "size_bytes": 6048920},
+        {"platform": "macos", "label": "macOS disk image (.dmg, Universal)", "file": "iloader-darwin-universal.dmg", "url": "https://github.com/nab138/iloader/releases/download/v2.4.3/iloader-darwin-universal.dmg", "size_bytes": 18705818},
+        {"platform": "linux", "label": "Linux AppImage (x86_64)", "file": "iloader-linux-amd64.AppImage", "url": "https://github.com/nab138/iloader/releases/download/v2.4.3/iloader-linux-amd64.AppImage", "size_bytes": 88566264}
+    ],
+    "platforms": ["windows", "macos", "linux"],
+    "featured": false
+}
