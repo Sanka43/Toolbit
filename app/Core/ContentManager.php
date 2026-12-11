@@ -4,6 +4,7 @@ namespace App\Core;
 
 use League\CommonMark\Environment\Environment;
 use League\CommonMark\Extension\CommonMark\CommonMarkCoreExtension;
+use League\CommonMark\Extension\ExternalLink\ExternalLinkExtension;
 use League\CommonMark\Extension\GithubFlavoredMarkdownExtension;
 use League\CommonMark\MarkdownConverter;
 
@@ -21,6 +22,21 @@ class ContentManager
         }
 
         return $this->fromFile(base_path("content/{$path}.md"));
+    }
+
+    /** Render untrusted Markdown (e.g. GitHub release notes): raw HTML escaped, external links nofollow/noopener. */
+    public function untrusted(string $markdown): string
+    {
+        $environment = new Environment([
+            'html_input' => 'escape',
+            'allow_unsafe_links' => false,
+            'external_link' => ['internal_hosts' => ['toolbit.vip'], 'nofollow' => 'external', 'noopener' => 'external', 'noreferrer' => ''],
+        ]);
+        $environment->addExtension(new CommonMarkCoreExtension);
+        $environment->addExtension(new GithubFlavoredMarkdownExtension);
+        $environment->addExtension(new ExternalLinkExtension);
+
+        return (string) (new MarkdownConverter($environment))->convert($markdown);
     }
 
     /** @return array{title: string, description: string, html: string}|null */
