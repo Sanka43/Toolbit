@@ -48,3 +48,7 @@ No download counts, ratings or reviews. Versions, sizes and platforms come from 
 
 - `php artisan tool:create <slug> [--category=] [--repo=owner/repo]` scaffolds a `draft` folder that passes sync.
 - `php artisan tools:sync` validates every folder and upserts `tools`; it is idempotent. Tools whose folder is gone are set to `draft`.
+
+## Web versions
+
+A web/online version is not a download. Put its address in `homepage` (any `https://` host) and add `"web"` to `platforms`; never put a non-GitHub URL in `downloads`. This keeps the download host allow-list strict.

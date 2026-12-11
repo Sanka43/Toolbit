@@ -16,6 +16,9 @@ class ToolManifest
 
     public const STATUSES = ['draft', 'published'];
 
+    /** Root-level site paths a tool slug may not take. */
+    public const RESERVED = ['all-tools', 'categories', 'blog', 'about', 'contact', 'privacy', 'search', 'sitemap', 'build', 'storage', 'up'];
+
     private const SLUG = '/^[a-z0-9]+(?:-[a-z0-9]+)*$/';
 
     /** GitHub owner: 1-39 alnum/hyphen, no leading/trailing hyphen. Repo: 1-100 of [A-Za-z0-9._-], not "." or "..". */
@@ -79,6 +82,9 @@ class ToolManifest
         }
         if ($categories !== null && ! in_array($m['category'], $categories, true)) {
             $e[] = "category \"{$m['category']}\" does not exist";
+        }
+        if (in_array($m['slug'], [...($categories ?? []), ...self::RESERVED], true)) {
+            $e[] = "slug \"{$m['slug']}\" is reserved (category or site page)";
         }
         if (mb_strlen($m['name']) > 100 || mb_strlen($m['description']) > 300) {
             $e[] = 'name max 100 and description max 300 characters';
