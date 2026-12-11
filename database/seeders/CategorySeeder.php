@@ -18,6 +18,7 @@ class CategorySeeder extends Seeder
             'generators' => 'Generators',
             'network-tools' => 'Internet & Network',
             'date-time-tools' => 'Date & Time',
+            'games' => 'Games',
         ];
 
         $order = 0;

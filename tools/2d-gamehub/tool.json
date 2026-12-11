@@ -1,0 +1,40 @@
+{
+    "name": "2D GameHub",
+    "slug": "2d-gamehub",
+    "category": "games",
+    "status": "published",
+    "repo": "rajpoot-8047/2D-GameHub",
+    "description": "Six 2D arcade and puzzle games in one free app (Tap Away, Gravity Shift, Color Switch, Tetris, Bricks Ball and Ludo) for Windows, Android, Linux and the web.",
+    "homepage": "https://2dgamehub.netlify.app/",
+    "version": "v7.8.1",
+    "released_at": "2026-11-26T19:59:18Z",
+    "download": {
+        "url": "https://github.com/rajpoot-8047/2D-GameHub/releases/download/v7.8.1/GameHub-Setup-7.8.1.exe",
+        "fallback": "https://github.com/rajpoot-8047/2D-GameHub/releases/latest"
+    },
+    "downloads": [
+        {
+            "platform": "windows",
+            "label": "Windows installer (.exe)",
+            "file": "GameHub-Setup-7.8.1.exe",
+            "url": "https://github.com/rajpoot-8047/2D-GameHub/releases/download/v7.8.1/GameHub-Setup-7.8.1.exe",
+            "size_bytes": 81748318
+        },
+        {
+            "platform": "android",
+            "label": "Android app (.apk)",
+            "file": "GameHub-v7.8.1-release.apk",
+            "url": "https://github.com/rajpoot-8047/2D-GameHub/releases/download/v7.8.1/GameHub-v7.8.1-release.apk",
+            "size_bytes": 10466024
+        },
+        {
+            "platform": "linux",
+            "label": "Linux package (.deb)",
+            "file": "gamehub_7.8.1_all.deb",
+            "url": "https://github.com/rajpoot-8047/2D-GameHub/releases/download/v7.8.1/gamehub_7.8.1_all.deb",
+            "size_bytes": 6983192
+        }
+    ],
+    "platforms": ["windows", "android", "linux", "web"],
+    "featured": true
+}

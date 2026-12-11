@@ -10,9 +10,9 @@ it('seeds the 8 categories idempotently', function () {
     $this->seed(CategorySeeder::class);
     $this->seed(CategorySeeder::class);
 
-    expect(Category::count())->toBe(8)
+    expect(Category::count())->toBe(9)
         ->and(Category::orderBy('sort_order')->pluck('slug')->all())->toBe([
             'text-tools', 'image-tools', 'pdf-tools', 'calculators',
-            'developer-tools', 'generators', 'network-tools', 'date-time-tools',
+            'developer-tools', 'generators', 'network-tools', 'date-time-tools', 'games',
         ]);
 });
