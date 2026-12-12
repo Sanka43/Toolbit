@@ -1,0 +1,41 @@
+{
+    "name": "Syncthing",
+    "slug": "syncthing",
+    "category": "network-tools",
+    "status": "published",
+    "repo": "syncthing/syncthing",
+    "description": "Open-source continuous file synchronisation between your own devices, peer to peer and encrypted, with no cloud in between.",
+    "homepage": "https://syncthing.net",
+    "version": "v2.2.0",
+    "license": "MPL-2.0",
+    "download": {
+        "url": "https://github.com/syncthing/syncthing/releases/download/v2.2.0/syncthing-windows-amd64-v2.2.0.zip",
+        "fallback": "https://github.com/syncthing/syncthing/releases"
+    },
+    "downloads": [
+        {
+            "platform": "windows",
+            "label": "Windows 64-bit (.zip)",
+            "file": "syncthing-windows-amd64-v2.2.0.zip",
+            "url": "https://github.com/syncthing/syncthing/releases/download/v2.2.0/syncthing-windows-amd64-v2.2.0.zip"
+        },
+        {
+            "platform": "macos",
+            "label": "macOS Universal (.zip)",
+            "file": "syncthing-macos-universal-v2.2.0.zip",
+            "url": "https://github.com/syncthing/syncthing/releases/download/v2.2.0/syncthing-macos-universal-v2.2.0.zip"
+        },
+        {
+            "platform": "linux",
+            "label": "Linux amd64 (.tar.gz)",
+            "file": "syncthing-linux-amd64-v2.2.0.tar.gz",
+            "url": "https://github.com/syncthing/syncthing/releases/download/v2.2.0/syncthing-linux-amd64-v2.2.0.tar.gz"
+        }
+    ],
+    "platforms": [
+        "windows",
+        "macos",
+        "linux"
+    ],
+    "featured": false
+}

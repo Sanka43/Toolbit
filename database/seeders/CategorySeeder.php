@@ -19,6 +19,8 @@ class CategorySeeder extends Seeder
             'network-tools' => 'Internet & Network',
             'date-time-tools' => 'Date & Time',
             'games' => 'Games',
+            'mobile-tools' => 'Phone & Mobile',
+            'system-utilities' => 'System & Utilities',
         ];
 
         $order = 0;

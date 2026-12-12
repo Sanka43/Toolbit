@@ -123,3 +123,28 @@ it('escapes HTML inside JSON-LD', function () {
     expect($json)->not->toContain('</script>');
     expect($json)->toContain('\u003C/script\u003E');
 });
+
+it('serves every published tool folder with its install page and real downloads', function () {
+    $this->artisan('tools:sync')->assertSuccessful();
+
+    foreach (glob(base_path('tools/*/tool.json')) as $file) {
+        $m = json_decode(file_get_contents($file), true);
+        if ($m['status'] !== 'published') {
+            continue;
+        }
+        $slug = $m['slug'];
+        expect(is_file(dirname($file).'/index.md'))->toBeTrue("{$slug} has no index.md");
+        $html = $this->get("/{$slug}")->assertOk()->getContent();
+        foreach ($m['downloads'] ?? [] as $d) {
+            expect($html)->toContain(e($d['url']));
+        }
+        if (is_file(dirname($file).'/how-to-install.md')) {
+            $this->get("/{$slug}/how-to-install")->assertOk();
+        }
+    }
+});
+
+it('marks the archived impactor project as archived', function () {
+    $this->artisan('tools:sync')->assertSuccessful();
+    $this->get('/impactor')->assertOk()->assertSee('Archived project');
+});

@@ -1,0 +1,34 @@
+{
+    "name": "Ventoy",
+    "slug": "ventoy",
+    "category": "system-utilities",
+    "status": "published",
+    "repo": "ventoy/Ventoy",
+    "description": "Open-source tool that makes a bootable USB drive you can fill with ISO files and boot any of them from a menu, without reformatting each time.",
+    "homepage": "https://www.ventoy.net",
+    "version": "v1.1.19",
+    "license": "GPL-3.0",
+    "download": {
+        "url": "https://github.com/ventoy/Ventoy/releases/download/v1.1.19/ventoy-1.1.19-windows.zip",
+        "fallback": "https://github.com/ventoy/Ventoy/releases"
+    },
+    "downloads": [
+        {
+            "platform": "windows",
+            "label": "Windows (.zip)",
+            "file": "ventoy-1.1.19-windows.zip",
+            "url": "https://github.com/ventoy/Ventoy/releases/download/v1.1.19/ventoy-1.1.19-windows.zip"
+        },
+        {
+            "platform": "linux",
+            "label": "Linux (.tar.gz)",
+            "file": "ventoy-1.1.19-linux.tar.gz",
+            "url": "https://github.com/ventoy/Ventoy/releases/download/v1.1.19/ventoy-1.1.19-linux.tar.gz"
+        }
+    ],
+    "platforms": [
+        "windows",
+        "linux"
+    ],
+    "featured": false
+}

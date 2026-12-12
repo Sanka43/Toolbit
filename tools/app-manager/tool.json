@@ -1,0 +1,28 @@
+{
+    "name": "App Manager",
+    "slug": "app-manager",
+    "category": "mobile-tools",
+    "status": "published",
+    "repo": "MuntashirAkon/AppManager",
+    "description": "Free, open-source package manager and viewer for Android: inspect app components, permissions and trackers, back up apps, and more.",
+    "homepage": "https://muntashir.dev/AppManager/",
+    "version": "v4.1.1",
+    "released_at": "2026-09-04T11:52:33Z",
+    "download": {
+        "url": "https://github.com/MuntashirAkon/AppManager/releases/download/v4.1.1/AppManager_v4.1.1.apk",
+        "fallback": "https://github.com/MuntashirAkon/AppManager/releases"
+    },
+    "downloads": [
+        {
+            "platform": "android",
+            "label": "Android app (.apk)",
+            "file": "AppManager_v4.1.1.apk",
+            "url": "https://github.com/MuntashirAkon/AppManager/releases/download/v4.1.1/AppManager_v4.1.1.apk",
+            "size_bytes": 28270163
+        }
+    ],
+    "platforms": [
+        "android"
+    ],
+    "featured": false
+}

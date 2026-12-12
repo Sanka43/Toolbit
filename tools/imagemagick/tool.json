@@ -1,0 +1,40 @@
+{
+    "name": "ImageMagick",
+    "slug": "imagemagick",
+    "category": "image-tools",
+    "status": "published",
+    "repo": "ImageMagick/ImageMagick",
+    "description": "Free, open-source software suite for creating, editing, converting and displaying images in more than 200 formats, from the command line.",
+    "homepage": "https://imagemagick.org",
+    "version": "7.1.2-37",
+    "download": {
+        "url": "https://github.com/ImageMagick/ImageMagick/releases/download/7.1.2-37/ImageMagick-7.1.2-37-portable-Q16-x64.7z",
+        "fallback": "https://github.com/ImageMagick/ImageMagick/releases"
+    },
+    "downloads": [
+        {
+            "platform": "windows",
+            "label": "Windows portable (.7z, x64)",
+            "file": "ImageMagick-7.1.2-37-portable-Q16-x64.7z",
+            "url": "https://github.com/ImageMagick/ImageMagick/releases/download/7.1.2-37/ImageMagick-7.1.2-37-portable-Q16-x64.7z"
+        },
+        {
+            "platform": "macos",
+            "label": "macOS portable (.tar.xz, Apple silicon)",
+            "file": "ImageMagick-7.1.2-37-portable-Q16-macos-arm64.tar.xz",
+            "url": "https://github.com/ImageMagick/ImageMagick/releases/download/7.1.2-37/ImageMagick-7.1.2-37-portable-Q16-macos-arm64.tar.xz"
+        },
+        {
+            "platform": "linux",
+            "label": "Linux portable (.tar.xz, x64)",
+            "file": "ImageMagick-7.1.2-37-portable-Q16-linux-x64.tar.xz",
+            "url": "https://github.com/ImageMagick/ImageMagick/releases/download/7.1.2-37/ImageMagick-7.1.2-37-portable-Q16-linux-x64.tar.xz"
+        }
+    ],
+    "platforms": [
+        "windows",
+        "macos",
+        "linux"
+    ],
+    "featured": false
+}

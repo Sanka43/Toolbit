@@ -1,0 +1,27 @@
+{
+    "name": "ExeBundle",
+    "slug": "exebundle",
+    "category": "system-utilities",
+    "status": "published",
+    "repo": "fmuecke/ExeBundle",
+    "description": "Windows tool that packs an application and its files into one self-contained portable executable, with no installer or MSI.",
+    "version": "v0.94",
+    "released_at": "2026-01-18T15:51:17Z",
+    "download": {
+        "url": "https://github.com/fmuecke/ExeBundle/releases/download/v0.94/ExeBundle.exe",
+        "fallback": "https://github.com/fmuecke/ExeBundle/releases"
+    },
+    "downloads": [
+        {
+            "platform": "windows",
+            "label": "Windows app (.exe)",
+            "file": "ExeBundle.exe",
+            "url": "https://github.com/fmuecke/ExeBundle/releases/download/v0.94/ExeBundle.exe",
+            "size_bytes": 2679808
+        }
+    ],
+    "platforms": [
+        "windows"
+    ],
+    "featured": false
+}

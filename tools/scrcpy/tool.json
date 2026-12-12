@@ -1,0 +1,44 @@
+{
+    "name": "scrcpy",
+    "slug": "scrcpy",
+    "category": "mobile-tools",
+    "status": "published",
+    "repo": "Genymobile/scrcpy",
+    "description": "Free, open-source app that mirrors and controls an Android device from Windows, macOS or Linux over USB or Wi-Fi, with no app on the phone.",
+    "version": "v5.1",
+    "released_at": "2026-12-11T23:53:47Z",
+    "license": "Apache-2.0",
+    "download": {
+        "url": "https://github.com/Genymobile/scrcpy/releases/download/v5.1/scrcpy-win64-v5.1.zip",
+        "fallback": "https://github.com/Genymobile/scrcpy/releases"
+    },
+    "downloads": [
+        {
+            "platform": "windows",
+            "label": "Windows 64-bit (.zip)",
+            "file": "scrcpy-win64-v5.1.zip",
+            "url": "https://github.com/Genymobile/scrcpy/releases/download/v5.1/scrcpy-win64-v5.1.zip",
+            "size_bytes": 11573911
+        },
+        {
+            "platform": "macos",
+            "label": "macOS Apple silicon (.tar.gz)",
+            "file": "scrcpy-macos-aarch64-v5.1.tar.gz",
+            "url": "https://github.com/Genymobile/scrcpy/releases/download/v5.1/scrcpy-macos-aarch64-v5.1.tar.gz",
+            "size_bytes": 12909236
+        },
+        {
+            "platform": "linux",
+            "label": "Linux x86_64 (.tar.gz)",
+            "file": "scrcpy-linux-x86_64-v5.1.tar.gz",
+            "url": "https://github.com/Genymobile/scrcpy/releases/download/v5.1/scrcpy-linux-x86_64-v5.1.tar.gz",
+            "size_bytes": 18210935
+        }
+    ],
+    "platforms": [
+        "windows",
+        "macos",
+        "linux"
+    ],
+    "featured": false
+}

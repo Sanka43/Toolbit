@@ -38,7 +38,8 @@ class Category extends Model
             'network-tools' => 'icons.globe',
             'date-time-tools' => 'icons.clock',
             'games' => 'icons.gamepad',
-            'games' => 'icons.sparkles',
+            'mobile-tools' => 'icons.platform-android',
+            'system-utilities' => 'icons.code',
             default => 'icons.logo',
         };
     }

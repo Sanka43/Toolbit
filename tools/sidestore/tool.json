@@ -1,0 +1,28 @@
+{
+    "name": "SideStore",
+    "slug": "sidestore",
+    "category": "mobile-tools",
+    "status": "published",
+    "repo": "SideStore/SideStore",
+    "description": "Open-source iOS app store fork of AltStore that refreshes sideloaded apps on the iPhone itself, without a computer running AltServer.",
+    "version": "0.7.0-alpha",
+    "released_at": "2026-09-15T11:12:49Z",
+    "license": "AGPL-3.0",
+    "download": {
+        "url": "https://github.com/SideStore/SideStore/releases/download/0.7.0-alpha/SideStore.ipa",
+        "fallback": "https://github.com/SideStore/SideStore/releases"
+    },
+    "downloads": [
+        {
+            "platform": "ios",
+            "label": "iOS app (.ipa)",
+            "file": "SideStore.ipa",
+            "url": "https://github.com/SideStore/SideStore/releases/download/0.7.0-alpha/SideStore.ipa",
+            "size_bytes": 27770821
+        }
+    ],
+    "platforms": [
+        "ios"
+    ],
+    "featured": false
+}

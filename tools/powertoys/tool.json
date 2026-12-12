@@ -1,0 +1,28 @@
+{
+    "name": "Microsoft PowerToys",
+    "slug": "powertoys",
+    "category": "system-utilities",
+    "status": "published",
+    "repo": "microsoft/PowerToys",
+    "description": "Free, open-source set of Windows utilities from Microsoft, including FancyZones, PowerToys Run, Color Picker, PowerRename and more.",
+    "version": "v0.102.3290",
+    "released_at": "2026-12-01T04:59:17Z",
+    "license": "MIT",
+    "download": {
+        "url": "https://github.com/microsoft/PowerToys/releases/download/v0.102.3290/PowerToysUserSetup-0.102.3290.0-x64.exe",
+        "fallback": "https://github.com/microsoft/PowerToys/releases"
+    },
+    "downloads": [
+        {
+            "platform": "windows",
+            "label": "Windows installer (.exe, x64, per user)",
+            "file": "PowerToysUserSetup-0.102.3290.0-x64.exe",
+            "url": "https://github.com/microsoft/PowerToys/releases/download/v0.102.3290/PowerToysUserSetup-0.102.3290.0-x64.exe",
+            "size_bytes": 304233344
+        }
+    ],
+    "platforms": [
+        "windows"
+    ],
+    "featured": false
+}

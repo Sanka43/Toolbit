@@ -1,0 +1,40 @@
+{
+    "name": "yt-dlp",
+    "slug": "yt-dlp",
+    "category": "network-tools",
+    "status": "published",
+    "repo": "yt-dlp/yt-dlp",
+    "description": "Feature-rich command-line audio and video downloader supporting thousands of sites, with format selection, subtitles and post-processing.",
+    "version": "2026.12.06",
+    "license": "Unlicense",
+    "download": {
+        "url": "https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.06/yt-dlp.exe",
+        "fallback": "https://github.com/yt-dlp/yt-dlp/releases"
+    },
+    "downloads": [
+        {
+            "platform": "windows",
+            "label": "Windows executable (.exe)",
+            "file": "yt-dlp.exe",
+            "url": "https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.06/yt-dlp.exe"
+        },
+        {
+            "platform": "macos",
+            "label": "macOS executable",
+            "file": "yt-dlp_macos",
+            "url": "https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.06/yt-dlp_macos"
+        },
+        {
+            "platform": "linux",
+            "label": "Linux executable (x86_64)",
+            "file": "yt-dlp_linux",
+            "url": "https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.06/yt-dlp_linux"
+        }
+    ],
+    "platforms": [
+        "windows",
+        "macos",
+        "linux"
+    ],
+    "featured": false
+}

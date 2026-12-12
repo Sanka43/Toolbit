@@ -1,0 +1,45 @@
+{
+    "name": "balenaEtcher",
+    "slug": "etcher",
+    "category": "system-utilities",
+    "status": "published",
+    "repo": "balena-io/etcher",
+    "description": "Free, open-source app for flashing OS images to SD cards and USB drives safely, with drive validation, on Windows, macOS and Linux.",
+    "homepage": "https://etcher.balena.io",
+    "version": "v2.1.12",
+    "released_at": "2026-12-07T13:48:05Z",
+    "license": "Apache-2.0",
+    "download": {
+        "url": "https://github.com/balena-io/etcher/releases/download/v2.1.12/Etcher-2.1.12.Setup.exe",
+        "fallback": "https://github.com/balena-io/etcher/releases"
+    },
+    "downloads": [
+        {
+            "platform": "windows",
+            "label": "Windows installer (.exe, x64)",
+            "file": "Etcher-2.1.12.Setup.exe",
+            "url": "https://github.com/balena-io/etcher/releases/download/v2.1.12/Etcher-2.1.12.Setup.exe",
+            "size_bytes": 273744536
+        },
+        {
+            "platform": "macos",
+            "label": "macOS disk image (.dmg, Apple silicon)",
+            "file": "Etcher-2.1.12-arm64.dmg",
+            "url": "https://github.com/balena-io/etcher/releases/download/v2.1.12/Etcher-2.1.12-arm64.dmg",
+            "size_bytes": 201357364
+        },
+        {
+            "platform": "linux",
+            "label": "Linux package (.deb, amd64)",
+            "file": "balena-etcher_2.1.12_amd64.deb",
+            "url": "https://github.com/balena-io/etcher/releases/download/v2.1.12/balena-etcher_2.1.12_amd64.deb",
+            "size_bytes": 149878298
+        }
+    ],
+    "platforms": [
+        "windows",
+        "macos",
+        "linux"
+    ],
+    "featured": false
+}

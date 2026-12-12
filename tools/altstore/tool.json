@@ -1,0 +1,29 @@
+{
+    "name": "AltStore",
+    "slug": "altstore",
+    "category": "mobile-tools",
+    "status": "published",
+    "repo": "altstoreio/AltStore",
+    "description": "Alternative app store for non-jailbroken iPhone and iPad that installs and refreshes apps signed with your own Apple ID.",
+    "homepage": "https://altstore.io",
+    "version": "v2.3",
+    "released_at": "2026-09-30T20:16:23Z",
+    "license": "AGPL-3.0",
+    "download": {
+        "url": "https://github.com/altstoreio/AltStore/releases/download/v2.3/AltStore_Classic_Notarized_2_3.ipa",
+        "fallback": "https://github.com/altstoreio/AltStore/releases"
+    },
+    "downloads": [
+        {
+            "platform": "ios",
+            "label": "AltStore Classic (.ipa)",
+            "file": "AltStore_Classic_Notarized_2_3.ipa",
+            "url": "https://github.com/altstoreio/AltStore/releases/download/v2.3/AltStore_Classic_Notarized_2_3.ipa",
+            "size_bytes": 40616419
+        }
+    ],
+    "platforms": [
+        "ios"
+    ],
+    "featured": false
+}

@@ -1,0 +1,28 @@
+{
+    "name": "Magisk",
+    "slug": "magisk",
+    "category": "mobile-tools",
+    "status": "published",
+    "repo": "topjohnwu/Magisk",
+    "description": "Open-source suite for rooting and customising Android: systemless root, modules and boot image patching, installed through the Magisk app.",
+    "version": "v31.1",
+    "released_at": "2026-10-25T02:03:45Z",
+    "license": "GPL-3.0",
+    "download": {
+        "url": "https://github.com/topjohnwu/Magisk/releases/download/v31.1/Magisk-v31.1.apk",
+        "fallback": "https://github.com/topjohnwu/Magisk/releases"
+    },
+    "downloads": [
+        {
+            "platform": "android",
+            "label": "Magisk app (.apk)",
+            "file": "Magisk-v31.1.apk",
+            "url": "https://github.com/topjohnwu/Magisk/releases/download/v31.1/Magisk-v31.1.apk",
+            "size_bytes": 10679283
+        }
+    ],
+    "platforms": [
+        "android"
+    ],
+    "featured": false
+}

@@ -1,0 +1,29 @@
+{
+    "name": "ReVanced Manager",
+    "slug": "revanced-manager",
+    "category": "mobile-tools",
+    "status": "published",
+    "repo": "ReVanced/revanced-manager",
+    "description": "Android app that applies ReVanced patches to apps you already have, such as removing ads or adding features, right on your phone.",
+    "homepage": "https://revanced.app",
+    "version": "v2.6.0",
+    "released_at": "2026-04-26T13:06:56Z",
+    "license": "GPL-3.0",
+    "download": {
+        "url": "https://github.com/ReVanced/revanced-manager/releases/download/v2.6.0/revanced-manager-2.6.0.apk",
+        "fallback": "https://github.com/ReVanced/revanced-manager/releases"
+    },
+    "downloads": [
+        {
+            "platform": "android",
+            "label": "Android app (.apk)",
+            "file": "revanced-manager-2.6.0.apk",
+            "url": "https://github.com/ReVanced/revanced-manager/releases/download/v2.6.0/revanced-manager-2.6.0.apk",
+            "size_bytes": 46860298
+        }
+    ],
+    "platforms": [
+        "android"
+    ],
+    "featured": false
+}

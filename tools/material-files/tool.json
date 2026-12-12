@@ -1,0 +1,28 @@
+{
+    "name": "Material Files",
+    "slug": "material-files",
+    "category": "mobile-tools",
+    "status": "published",
+    "repo": "zhanghai/MaterialFiles",
+    "description": "Open-source Material Design file manager for Android with archive, FTP, SFTP, SMB and WebDAV support and no ads.",
+    "version": "v1.7.5",
+    "released_at": "2026-09-20T06:28:21Z",
+    "license": "GPL-3.0",
+    "download": {
+        "url": "https://github.com/zhanghai/MaterialFiles/releases/download/v1.7.5/app-release-universal.apk",
+        "fallback": "https://github.com/zhanghai/MaterialFiles/releases"
+    },
+    "downloads": [
+        {
+            "platform": "android",
+            "label": "Android app (.apk, universal)",
+            "file": "app-release-universal.apk",
+            "url": "https://github.com/zhanghai/MaterialFiles/releases/download/v1.7.5/app-release-universal.apk",
+            "size_bytes": 13747821
+        }
+    ],
+    "platforms": [
+        "android"
+    ],
+    "featured": false
+}

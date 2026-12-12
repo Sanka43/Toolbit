@@ -1,0 +1,44 @@
+{
+    "name": "Impactor",
+    "slug": "impactor",
+    "category": "mobile-tools",
+    "status": "published",
+    "repo": "claration/impactor",
+    "description": "Free, open-source sideloading app for Windows, macOS and Linux that installs IPA apps on iPhone, iPad and Apple TV. The project is archived.",
+    "version": "v2.7.3",
+    "released_at": "2026-11-17T01:39:10Z",
+    "license": "MIT",
+    "download": {
+        "url": "https://github.com/claration/impactor/releases/download/v2.7.3/Impactor-windows-x86_64-setup.exe",
+        "fallback": "https://github.com/claration/impactor/releases"
+    },
+    "downloads": [
+        {
+            "platform": "windows",
+            "label": "Windows installer (.exe, x64)",
+            "file": "Impactor-windows-x86_64-setup.exe",
+            "url": "https://github.com/claration/impactor/releases/download/v2.7.3/Impactor-windows-x86_64-setup.exe",
+            "size_bytes": 8780804
+        },
+        {
+            "platform": "macos",
+            "label": "macOS disk image (.dmg, Universal)",
+            "file": "Impactor-macos-universal.dmg",
+            "url": "https://github.com/claration/impactor/releases/download/v2.7.3/Impactor-macos-universal.dmg",
+            "size_bytes": 17211777
+        },
+        {
+            "platform": "linux",
+            "label": "Linux AppImage (x86_64)",
+            "file": "Impactor-linux-x86_64.appimage",
+            "url": "https://github.com/claration/impactor/releases/download/v2.7.3/Impactor-linux-x86_64.appimage",
+            "size_bytes": 18303480
+        }
+    ],
+    "platforms": [
+        "windows",
+        "macos",
+        "linux"
+    ],
+    "featured": false
+}

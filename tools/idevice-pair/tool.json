@@ -1,0 +1,43 @@
+{
+    "name": "idevice_pair",
+    "slug": "idevice-pair",
+    "category": "mobile-tools",
+    "status": "published",
+    "repo": "jkcoxson/idevice_pair",
+    "description": "Small desktop app that generates an iPhone or iPad pairing file and saves it for apps such as SideStore and StikDebug. Windows, macOS and Linux.",
+    "version": "v1.2.0",
+    "released_at": "2026-11-16T18:25:06Z",
+    "download": {
+        "url": "https://github.com/jkcoxson/idevice_pair/releases/download/v1.2.0/idevice_pair--windows-x86_64.exe",
+        "fallback": "https://github.com/jkcoxson/idevice_pair/releases"
+    },
+    "downloads": [
+        {
+            "platform": "windows",
+            "label": "Windows app (.exe, x64)",
+            "file": "idevice_pair--windows-x86_64.exe",
+            "url": "https://github.com/jkcoxson/idevice_pair/releases/download/v1.2.0/idevice_pair--windows-x86_64.exe",
+            "size_bytes": 13026816
+        },
+        {
+            "platform": "macos",
+            "label": "macOS disk image (.dmg, Universal)",
+            "file": "idevice_pair--macos-universal.dmg",
+            "url": "https://github.com/jkcoxson/idevice_pair/releases/download/v1.2.0/idevice_pair--macos-universal.dmg",
+            "size_bytes": 17399951
+        },
+        {
+            "platform": "linux",
+            "label": "Linux AppImage (x86_64)",
+            "file": "idevice_pair--linux-x86_64.AppImage",
+            "url": "https://github.com/jkcoxson/idevice_pair/releases/download/v1.2.0/idevice_pair--linux-x86_64.AppImage",
+            "size_bytes": 8709312
+        }
+    ],
+    "platforms": [
+        "windows",
+        "macos",
+        "linux"
+    ],
+    "featured": false
+}

@@ -1,0 +1,48 @@
+{
+    "name": "LocalSend",
+    "slug": "localsend",
+    "category": "network-tools",
+    "status": "published",
+    "repo": "localsend/localsend",
+    "description": "Free, open-source app for sending files and text between nearby devices over your local network, an AirDrop alternative for every platform.",
+    "homepage": "https://localsend.org",
+    "version": "v1.19.0",
+    "license": "Apache-2.0",
+    "download": {
+        "url": "https://github.com/localsend/localsend/releases/download/v1.19.0/LocalSend-1.19.0-windows-x86-64.exe",
+        "fallback": "https://github.com/localsend/localsend/releases"
+    },
+    "downloads": [
+        {
+            "platform": "windows",
+            "label": "Windows installer (.exe, x64)",
+            "file": "LocalSend-1.19.0-windows-x86-64.exe",
+            "url": "https://github.com/localsend/localsend/releases/download/v1.19.0/LocalSend-1.19.0-windows-x86-64.exe"
+        },
+        {
+            "platform": "macos",
+            "label": "macOS disk image (.dmg)",
+            "file": "LocalSend-1.19.0.dmg",
+            "url": "https://github.com/localsend/localsend/releases/download/v1.19.0/LocalSend-1.19.0.dmg"
+        },
+        {
+            "platform": "linux",
+            "label": "Linux AppImage (x86_64)",
+            "file": "LocalSend-1.19.0-linux-x86-64.AppImage",
+            "url": "https://github.com/localsend/localsend/releases/download/v1.19.0/LocalSend-1.19.0-linux-x86-64.AppImage"
+        },
+        {
+            "platform": "android",
+            "label": "Android app (.apk, arm64)",
+            "file": "LocalSend-1.19.0-android-arm64v8.apk",
+            "url": "https://github.com/localsend/localsend/releases/download/v1.19.0/LocalSend-1.19.0-android-arm64v8.apk"
+        }
+    ],
+    "platforms": [
+        "windows",
+        "macos",
+        "linux",
+        "android"
+    ],
+    "featured": false
+}

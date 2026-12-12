@@ -1,0 +1,28 @@
+{
+    "name": "Termux",
+    "slug": "termux",
+    "category": "mobile-tools",
+    "status": "published",
+    "repo": "termux/termux-app",
+    "description": "Terminal emulator and Linux environment for Android that runs without root, with a package manager for thousands of command-line tools.",
+    "homepage": "https://termux.dev",
+    "version": "v0.118.3",
+    "released_at": "2025-05-22T22:47:26Z",
+    "download": {
+        "url": "https://github.com/termux/termux-app/releases/download/v0.118.3/termux-app_v0.118.3%2Bgithub-debug_universal.apk",
+        "fallback": "https://github.com/termux/termux-app/releases"
+    },
+    "downloads": [
+        {
+            "platform": "android",
+            "label": "Android app (.apk, universal)",
+            "file": "termux-app_v0.118.3+github-debug_universal.apk",
+            "url": "https://github.com/termux/termux-app/releases/download/v0.118.3/termux-app_v0.118.3%2Bgithub-debug_universal.apk",
+            "size_bytes": 117775723
+        }
+    ],
+    "platforms": [
+        "android"
+    ],
+    "featured": false
+}
