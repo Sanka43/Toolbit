@@ -20,10 +20,12 @@ class ToolController extends Controller
 
         $view = view()->exists("tools.{$slug}") ? "tools.{$slug}" : 'tools.show';
         $install = $this->tools->page($tool, 'how-to-install');
+        $page = $this->tools->page($tool);
 
         return view($view, [
             'tool' => $tool,
-            'page' => $this->tools->page($tool),
+            'page' => $page,
+            'overview' => $this->overview($page['html'] ?? ''),
             'pages' => $this->tools->supportingPages($tool),
             'related' => $this->tools->related($tool),
             'installSteps' => $install ? $this->installSections($install['html']) : [],
@@ -38,7 +40,35 @@ class ToolController extends Controller
         $content = $this->tools->page($tool, $page);
         abort_if($content === null, 404);
 
-        return view('tools.supporting', ['tool' => $tool, 'page' => $content, 'pageSlug' => $page]);
+        return view('tools.supporting', ['tool' => $tool, 'page' => $content, 'pageSlug' => $page, 'pages' => $this->tools->supportingPages($tool)]);
+    }
+
+    /**
+     * Split the rendered index page into its intro, H2 sections and FAQ (H3 questions), so each gets its own card.
+     *
+     * @return array{intro: string, sections: list<array{title: string, html: string}>, faqs: list<array{q: string, html: string}>}
+     */
+    private function overview(string $html): array
+    {
+        $text = fn (string $s) => trim(html_entity_decode(strip_tags($s), ENT_QUOTES | ENT_HTML5));
+        $parts = preg_split('#<h2>(.*?)</h2>#s', $html, -1, PREG_SPLIT_DELIM_CAPTURE) ?: [''];
+        $out = ['intro' => trim(preg_replace('#<h1>.*?</h1>#s', '', $parts[0], 1)), 'sections' => [], 'faqs' => []];
+
+        for ($i = 1; $i + 1 < count($parts); $i += 2) {
+            $title = $text($parts[$i]);
+            $body = trim($parts[$i + 1]);
+            // Same headings as StructuredData::faqPage(), so the visible FAQ always matches the JSON-LD.
+            if (preg_match('/^(?:FAQ|Frequently asked questions)$/i', $title) && str_starts_with($body, '<h3>')) {
+                $qs = preg_split('#<h3>(.*?)</h3>#s', $body, -1, PREG_SPLIT_DELIM_CAPTURE) ?: [];
+                for ($j = 1; $j + 1 < count($qs); $j += 2) {
+                    $out['faqs'][] = ['q' => $text($qs[$j]), 'html' => trim($qs[$j + 1])];
+                }
+            } else {
+                $out['sections'][] = ['title' => $title, 'html' => $body];
+            }
+        }
+
+        return $out;
     }
 
     /**

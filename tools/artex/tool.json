@@ -1,0 +1,28 @@
+{
+    "name": "ARTEX",
+    "slug": "artex",
+    "category": "developer-tools",
+    "status": "published",
+    "repo": "BaaRai/ARTEX",
+    "description": "Self-hosted, AI-driven penetration testing platform: a planner splits a goal into tasks, workers run real security tools, and every finding keeps the HTTP traffic that proves it.",
+    "version": "v0.7.2",
+    "released_at": "2026-12-14T16:45:04Z",
+    "license": "AGPL-3.0",
+    "download": {
+        "url": "https://github.com/BaaRai/ARTEX/releases/download/v0.7.2/artex-0.7.2-windows-amd64.zip",
+        "fallback": "https://github.com/BaaRai/ARTEX/releases/latest"
+    },
+    "downloads": [
+        { "platform": "windows", "label": "Windows x64 (.zip)", "file": "artex-0.7.2-windows-amd64.zip", "url": "https://github.com/BaaRai/ARTEX/releases/download/v0.7.2/artex-0.7.2-windows-amd64.zip", "size_bytes": 19712185 },
+        { "platform": "macos", "label": "macOS Apple silicon (.zip)", "file": "artex-0.7.2-darwin-arm64.zip", "url": "https://github.com/BaaRai/ARTEX/releases/download/v0.7.2/artex-0.7.2-darwin-arm64.zip", "size_bytes": 18670900 },
+        { "platform": "linux", "label": "Linux x64 (.zip)", "file": "artex-0.7.2-linux-amd64.zip", "url": "https://github.com/BaaRai/ARTEX/releases/download/v0.7.2/artex-0.7.2-linux-amd64.zip", "size_bytes": 19592438 }
+    ],
+    "platforms": ["windows", "macos", "linux"],
+    "features": [
+        "Planner and worker agents that run real security tools against an approved target.",
+        "Two linked graphs: one for what is known about the target, one for what was tried.",
+        "Findings tied to the captured HTTP request and response that prove them.",
+        "Scope rules, approval gates, and token and turn budgets on every autonomous action.",
+        "Works with Anthropic or OpenAI-compatible endpoints, or a local Ollama model."
+    ]
+}

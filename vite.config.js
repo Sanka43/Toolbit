@@ -11,12 +11,18 @@ const globalEntries = ['resources/css/app.css', 'resources/js/app.js'];
 // Never serve raw module source from public/.
 // Per-tool assets: screenshots in tools/<slug>/screenshots are versioned via the
 // Vite manifest and referenced with Vite::asset(); never served raw from public/.
-const moduleEntries = globSync('tools/*/screenshots/*.{jpg,jpeg,png,webp}');
+const moduleEntries = [...globSync('tools/*/screenshots/*.{jpg,jpeg,png,webp}'), ...globSync('tools/*/icon.{svg,png,webp}')];
+
+// Brand files (favicon) and fonts (preloaded from the layout), versioned through the manifest.
+const brandEntries = [...globSync('resources/images/brand/*.svg'), ...globSync('resources/fonts/*.woff2')];
+
+// Blog images, named by `image:` in content/blog/*.md front matter.
+const blogEntries = globSync('resources/images/blog/*.{jpg,jpeg,png,webp}');
 
 export default defineConfig({
     plugins: [
         laravel({
-            input: [...globalEntries, ...moduleEntries],
+            input: [...globalEntries, ...brandEntries, ...blogEntries, ...moduleEntries],
             refresh: true,
         }),
         tailwindcss(),

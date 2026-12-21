@@ -1,6 +1,9 @@
 <?php
 
+use App\Http\Controllers\BlogController;
+use App\Http\Controllers\DeployHookController;
 use App\Http\Controllers\SiteController;
+use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\ToolController;
 use Illuminate\Support\Facades\Route;
 
@@ -14,6 +17,10 @@ Route::controller(SiteController::class)->group(function () {
         Route::get("/{$slug}", 'page')->defaults('slug', $slug)->name("pages.{$slug}");
     }
 });
+
+Route::get('/blog/{slug}', [BlogController::class, 'show'])->where('slug', '[a-z0-9]+(?:-[a-z0-9]+)*')->name('blog.show');
+Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
+Route::post('/_deploy/hook', DeployHookController::class)->name('deploy.hook');
 
 // Root-level tool and category pages: must stay last. Tool pages resolve first; an unknown slug falls
 // through to a published category, otherwise 404. Tool slugs can't equal a category (tools:sync).

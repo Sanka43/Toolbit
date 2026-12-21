@@ -2,6 +2,7 @@
 
 namespace App\Core;
 
+use App\Models\BlogPost;
 use App\Models\Tool;
 
 /**
@@ -46,6 +47,24 @@ class StructuredData
         return array_filter($data, fn ($v) => $v !== null && $v !== '');
     }
 
+    public function article(BlogPost $post, string $url, ?string $image): array
+    {
+        $publisher = ['@type' => 'Organization', 'name' => 'Toolbit', 'url' => url('/')];
+
+        return array_filter([
+            '@'.'context' => 'https://schema.org',
+            '@type' => 'BlogPosting',
+            'headline' => $post->title,
+            'description' => $post->meta_description,
+            'image' => $image,
+            'datePublished' => $post->published_at->toIso8601String(),
+            'dateModified' => ($post->content_updated_at ?? $post->published_at)->toIso8601String(),
+            'author' => $publisher,
+            'publisher' => $publisher,
+            'mainEntityOfPage' => $url,
+        ]);
+    }
+
     /** FAQPage from a "Frequently asked questions"/"FAQ" H2 with H3 questions in rendered HTML. */
     public function faqPage(string $html): ?array
     {
@@ -64,6 +83,44 @@ class StructuredData
         }
 
         return $items ? ['@'.'context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $items] : null;
+    }
+
+    /** @param list<array{q: string, a: string}> $items */
+    public function faqFromItems(array $items): ?array
+    {
+        $entities = [];
+        foreach ($items as $item) {
+            $q = trim((string) ($item['q'] ?? ''));
+            $a = trim((string) ($item['a'] ?? ''));
+            if ($q !== '' && $a !== '') {
+                $entities[] = ['@type' => 'Question', 'name' => $q, 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $a]];
+            }
+        }
+
+        return $entities ? ['@'.'context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $entities] : null;
+    }
+
+    public function organization(string $homeUrl): array
+    {
+        return ['@'.'context' => 'https://schema.org', '@type' => 'Organization', '@id' => $homeUrl.'#organization', 'name' => 'Toolbit', 'url' => $homeUrl];
+    }
+
+    /** WebSite with a SearchAction aimed at the real search page (/all-tools?q=). */
+    public function webSite(string $homeUrl, string $searchUrl): array
+    {
+        return [
+            '@'.'context' => 'https://schema.org',
+            '@type' => 'WebSite',
+            '@id' => $homeUrl.'#website',
+            'name' => 'Toolbit',
+            'url' => $homeUrl,
+            'publisher' => ['@id' => $homeUrl.'#organization'],
+            'potentialAction' => [
+                '@type' => 'SearchAction',
+                'target' => ['@type' => 'EntryPoint', 'urlTemplate' => $searchUrl.'?q={search_term_string}'],
+                'query-input' => 'required name=search_term_string',
+            ],
+        ];
     }
 
     public static function encode(array $data): string

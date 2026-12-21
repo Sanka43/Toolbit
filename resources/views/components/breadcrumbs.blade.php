@@ -9,7 +9,7 @@
                 @if ($loop->last)
                     <span aria-current="page" class="font-medium text-ink">{{ $item['label'] }}</span>
                 @else
-                    <a href="{{ $item['url'] }}" @class(['rounded hover:text-primary focus-ring', 'max-w-[10rem] truncate sm:max-w-none' => ! $loop->first])>{{ $item['label'] }}</a>
+                    <a href="{{ $item['url'] }}" @class(['rounded hover:text-primary-ink focus-ring', 'max-w-[10rem] truncate sm:max-w-none' => ! $loop->first])>{{ $item['label'] }}</a>
                 @endif
             </li>
         @endforeach

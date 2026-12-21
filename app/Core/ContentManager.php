@@ -46,18 +46,29 @@ class ContentManager
             return null;
         }
 
-        $environment = new Environment(['html_input' => 'escape', 'allow_unsafe_links' => false]);
-        $environment->addExtension(new CommonMarkCoreExtension);
-        $environment->addExtension(new GithubFlavoredMarkdownExtension);
-
-        [$meta, $body] = $this->splitFrontMatter((string) file_get_contents($file));
-        $result = (new MarkdownConverter($environment))->convert($body);
+        [$meta, $body] = $this->parse($file);
 
         return [
             'title' => (string) ($meta['title'] ?? ''),
             'description' => (string) ($meta['description'] ?? ''),
-            'html' => (string) $result->getContent(),
+            'html' => $this->render($body),
         ];
+    }
+
+    /** Render our own Markdown (raw HTML is still escaped). */
+    public function render(string $markdown): string
+    {
+        $environment = new Environment(['html_input' => 'escape', 'allow_unsafe_links' => false]);
+        $environment->addExtension(new CommonMarkCoreExtension);
+        $environment->addExtension(new GithubFlavoredMarkdownExtension);
+
+        return (string) (new MarkdownConverter($environment))->convert($markdown);
+    }
+
+    /** @return array{0: array<string, string>, 1: string} front matter and Markdown body */
+    public function parse(string $file): array
+    {
+        return $this->splitFrontMatter((string) file_get_contents($file));
     }
 
     /**

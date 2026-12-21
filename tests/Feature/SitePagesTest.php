@@ -45,7 +45,7 @@ it('noindexes the empty blog and tool index', function () {
 });
 
 it('hides homepage tool sections when there are no published tools', function () {
-    $this->get('/')->assertDontSee('Popular tools')->assertDontSee('Recently added')->assertSee('Browse by category');
+    $this->get('/')->assertDontSee('Featured & latest tools')->assertSee('Browse by category');
 });
 
 it('shows published tools on the homepage and search', function () {
@@ -55,7 +55,7 @@ it('shows published tools on the homepage and search', function () {
         'status' => 'published', 'is_featured' => true,
     ]);
 
-    $this->get('/')->assertSee('Popular tools')->assertSee('Word Counter');
+    $this->get('/')->assertSee('Featured & latest tools')->assertSee('Word Counter');
     $this->get('/all-tools?q=word')->assertSee('Word Counter')->assertSee('noindex', false);
     $this->get('/all-tools?q=zzz')->assertSee('No tools match');
 });

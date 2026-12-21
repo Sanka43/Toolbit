@@ -5,11 +5,11 @@
     :robots="($q !== '' || ! $hasTools) ? 'noindex, follow' : null"
     :breadcrumbs="[['label' => 'Home', 'url' => url('/')], ['label' => 'All Tools']]">
     <div class="mx-auto max-w-6xl px-4 pb-12 sm:px-6 lg:px-8">
-        <h1 class="mt-4 text-[28px] leading-[34px] font-bold tracking-tight md:text-4xl md:leading-[44px]">All tools</h1>
+        <h1 class="mt-4 text-[30px] leading-9 font-bold md:text-[40px] md:leading-[48px]">All tools</h1>
         <x-search class="mt-6 max-w-2xl" :value="$q" id="tools-search" />
 
         @if ($tools->isNotEmpty())
-            <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6 lg:grid-cols-3 xl:grid-cols-4">
+            <div class="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
                 @foreach ($tools as $tool)<x-tool-card :tool="$tool" />@endforeach
             </div>
         @else

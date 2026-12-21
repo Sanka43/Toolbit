@@ -1,0 +1,21 @@
+{
+    "name": "Superpowers",
+    "slug": "superpowers",
+    "category": "developer-tools",
+    "status": "published",
+    "repo": "obra/superpowers",
+    "description": "Skills library and working method for AI coding agents: brainstorm a spec, write a plan, then build it with test-driven, subagent-driven development. Works with Claude Code, Codex, Cursor, Gemini CLI and more.",
+    "version": "v7.1.0",
+    "released_at": "2026-12-12T00:03:32Z",
+    "license": "MIT",
+    "download": {
+        "fallback": "https://github.com/obra/superpowers/releases/latest"
+    },
+    "features": [
+        "Asks what you are building and turns the answer into a short, readable spec.",
+        "Writes an implementation plan you approve before any code is written.",
+        "Test-driven development with red/green tests, YAGNI and DRY.",
+        "Subagent-driven development: agents work through tasks and review each other's work.",
+        "Skills trigger automatically once installed."
+    ]
+}

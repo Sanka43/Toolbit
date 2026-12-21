@@ -99,6 +99,12 @@ return [
 
     'key' => env('APP_KEY'),
 
+    /*
+    | Shared secret for the post-deploy hook (FTP deploys have no shell).
+    | Empty disables the hook entirely.
+    */
+    'deploy_hook_token' => env('DEPLOY_HOOK_TOKEN'),
+
     'previous_keys' => [
         ...array_filter(
             explode(',', (string) env('APP_PREVIOUS_KEYS', ''))

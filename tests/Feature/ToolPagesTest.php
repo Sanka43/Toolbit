@@ -68,7 +68,7 @@ it('renders the default tool page sections from the manifest', function () {
         ->assertSee('href="https://2dgamehub.netlify.app/" target="_blank" rel="noopener"', false)
         ->assertSee('All releases on GitHub')
         ->assertSee('78.0 MB', false)
-        ->assertSee('Features')
+        ->assertSee('Key features')
         ->assertSee('Tap Away: Arrow Game')
         ->assertSee('How to install')
         ->assertSee('role="tablist"', false)
@@ -147,4 +147,18 @@ it('serves every published tool folder with its install page and real downloads'
 it('marks the archived impactor project as archived', function () {
     $this->artisan('tools:sync')->assertSuccessful();
     $this->get('/impactor')->assertOk()->assertSee('Archived project');
+});
+
+it('splits the tool page into overview, section and FAQ cards', function () {
+    $this->artisan('tools:sync')->assertSuccessful();
+
+    $html = $this->get('/iloader')->assertOk()
+        ->assertSeeInOrder(['Get latest release', 'Download for Windows', 'Download for macOS', 'Overview', 'What iloader does', 'Download only from official sources', 'iloader FAQ', 'Is iloader free?', 'Documentation &amp; guides', 'Related tools'], false)
+        ->assertSee('Toolbit does not endorse iloader')
+        ->getContent();
+    expect(substr_count($html, '<h1'))->toBe(1);
+
+    $this->get('/iloader/how-to-install')->assertOk()
+        ->assertSee('aria-current="page"', false)
+        ->assertSee('Documentation &amp; guides', false);
 });

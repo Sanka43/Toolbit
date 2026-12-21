@@ -75,6 +75,12 @@ class ToolRegistry
             ->orderByDesc('is_featured')->orderBy('name')->limit($limit - $same->count())->get());
     }
 
+    /** Number of distinct platforms across published tools. */
+    public function platformCount(): int
+    {
+        return Tool::published()->get(['platforms'])->pluck('platforms')->flatten()->filter()->unique()->count();
+    }
+
     public function hasPublished(): bool
     {
         return Tool::published()->exists();

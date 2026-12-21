@@ -5,33 +5,265 @@
 @source '../../modules/**/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
-@theme {
-    --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
-    --color-primary: #2563eb;
-    --color-primary-dark: #1d4ed8;
-    --color-primary-soft: #eff6ff;
-    --color-bg: #ffffff;
-    --color-bg-subtle: #f8fafc;
-    --color-ink: #0f172a;
-    --color-ink-muted: #64748b;
-    --color-ink-faint: #94a3b8;
-    --color-line: #e2e8f0;
-    --color-line-strong: #cbd5e1;
-    --color-success: #15803d;
-    --color-success-soft: #f0fdf4;
-    --color-warning: #b45309;
-    --color-warning-soft: #fffbeb;
-    --color-danger: #b91c1c;
-    --color-danger-soft: #fef2f2;
+/* Self-hosted variable fonts (latin subset, SIL OFL). */
+@font-face {
+    font-family: 'Radio Canada Big';
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url('../fonts/radio-canada-big-latin.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Wix Madefor Display';
+    font-style: normal;
+    font-weight: 500 700;
+    font-display: swap;
+    src: url('../fonts/wix-madefor-display-latin.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Red Hat Mono';
+    font-style: normal;
+    font-weight: 400 600;
+    font-display: swap;
+    src: url('../fonts/red-hat-mono-latin.woff2') format('woff2');
+}
+
+/* Pixel-Bit tokens (docs/design/tokens.md). Light by default; dark via [data-theme=dark] on <html>. */
+:root {
+    --bg: #f7f9fc;
+    --surface: #ffffff;
+    --surface-2: #eef3fb;
+    --line: #dce3ee;
+    --line-strong: #c3cede;
+    --ink: #101828;
+    --ink-2: #475467;
+    --ink-3: #667085;
+    --brand: #2563eb;
+    --brand-hover: #1d4ed8;
+    --brand-ink: #1d4ed8;
+    --brand-soft: #dbe7fe;
+    --accent: #22d3ee;
+    --navy: #101828;
+    --ok: #067647;
+    --ok-soft: #ecfdf3;
+    --warn: #b54708;
+    --warn-soft: #fffaeb;
+    --danger: #b42318;
+    --danger-soft: #fef3f2;
+    --cut: 14px;
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    color-scheme: light;
+}
+[data-theme='dark'] {
+    --bg: #0b1220;
+    --surface: #111a2e;
+    --surface-2: #16213a;
+    --line: #22304d;
+    --line-strong: #33466b;
+    --ink: #f1f5f9;
+    --ink-2: #a3b1c6;
+    --ink-3: #8595ad;
+    --brand: #3b82f6;
+    --brand-hover: #2563eb;
+    --brand-ink: #93c5fd;
+    --brand-soft: #172b55;
+    --navy: #020617;
+    --ok: #47cd89;
+    --ok-soft: #0b2a1d;
+    --warn: #fdb022;
+    --warn-soft: #2b1d06;
+    --danger: #f97066;
+    --danger-soft: #2d1212;
+    color-scheme: dark;
+}
+
+@theme inline {
+    --container-6xl: 76rem; /* 1152px of content inside lg:px-8 */
+    --font-sans: 'Radio Canada Big', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-display: 'Wix Madefor Display', ui-sans-serif, system-ui, 'Segoe UI', sans-serif;
+    --font-mono: 'Red Hat Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+    --color-primary: var(--brand);
+    --color-primary-dark: var(--brand-hover);
+    --color-primary-ink: var(--brand-ink);
+    --color-primary-soft: var(--brand-soft);
+    --color-accent: var(--accent);
+    --color-navy: var(--navy);
+    --color-bg: var(--bg);
+    --color-surface: var(--surface);
+    --color-bg-subtle: var(--surface-2);
+    --color-ink: var(--ink);
+    --color-ink-muted: var(--ink-2);
+    --color-ink-faint: var(--ink-3);
+    --color-line: var(--line);
+    --color-line-strong: var(--line-strong);
+    --color-success: var(--ok);
+    --color-success-soft: var(--ok-soft);
+    --color-warning: var(--warn);
+    --color-warning-soft: var(--warn-soft);
+    --color-danger: var(--danger);
+    --color-danger-soft: var(--danger-soft);
 }
 
 @utility focus-ring {
     &:focus-visible {
         outline: none;
-        box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--color-primary);
+        box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--brand);
     }
+}
+
+h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+}
+
+/* Logo swap: light/dark variants both in the DOM, one hidden. */
+.logo-dark { display: none; }
+[data-theme='dark'] .logo-light { display: none; }
+[data-theme='dark'] .logo-dark { display: block; }
+.theme-sun { display: none; }
+[data-theme='dark'] .theme-sun { display: block; }
+[data-theme='dark'] .theme-moon { display: none; }
+
+/* Section heading: blue pixel + cyan bit, echoing the logo's floating square. */
+.pixel-mark {
+    display: inline-block;
+    flex: none;
+    width: 10px;
+    height: 10px;
+    background: var(--brand);
+    box-shadow: 6px -6px 0 -1px var(--accent);
+}
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 22px;
+    line-height: 28px;
+    font-weight: 700;
+}
+.section-title::before {
+    content: '';
+    width: 10px;
+    height: 10px;
+    flex: none;
+    background: var(--brand);
+    box-shadow: 6px -6px 0 -1px var(--accent);
+}
+@media (min-width: 768px) {
+    .section-title { font-size: 28px; line-height: 36px; }
+}
+
+/* Signature cut card: one diagonal corner (bottom-right, like the logo's wedge).
+   The 1px wrapper background draws the border, because clip-path removes a normal border's corner. */
+.cut {
+    --c: var(--cut);
+    position: relative;
+    background: var(--line);
+    padding: 1px;
+    border-radius: 14px 14px 0 14px;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%);
+    transition: background-color 120ms, transform 220ms var(--ease);
+}
+.cut > .cut-in {
+    height: 100%;
+    background: var(--surface);
+    border-radius: 13px 13px 0 13px;
+    clip-path: inherit;
+}
+.cut-sm { --c: 10px; }
+.cut-hover:hover,
+.cut-hover:focus-within {
+    background: var(--brand);
+    transform: translateY(-2px);
+}
+
+/* Pixel particles: three blocks pop out of the cut corner on hover. Decorative only. */
+.pixel-bits {
+    position: absolute;
+    right: -2px;
+    bottom: -2px;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+}
+.pixel-bits i {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: var(--brand);
+    opacity: 0;
+}
+.pixel-bits i:nth-child(2) { background: var(--accent); }
+.pixel-host { position: relative; }
+.pixel-host:hover .pixel-bits i { animation: pixel-pop 600ms var(--ease) forwards; }
+.pixel-host:hover .pixel-bits i:nth-child(1) { --x: 10px; --y: 6px; }
+.pixel-host:hover .pixel-bits i:nth-child(2) { --x: 4px; --y: 14px; animation-delay: 50ms; }
+.pixel-host:hover .pixel-bits i:nth-child(3) { --x: 16px; --y: 16px; animation-delay: 100ms; }
+@keyframes pixel-pop {
+    0% { opacity: 1; transform: translate(-8px, -8px); }
+    100% { opacity: 0; transform: translate(var(--x), var(--y)); }
+}
+
+/* Faint pixel grid for heroes. */
+.pixel-grid { position: relative; isolation: isolate; overflow: hidden; }
+.pixel-grid::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+        linear-gradient(color-mix(in srgb, var(--brand) 9%, transparent) 1px, transparent 1px),
+        linear-gradient(90deg, color-mix(in srgb, var(--brand) 9%, transparent) 1px, transparent 1px);
+    background-size: 24px 24px;
+    -webkit-mask: radial-gradient(ellipse 70% 75% at 50% 35%, #000 30%, transparent 75%);
+    mask: radial-gradient(ellipse 70% 75% at 50% 35%, #000 30%, transparent 75%);
+}
+.pixel-cells { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.pixel-cells i {
+    position: absolute;
+    width: 23px;
+    height: 23px;
+    background: var(--brand);
+    opacity: 0.13;
+    animation: pixel-glint 6s var(--ease) infinite;
+}
+.pixel-cells i.c { background: var(--accent); opacity: 0.28; }
+@keyframes pixel-glint {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(0.6); opacity: 0.05; }
+}
+
+/* Numbered step badge with the cut corner. */
+.step-num {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    font: 700 13px var(--font-display);
+    color: #fff;
+    background: var(--navy);
+    clip-path: polygon(0 0, 100% 0, 100% 70%, 70% 100%, 0 100%);
+}
+[data-theme='dark'] .step-num { background: var(--brand); }
+
+/* Square bullets for SEO lists. */
+.pixel-list li { position: relative; padding-left: 22px; margin: 8px 0; }
+.pixel-list li::before {
+    content: '';
+    position: absolute;
+    left: 2px;
+    top: 0.6em;
+    width: 8px;
+    height: 8px;
+    background: var(--brand);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cut, .cut-hover:hover, .cut-hover:focus-within { transform: none; transition: none; }
+    .pixel-host:hover .pixel-bits i, .pixel-cells i { animation: none; }
 }
 
 [x-cloak] {
@@ -44,6 +276,7 @@
     line-height: 26px;
 }
 .prose-content h1 {
+    font-family: var(--font-display);
     font-size: 28px;
     line-height: 34px;
     font-weight: 700;
@@ -79,7 +312,7 @@
     margin-bottom: 0.5rem;
 }
 .prose-content a {
-    color: var(--color-primary);
+    color: var(--brand-ink);
     text-decoration: underline;
     text-underline-offset: 2px;
 }
@@ -126,9 +359,10 @@
     place-items: center;
     width: 1.75rem;
     height: 1.75rem;
-    border-radius: 9999px;
-    background: var(--color-primary-soft);
-    color: var(--color-primary);
+    background: var(--navy);
+    color: #fff;
+    font-family: var(--font-display);
+    clip-path: polygon(0 0, 100% 0, 100% 70%, 70% 100%, 0 100%);
     font-size: 0.875rem;
     font-weight: 600;
 }
@@ -159,4 +393,34 @@
     border: 1px solid var(--color-line);
     padding: 0.5rem 0.75rem;
     text-align: left;
+}
+[data-theme='dark'] .install-steps ol > li::before { background: var(--brand); }
+
+/* Tool page cards: muted body text, no gap above the first or below the last element */
+.tool-prose {
+    max-width: 75ch;
+    font-size: 15px;
+    line-height: 24px;
+    color: var(--ink-2);
+    overflow-wrap: break-word;
+}
+.tool-prose :is(h1, h2, h3, strong, th) { color: var(--ink); }
+.tool-prose > :first-child { margin-top: 0; }
+.tool-prose > :last-child { margin-bottom: 0; }
+.tool-prose blockquote {
+    margin-bottom: 1rem;
+    border-radius: 0.5rem;
+    background: var(--warn-soft);
+    color: var(--ink);
+    padding: 0.75rem 1rem;
+}
+.tool-prose blockquote > :last-child { margin-bottom: 0; }
+@media (min-width: 768px) {
+    .tool-prose h1 { font-size: 2rem; line-height: 2.5rem; }
+    .tool-prose h2 { font-size: 1.5rem; line-height: 2rem; }
+}
+
+/* Blog articles: anchor targets clear the sticky header */
+.blog-article :is(h2, h3) {
+    scroll-margin-top: 6rem;
 }

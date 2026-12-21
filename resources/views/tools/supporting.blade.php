@@ -5,12 +5,14 @@
     :description="$page['description'] ?: $tool->description"
     :canonical="url('/'.$tool->slug.'/'.$pageSlug)"
     :breadcrumbs="[['label' => 'Home', 'url' => url('/')], ['label' => $tool->category->name, 'url' => url('/'.$tool->category->slug)], ['label' => $tool->name, 'url' => url('/'.$tool->slug)], ['label' => $label]]">
-    <div class="mx-auto max-w-6xl px-4 pt-4 pb-12 sm:px-6 lg:px-8">
-        <article class="prose-content install-steps">{!! $page['html'] !!}</article>
-        <div class="mt-10 max-w-prose rounded-xl border border-line bg-bg-subtle p-5">
-            <p class="font-semibold">Get {{ $tool->name }}</p>
-            <p class="mt-1 text-sm text-ink-muted">Download links for every platform are on the {{ $tool->name }} page. Downloads come directly from GitHub.</p>
-            <a href="{{ url('/'.$tool->slug) }}#download" class="mt-4 inline-flex h-11 items-center gap-2 rounded-lg bg-primary px-5 font-semibold text-white hover:bg-primary-dark focus-ring">Go to downloads <x-icons.arrow-right class="size-4" /></a>
+    <div class="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] items-start gap-6 px-4 pt-4 pb-10 sm:px-6 sm:pb-14 lg:grid-cols-12 lg:gap-8 lg:px-8">
+        <div class="flex min-w-0 flex-col gap-6 lg:col-span-8">
+            <article class="min-w-0 rounded-xl border border-line bg-surface p-4 sm:p-8"><div class="prose-content tool-prose install-steps">{!! $page['html'] !!}</div></article>
+            <x-tool.panel :title="'Get '.$tool->name" small>
+                <p class="text-[15px] leading-6 text-ink-muted">Download links for every platform are on the {{ $tool->name }} page. Downloads come directly from GitHub.</p>
+                <a href="{{ url('/'.$tool->slug) }}#download" class="mt-4 inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-5 font-semibold text-white hover:bg-primary-dark focus-ring dark:text-[#0b1220] dark:hover:bg-[#60a5fa]">Go to downloads <x-icons.arrow-right class="size-4" /></a>
+            </x-tool.panel>
         </div>
+        <div class="min-w-0 self-stretch lg:col-span-4"><x-tool.sidebar :tool="$tool" :pages="$pages" :current="$pageSlug" /></div>
     </div>
 </x-layouts.app>

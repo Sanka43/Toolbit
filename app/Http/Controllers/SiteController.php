@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Core\ContentManager;
+use App\Core\StructuredData;
 use App\Core\ToolRegistry;
 use App\Models\BlogPost;
 use App\Models\Category;
@@ -13,9 +14,22 @@ class SiteController extends Controller
 {
     public function __construct(private ContentManager $content, private ToolRegistry $tools) {}
 
-    public function home(): View
+    public function home(StructuredData $sd): View
     {
+        $faqs = array_values(array_filter((array) config('home.faq', []), fn ($f) => is_array($f) && trim((string) ($f['q'] ?? '')) !== '' && trim((string) ($f['a'] ?? '')) !== ''));
+        $homeUrl = url('/');
+
         return view('pages.home', [
+            'homeCategories' => $this->publishedCategories()->where('tools_count', '>', 0)->values(),
+            'featuredTools' => $this->tools->featured(6),
+            'latestTools' => $this->tools->recent(6),
+            'platformCount' => $this->tools->platformCount(),
+            'faqs' => $faqs,
+            'homeJsonLd' => array_values(array_filter([
+                $sd->organization($homeUrl),
+                $sd->webSite($homeUrl, route('tools.index')),
+                $sd->faqFromItems($faqs),
+            ])),
             'categories' => $this->publishedCategories(),
             'popularTools' => $this->tools->featured(6),
             'recentTools' => $this->tools->recent(6),

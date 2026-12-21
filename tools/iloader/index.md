@@ -5,7 +5,7 @@ description: "Download iloader, a free open-source desktop app for Windows, macO
 
 # iloader
 
-iloader is a free desktop program for sideloading on iPhone and iPad. Sideloading means installing an app on your device from a file you hold yourself, instead of from the App Store. You connect your device to a computer, sign in with an Apple ID, and iloader does the installing for you. It is built and maintained by [nab138](https://github.com/nab138/iloader) and released under the MIT licence for its source code. This page describes version 2.4.3. Toolbit is not affiliated with or endorsed by the iloader project; the iloader name and logo belong to its developers and are not covered by the MIT licence. The official source is the [iloader GitHub repository](https://github.com/nab138/iloader).
+iloader is a free desktop program for sideloading on iPhone and iPad. Sideloading means installing an app on your device from a file you hold yourself, instead of from the App Store. You connect your device to a computer, sign in with an Apple ID, and iloader does the installing for you. It is built and maintained by [nab138](https://github.com/nab138/iloader) and released under the MIT licence for its source code. This page describes version 2.4.4. Toolbit is not affiliated with or endorsed by the iloader project; the iloader name and logo belong to its developers and are not covered by the MIT licence. The official source is the [iloader GitHub repository](https://github.com/nab138/iloader).
 
 ## What iloader does
 
@@ -22,7 +22,7 @@ iloader suits people who want to run apps outside the App Store and would rather
 
 ## Downloads and platforms
 
-The official builds for version 2.4.3 are on GitHub releases.
+The official builds for version 2.4.4 are on GitHub releases.
 
 | Platform | Files |
 | --- | --- |
@@ -57,7 +57,7 @@ Yes, the workflow starts by signing into your Apple ID. Read the project's discl
 
 ### What if login fails?
 
-The notes for version 2.4.3 suggest choosing "Reset Anisette State" before logging in. For other errors, use "View Logs" in the app. If the log is empty, raise the log level to Debug. You can also ask on the idevice Discord server or open an issue on GitHub.
+Update to the latest version first. The 2.4.3 release notes suggest choosing "Reset Anisette State" before logging in. Our [guide to installing SideStore with iloader](/blog/iloader-guide) covers the common error codes. For other errors, use "View Logs" in the app. If the log is empty, raise the log level to Debug. You can also ask on the idevice Discord server or open an issue on GitHub.
 
 ### Is there a newer version coming?
 

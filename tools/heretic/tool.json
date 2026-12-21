@@ -1,0 +1,23 @@
+{
+    "name": "Heretic",
+    "slug": "heretic",
+    "category": "developer-tools",
+    "status": "published",
+    "repo": "p-e-w/heretic",
+    "description": "Command-line tool that changes how a language model behaves without retraining it: fewer refusals, less slop or sycophancy, shorter answers. The project is archived.",
+    "homepage": "https://heretic-project.org",
+    "version": "v2.1.0",
+    "released_at": "2026-11-08T07:14:03Z",
+    "license": "AGPL-3.0",
+    "download": {
+        "fallback": "https://github.com/p-e-w/heretic/releases/latest"
+    },
+    "platforms": ["windows", "macos", "linux"],
+    "features": [
+        "Modifies a model's behaviour without expensive training.",
+        "Ready-made configurations: fewer refusals, less slop, less humour, less sycophancy, shorter replies.",
+        "Optional 4-bit quantisation to cut the graphics memory needed.",
+        "Scorer plugins so you can define your own goal.",
+        "After a run, save the model, upload it to Hugging Face, chat with it or benchmark it."
+    ]
+}

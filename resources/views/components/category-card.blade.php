@@ -1,12 +1,12 @@
+{{-- Compact category card: icon + name + real published-tool count. --}}
 @props(['category'])
-<a href="{{ url('/'.$category->slug) }}"
-   class="group flex flex-col rounded-xl border border-line bg-white p-4 transition-colors duration-150 hover:border-primary hover:shadow-sm motion-reduce:transition-none sm:p-5 focus-ring">
-    <span class="grid size-10 place-items-center rounded-xl bg-primary-soft text-primary sm:size-12">
-        <x-dynamic-component :component="$category->iconComponent()" class="size-6" />
-    </span>
-    <h3 class="mt-4 text-base font-semibold text-ink md:text-lg">{{ $category->name }}</h3>
-    @if (($category->tools_count ?? 0) > 0)
-        <p class="text-sm text-ink-muted">{{ trans_choice(':count tool|:count tools', $category->tools_count) }}</p>
-    @endif
-    <x-icons.arrow-right class="mt-3 size-4 text-primary transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transition-none" />
-</a>
+@php $count = (int) ($category->tools_count ?? 0); @endphp
+<x-card size="sm" :hover="true" inner="flex">
+    <a href="{{ url('/'.$category->slug) }}" class="flex min-h-[104px] w-full flex-col gap-2 p-3.5 text-ink focus:outline-none focus-visible:bg-primary-soft">
+        <span class="grid size-8 place-items-center rounded-lg bg-primary-soft text-primary-ink">
+            <x-dynamic-component :component="$category->iconComponent()" class="size-[18px]" />
+        </span>
+        <span class="text-sm leading-5 font-semibold">{{ $category->name }}</span>
+        <span class="mt-auto text-xs text-ink-muted tabular-nums">{{ $count > 0 ? trans_choice(':count tool|:count tools', $count) : 'No tools yet' }}</span>
+    </a>
+</x-card>

@@ -5,7 +5,7 @@ description: "Step-by-step iloader setup: install the prerequisites, download th
 
 # How to install iloader
 
-These steps use version 2.4.3. Always download from the [official GitHub releases page](https://github.com/nab138/iloader/releases/latest) or [iloader.app](https://iloader.app).
+These steps use version 2.4.4. Always download from the [official GitHub releases page](https://github.com/nab138/iloader/releases/latest) or [iloader.app](https://iloader.app).
 
 ## Before you start
 
@@ -76,6 +76,6 @@ NixOS users can install `iloader` from nixpkgs-unstable. Community packages for 
 - Open "View Logs" in the app. If it shows nothing, set the log level to Debug.
 - Saved log files are in `%APPDATA%\me.nabdev.iloader\logs` on Windows, `~/Library/Application Support/me.nabdev.iloader/logs` on macOS and `~/.local/share/me.nabdev.iloader/logs/` on Linux.
 - Copy the full error message when asking for help on the idevice Discord server or in a [GitHub issue](https://github.com/nab138/iloader/issues).
-- Login problems on version 2.4.3: use "Reset Anisette State" before signing in again.
+- Login problems: update to the latest version, then use "Reset Anisette State" before signing in again.
 
 Back to the [iloader overview](/iloader).

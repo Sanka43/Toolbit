@@ -7,7 +7,7 @@
     <div class="mx-auto max-w-6xl px-4 pb-12 sm:px-6 lg:px-8">
         <h1 class="mt-4 mb-6 text-[28px] leading-[34px] font-bold tracking-tight md:mb-8 md:text-4xl md:leading-[44px]">Blog</h1>
         @if ($posts->isNotEmpty())
-            <div class="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-6">
+            <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
                 @foreach ($posts as $post)<x-post-card :post="$post" />@endforeach
             </div>
             <div class="mt-8">{{ $posts->links() }}</div>

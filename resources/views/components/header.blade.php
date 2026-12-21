@@ -1,34 +1,32 @@
 @php
     $nav = [
-        ['label' => 'Home', 'url' => url('/'), 'active' => request()->is('/')],
         ['label' => 'All Tools', 'url' => url('/all-tools'), 'active' => request()->is('all-tools')],
         ['label' => 'Categories', 'url' => url('/categories'), 'active' => request()->is('categories')],
         ['label' => 'Blog', 'url' => url('/blog'), 'active' => request()->is('blog', 'blog/*')],
         ['label' => 'About', 'url' => url('/about'), 'active' => request()->is('about')],
-        ['label' => 'Contact', 'url' => url('/contact'), 'active' => request()->is('contact')],
     ];
 @endphp
 <header
     x-data="{ open: false, close(focus = true) { this.open = false; document.body.classList.remove('overflow-hidden'); if (focus) this.$refs.toggle.focus() } }"
     x-effect="open && document.body.classList.add('overflow-hidden')"
     @keydown.escape.window="open && close()"
-    class="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur"
+    @resize.window="open && innerWidth >= 768 && close(false)"
+    class="sticky top-0 z-40 border-b border-line bg-surface"
 >
-    <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        <a href="{{ url('/') }}" aria-label="Toolbit home" class="flex items-center gap-2 rounded-md text-xl font-extrabold tracking-tight text-ink focus-ring">
-            <x-icons.logo class="size-6 text-primary" />
-            <span>Tool<span class="text-primary">bit</span></span>
+    <div class="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 md:h-16 md:gap-6 lg:px-8">
+        <a href="{{ url('/') }}" aria-label="Toolbit home" class="flex shrink-0 items-center rounded-md focus-ring">
+            <x-brand.logo />
         </a>
 
-        <nav aria-label="Main" class="hidden lg:block">
-            <ul class="flex items-center gap-1">
+        <nav aria-label="Main" class="hidden md:block">
+            <ul class="flex items-center gap-6">
                 @foreach ($nav as $item)
                     <li>
                         <a href="{{ $item['url'] }}"
                            @if ($item['active']) aria-current="page" @endif
                            @class([
-                               'rounded-md px-3 py-2 text-sm font-medium transition-colors duration-150 motion-reduce:transition-none focus-ring',
-                               'bg-primary-soft text-primary' => $item['active'],
+                               'rounded py-2 text-[13px] font-medium transition-colors duration-150 motion-reduce:transition-none focus-ring',
+                               'text-primary-ink' => $item['active'],
                                'text-ink-muted hover:text-ink' => ! $item['active'],
                            ])>{{ $item['label'] }}</a>
                     </li>
@@ -36,15 +34,12 @@
             </ul>
         </nav>
 
-        <div class="flex items-center gap-1">
-            <a href="{{ url('/all-tools') }}" aria-label="Search tools"
-               @if (request()->is('/')) @click.prevent="document.getElementById('hero-search')?.focus()" @endif
-               class="hidden size-11 place-items-center rounded-lg text-ink-muted hover:bg-bg-subtle hover:text-ink md:grid focus-ring">
-                <x-icons.search />
-            </a>
+        <div class="flex items-center gap-2">
+            <x-search variant="compact" id="header-search" class="hidden sm:block sm:w-48 lg:w-64" />
+            <x-theme-toggle />
             <button type="button" x-ref="toggle" @click="open ? close() : open = true"
                     :aria-expanded="open.toString()" aria-expanded="false" aria-controls="mobile-menu"
-                    class="grid size-11 place-items-center rounded-lg text-ink hover:bg-bg-subtle lg:hidden focus-ring">
+                    class="grid size-10 place-items-center rounded-[10px] border border-line bg-surface text-ink hover:border-primary md:hidden focus-ring">
                 <span class="sr-only" x-text="open ? 'Close menu' : 'Open menu'">Open menu</span>
                 <x-icons.menu class="size-6" x-show="!open" />
                 <x-icons.x class="size-6" x-show="open" x-cloak />
@@ -52,8 +47,8 @@
         </div>
     </div>
 
-    <div id="mobile-menu" x-show="open" x-cloak class="absolute inset-x-0 top-16 max-h-[calc(100vh-4rem)] overflow-y-auto border-b border-line bg-white shadow-lg lg:hidden">
-        <div class="p-4">
+    <div id="mobile-menu" x-show="open" x-cloak class="absolute inset-x-0 top-14 max-h-[calc(100dvh-3.5rem)] overflow-y-auto border-b border-line bg-surface shadow-lg md:hidden">
+        <div class="p-4 sm:hidden">
             <x-search variant="compact" id="mobile-search" />
         </div>
         <nav aria-label="Mobile">
@@ -64,7 +59,7 @@
                            @if ($item['active']) aria-current="page" @endif
                            @class([
                                'flex h-12 items-center border-b border-line px-4 text-base font-medium focus-ring',
-                               'bg-primary-soft text-primary' => $item['active'],
+                               'bg-primary-soft text-primary-ink' => $item['active'],
                                'text-ink' => ! $item['active'],
                            ])>{{ $item['label'] }}</a>
                     </li>

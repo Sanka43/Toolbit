@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Facades\Vite;
 
 class Tool extends Model
 {
@@ -31,6 +32,26 @@ class Tool extends Model
     public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);
+    }
+
+    /**
+     * Real app icon from tools/<slug>/icon.{svg,png,webp}, versioned through Vite.
+     * Null when the tool has none (views fall back to the Toolbit mark).
+     */
+    public function iconUrl(): ?string
+    {
+        foreach (['svg', 'png', 'webp'] as $ext) {
+            $rel = "tools/{$this->slug}/icon.{$ext}";
+            if (is_file(base_path($rel))) {
+                try {
+                    return Vite::asset($rel);
+                } catch (\Throwable) {
+                    return null;
+                }
+            }
+        }
+
+        return null;
     }
 
     public function scopePublished(Builder $query): void
