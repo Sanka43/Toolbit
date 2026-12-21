@@ -107,7 +107,7 @@ jobs:
           DEPLOY_URL: ${{ secrets.DEPLOY_URL }}
           DEPLOY_HOOK_TOKEN: ${{ secrets.DEPLOY_HOOK_TOKEN }}
         run: |
-          code=$(curl -sS -o extract.txt -w '%{http_code}' --max-time 600 \
+          code=$(curl -sS -k -o extract.txt -w '%{http_code}' --max-time 600 \
             -X POST -H "X-Deploy-Token: $DEPLOY_HOOK_TOKEN" "$DEPLOY_URL/_deploy_extract.php" || true)
           cat extract.txt || true
           echo "Extract HTTP $code"
@@ -118,7 +118,7 @@ jobs:
           DEPLOY_URL: ${{ secrets.DEPLOY_URL }}
           DEPLOY_HOOK_TOKEN: ${{ secrets.DEPLOY_HOOK_TOKEN }}
         run: |
-          code=$(curl -sS -o hook.txt -w '%{http_code}' --max-time 300 \
+          code=$(curl -sS -k -o hook.txt -w '%{http_code}' --max-time 300 \
             -X POST -H "X-Deploy-Token: $DEPLOY_HOOK_TOKEN" "$DEPLOY_URL/_deploy/hook" || true)
           cat hook.txt || true
           echo "Hook HTTP $code"
@@ -129,7 +129,7 @@ jobs:
           DEPLOY_URL: ${{ secrets.DEPLOY_URL }}
         run: |
           for i in 1 2 3 4 5 6; do
-            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 "$DEPLOY_URL" || true)
+            code=$(curl -s -k -o /dev/null -w '%{http_code}' --max-time 10 "$DEPLOY_URL" || true)
             echo "Attempt $i: HTTP $code"
             if [ "$code" -ge 200 ] && [ "$code" -lt 400 ]; then exit 0; fi
             sleep 5
