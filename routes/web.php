@@ -5,7 +5,12 @@ use App\Http\Controllers\DeployHookController;
 use App\Http\Controllers\SiteController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\ToolController;
+use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
+use Illuminate\Cookie\Middleware\EncryptCookies;
+use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
+use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Support\Facades\Route;
+use Illuminate\View\Middleware\ShareErrorsFromSession;
 
 Route::controller(SiteController::class)->group(function () {
     Route::get('/', 'home')->name('home');
@@ -20,7 +25,8 @@ Route::controller(SiteController::class)->group(function () {
 
 Route::get('/blog/{slug}', [BlogController::class, 'show'])->where('slug', '[a-z0-9]+(?:-[a-z0-9]+)*')->name('blog.show');
 Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
-Route::post('/_deploy/hook', DeployHookController::class)->name('deploy.hook');
+Route::post('/_deploy/hook', DeployHookController::class)->name('deploy.hook')
+    ->withoutMiddleware([StartSession::class, ShareErrorsFromSession::class, EncryptCookies::class, AddQueuedCookiesToResponse::class, PreventRequestForgery::class]);
 
 // Root-level tool and category pages: must stay last. Tool pages resolve first; an unknown slug falls
 // through to a published category, otherwise 404. Tool slugs can't equal a category (tools:sync).
