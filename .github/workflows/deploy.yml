@@ -79,6 +79,8 @@ jobs:
           port: ${{ secrets.FTP_PORT || 21 }}
           protocol: ftps
           server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          timeout: 120000
+          log-level: verbose
           exclude: |
             **/.git*
             **/.git*/**
