@@ -16,6 +16,7 @@ class DeployHookController extends Controller
     private const COMMANDS = [
         'optimize:clear' => [],
         'migrate' => ['--force' => true],
+        'db:seed' => ['--class' => 'CategorySeeder', '--force' => true],
         'tools:sync' => [],
         'blog:sync' => [],
         'config:cache' => [],
