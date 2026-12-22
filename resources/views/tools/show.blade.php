@@ -111,9 +111,15 @@
                     @endforeach
                 </ul>
                 <p class="mt-3 text-xs leading-5 text-ink-muted">
-                    Screenshots &copy; 2026 rajpoot-8047, from the
-                    <a href="{{ $repoUrl }}" rel="nofollow noopener" class="underline underline-offset-2 hover:text-primary-ink">{{ $repoName }}</a>
-                    repository, used under its MIT showcase licence
+                    @if ($license)
+                        Screenshots from the
+                        <a href="{{ $repoUrl }}" rel="nofollow noopener" class="underline underline-offset-2 hover:text-primary-ink">{{ $repoName }}</a>
+                        repository, &copy; its authors, used under its {{ $license }} licence
+                    @else
+                        Screenshots &copy; 2026 rajpoot-8047, from the
+                        <a href="{{ $repoUrl }}" rel="nofollow noopener" class="underline underline-offset-2 hover:text-primary-ink">{{ $repoName }}</a>
+                        repository, used under its MIT showcase licence
+                    @endif
                     (<a href="{{ $repoUrl }}/blob/main/LICENSE" rel="nofollow noopener" class="underline underline-offset-2 hover:text-primary-ink">licence text</a>).
                 </p>
 
