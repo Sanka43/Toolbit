@@ -1,6 +1,6 @@
 ---
-title: "Google GNM: Open-Source 3D Human Head and Body Models for Python"
-description: "Google GNM is a free, Apache-2.0 family of 3D parametric human models (GNM Head, GNM Body preview) plus a prediction suite that fits 3D heads from photos and video in Python."
+title: "Google GNM: Open-Source 3D Head and Body Models"
+description: "Free Apache-2.0 3D human models: GNM Head, GNM Body preview and a Python suite that fits 3D heads from photos and video."
 ---
 
 # Google GNM
