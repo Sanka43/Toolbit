@@ -1,0 +1,22 @@
+{
+    "name": "Cinetic",
+    "slug": "cinetic",
+    "category": "developer-tools",
+    "status": "published",
+    "repo": "Leonxlnx/cinetic",
+    "description": "Open-source motion design skill for AI coding agents. Your agent scripts, animates, scores and checks launch films, demos and explainers, and you keep the editable source code.",
+    "version": "v3.0.0",
+    "released_at": "2026-12-16T15:27:17Z",
+    "license": "MIT",
+    "download": {
+        "url": "https://github.com/Leonxlnx/cinetic/releases/download/v3.0.0/cinetic-studio.zip",
+        "fallback": "https://github.com/Leonxlnx/cinetic/releases/latest"
+    },
+    "features": [
+        "Turns a written brief into a finished film: script, animated artwork, music cut and export check.",
+        "Delivers the source code with the video, so a word, colour or timing can be changed and re-rendered.",
+        "Ships as a standalone agent skill, plus Codex CLI and Claude Code plugins.",
+        "Local helper tools for pace review, side-by-side playback and export checks (Python 3.10+ and FFmpeg).",
+        "Defaults to 1920 × 1080 at 60 fps; the brief can ask for another size or length."
+    ]
+}

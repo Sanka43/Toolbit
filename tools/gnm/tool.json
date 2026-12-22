@@ -1,0 +1,30 @@
+{
+    "name": "GNM",
+    "slug": "gnm",
+    "category": "developer-tools",
+    "status": "published",
+    "repo": "google/GNM",
+    "description": "Google's open-source parametric 3D human models (GNM Head, GNM Body preview) and a prediction suite that fits 3D head meshes from photos and video. Python, Apache 2.0.",
+    "homepage": "https://google.github.io/GNM/",
+    "license": "Apache-2.0",
+    "download": {
+        "fallback": "https://github.com/google/GNM/releases"
+    },
+    "features": [
+        "GNM Head: 3D head and face model with separate control of identity, expression and pose, including eyes, teeth and tongue.",
+        "GNM Body (preview): full body, head and hands in one model with articulated pose and facial expressions.",
+        "GNM Head Prediction: turns ordinary photos and monocular video into expressive 3D head meshes and OpenXR blendshapes.",
+        "Backends for NumPy, JAX, PyTorch and TensorFlow.",
+        "Built only from consented or synthetic data, per the project site."
+    ],
+    "screenshots": [
+        {
+            "file": "gnm-body.png",
+            "alt": "GNM Body preview: parametric 3D full-body human models"
+        },
+        {
+            "file": "gnm-prediction.png",
+            "alt": "GNM Head Prediction estimating a 3D head from an image"
+        }
+    ]
+}
