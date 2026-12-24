@@ -1,5 +1,5 @@
 ---
-title: "How to Install BHTwitter on iPhone: Jailbreak, IPA, TrollStore"
+title: "How to Install BHTwitter on iPhone (Jailbreak, TrollStore)"
 description: "Install BHTwitter 4.4 on iOS: rootless or rootfull package, sideloaded IPA, TrollStore build, or build it yourself with Theos or GitHub Actions."
 ---
 
