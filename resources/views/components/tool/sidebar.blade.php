@@ -31,7 +31,7 @@
         <dl class="grid grid-cols-[auto_minmax(0,1fr)] gap-x-5 gap-y-2 text-sm leading-[22px] [&_dd]:break-words [&_dt]:text-ink-muted">
             @if ($tool->version)<dt>Version</dt><dd class="font-mono">{{ $tool->version }}</dd>@endif
             @if ($platforms->isNotEmpty())<dt>Platforms</dt><dd>{{ $platforms->map(fn ($p) => $platformNames[$p])->join(', ') }}</dd>@endif
-            @if ($license)<dt>License</dt><dd><a href="{{ $tool->repo_url }}/blob/HEAD/LICENSE" rel="nofollow noopener" class="{{ $link }}">{{ $license }}</a></dd>@endif
+            @if ($license)<dt>License</dt><dd><a href="{{ $tool->repo_url }}/blob/HEAD/{{ $tool->license_file ?: 'LICENSE' }}" rel="nofollow noopener" class="{{ $link }}">{{ $license }}</a></dd>@endif
             <dt>Source</dt><dd><a href="{{ $tool->repo_url }}" rel="nofollow noopener" class="{{ $link }}">{{ $repoName }}</a></dd>
             @if ($tool->homepage_url)<dt>Website</dt><dd><a href="{{ $tool->homepage_url }}" rel="nofollow noopener" target="_blank" class="{{ $link }}">{{ parse_url($tool->homepage_url, PHP_URL_HOST) }}</a></dd>@endif
             <dt>Category</dt><dd><a href="{{ url('/'.$tool->category->slug) }}" class="{{ $link }}">{{ $tool->category->name }}</a></dd>

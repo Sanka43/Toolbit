@@ -8,6 +8,7 @@
     "homepage": "https://www.ventoy.net",
     "version": "v1.1.19",
     "license": "GPL-3.0",
+    "license_file": "COPYING",
     "download": {
         "url": "https://github.com/ventoy/Ventoy/releases/download/v1.1.19/ventoy-1.1.19-windows.zip",
         "fallback": "https://github.com/ventoy/Ventoy/releases"

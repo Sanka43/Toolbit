@@ -11,7 +11,7 @@ class Tool extends Model
 {
     protected $fillable = [
         'name', 'slug', 'category_id', 'description', 'repo_url', 'homepage_url', 'download_url', 'fallback_url',
-        'downloads', 'version', 'released_at', 'platforms', 'file_size', 'license', 'features', 'screenshots',
+        'downloads', 'version', 'released_at', 'platforms', 'file_size', 'license', 'license_file', 'features', 'screenshots',
         'status', 'is_featured', 'sort_order', 'release_checked_at', 'release_notes',
     ];
 

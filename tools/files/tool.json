@@ -8,6 +8,7 @@
     "version": "v4.4",
     "released_at": "2026-12-06T20:51:19Z",
     "license": "MIT",
+    "license_file": "LICENSE-MIT",
     "homepage": "https://files.community",
     "download": {
         "fallback": "https://github.com/files-community/Files/releases/latest"

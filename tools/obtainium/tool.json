@@ -8,6 +8,7 @@
     "version": "v1.7.6",
     "released_at": "2026-12-18T05:01:20Z",
     "license": "GPL-3.0",
+    "license_file": "LICENSE.txt",
     "homepage": "https://obtainium.imranr.dev",
     "download": {
         "url": "https://github.com/ImranR98/Obtainium/releases/download/v1.7.6/app-release.apk",

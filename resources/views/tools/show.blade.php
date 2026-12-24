@@ -111,16 +111,10 @@
                     @endforeach
                 </ul>
                 <p class="mt-3 text-xs leading-5 text-ink-muted">
-                    @if ($license)
-                        Screenshots from the
-                        <a href="{{ $repoUrl }}" rel="nofollow noopener" class="underline underline-offset-2 hover:text-primary-ink">{{ $repoName }}</a>
-                        repository, &copy; its authors, used under its {{ $license }} licence
-                    @else
-                        Screenshots &copy; 2026 rajpoot-8047, from the
-                        <a href="{{ $repoUrl }}" rel="nofollow noopener" class="underline underline-offset-2 hover:text-primary-ink">{{ $repoName }}</a>
-                        repository, used under its MIT showcase licence
-                    @endif
-                    (<a href="{{ $repoUrl }}/blob/main/LICENSE" rel="nofollow noopener" class="underline underline-offset-2 hover:text-primary-ink">licence text</a>).
+                    Screenshots from the
+                    <a href="{{ $repoUrl }}" rel="nofollow noopener" class="underline underline-offset-2 hover:text-primary-ink">{{ $repoName }}</a>
+                    repository, &copy; its authors, used under {{ $license ? 'its '.$license.' licence' : 'the repository licence' }}
+                    (<a href="{{ $repoUrl }}/blob/HEAD/{{ $tool->license_file ?: 'LICENSE' }}" rel="nofollow noopener" class="underline underline-offset-2 hover:text-primary-ink">licence text</a>).
                 </p>
 
                 <dialog x-ref="box" @close="opener && opener.focus()" @click.self="close()" @keydown.left="go(-1)" @keydown.right="go(1)"

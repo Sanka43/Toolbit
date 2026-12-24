@@ -1,6 +1,7 @@
 <?php
 
 use App\Core\StructuredData;
+use App\Core\ToolManifest;
 use App\Core\ToolRegistry;
 use App\Models\Category;
 use App\Models\Tool;
@@ -76,7 +77,9 @@ it('renders the default tool page sections from the manifest', function () {
         ->assertSee('/releases/tag/v7.8.1', false)
         ->assertSee('alt="GameHub Arcade Library screen showing cards for all six games"', false)
         ->assertSee('/build/assets/gamehub-main', false)
-        ->assertSee('MIT showcase licence')
+        ->assertSee('used under the repository licence')
+        ->assertDontSee('MIT showcase licence')
+        ->assertSee('https://github.com/rajpoot-8047/2D-GameHub/blob/HEAD/LICENSE', false)
         ->assertDontSee('data-ad-slot', false)
         ->getContent();
 
@@ -161,4 +164,22 @@ it('splits the tool page into overview, section and FAQ cards', function () {
     $this->get('/iloader/how-to-install')->assertOk()
         ->assertSee('aria-current="page"', false)
         ->assertSee('Documentation &amp; guides', false);
+});
+
+it('links the licence to the manifest license_file when set', function () {
+    $this->artisan('tools:sync')->assertSuccessful();
+
+    $this->get('/files')
+        ->assertOk()
+        ->assertSee('https://github.com/files-community/Files/blob/HEAD/LICENSE-MIT', false)
+        ->assertDontSee('https://github.com/files-community/Files/blob/HEAD/LICENSE"', false);
+});
+
+it('rejects a license_file that escapes the repo path', function () {
+    $errors = ToolManifest::errors(array_merge(
+        json_decode(file_get_contents(base_path('tools/files/tool.json')), true),
+        ['license_file' => '../secret']
+    ), 'files');
+
+    expect(implode(' ', $errors))->toContain('license_file');
 });

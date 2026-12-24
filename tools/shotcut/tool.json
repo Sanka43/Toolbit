@@ -8,16 +8,39 @@
     "version": "v26.11.15",
     "released_at": "2026-11-16T21:01:18Z",
     "license": "GPL-3.0",
+    "license_file": "COPYING",
     "download": {
         "url": "https://github.com/mltframework/shotcut/releases/download/v26.11.15/shotcut-win64-26.11.15.exe",
         "fallback": "https://github.com/mltframework/shotcut/releases/latest"
     },
     "downloads": [
-        {"platform": "windows", "label": "Windows 10/11 x64 installer (.exe)", "file": "shotcut-win64-26.11.15.exe", "url": "https://github.com/mltframework/shotcut/releases/download/v26.11.15/shotcut-win64-26.11.15.exe", "size_bytes": 142844056},
-        {"platform": "macos", "label": "macOS (.dmg)", "file": "shotcut-macos-26.11.15.dmg", "url": "https://github.com/mltframework/shotcut/releases/download/v26.11.15/shotcut-macos-26.11.15.dmg", "size_bytes": 211234714},
-        {"platform": "linux", "label": "Linux x86_64 AppImage", "file": "shotcut-linux-x86_64-26.11.15.AppImage", "url": "https://github.com/mltframework/shotcut/releases/download/v26.11.15/shotcut-linux-x86_64-26.11.15.AppImage", "size_bytes": 216413376}
+        {
+            "platform": "windows",
+            "label": "Windows 10/11 x64 installer (.exe)",
+            "file": "shotcut-win64-26.11.15.exe",
+            "url": "https://github.com/mltframework/shotcut/releases/download/v26.11.15/shotcut-win64-26.11.15.exe",
+            "size_bytes": 142844056
+        },
+        {
+            "platform": "macos",
+            "label": "macOS (.dmg)",
+            "file": "shotcut-macos-26.11.15.dmg",
+            "url": "https://github.com/mltframework/shotcut/releases/download/v26.11.15/shotcut-macos-26.11.15.dmg",
+            "size_bytes": 211234714
+        },
+        {
+            "platform": "linux",
+            "label": "Linux x86_64 AppImage",
+            "file": "shotcut-linux-x86_64-26.11.15.AppImage",
+            "url": "https://github.com/mltframework/shotcut/releases/download/v26.11.15/shotcut-linux-x86_64-26.11.15.AppImage",
+            "size_bytes": 216413376
+        }
     ],
-    "platforms": ["windows", "macos", "linux"],
+    "platforms": [
+        "windows",
+        "macos",
+        "linux"
+    ],
     "features": [
         "Native timeline editing with no import step, and a multi-format timeline that mixes resolutions and frame rates.",
         "Wide audio, video and image format support through FFmpeg, including 4K and 8K.",

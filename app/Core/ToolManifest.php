@@ -103,6 +103,9 @@ class ToolManifest
         if (isset($m['released_at']) && is_string($m['released_at']) && strtotime($m['released_at']) === false) {
             $e[] = 'released_at must be a date';
         }
+        if (isset($m['license_file']) && (! is_string($m['license_file']) || ! preg_match('#^[A-Za-z0-9._-]+(/[A-Za-z0-9._-]+)*$#', $m['license_file']) || str_contains($m['license_file'], '..') || mb_strlen($m['license_file']) > 100)) {
+            $e[] = 'license_file must be a relative repo file path (letters, digits, . _ - /; max 100)';
+        }
         if (isset($m['featured']) && ! is_bool($m['featured'])) {
             $e[] = 'featured must be true or false';
         }
@@ -231,6 +234,7 @@ class ToolManifest
             'version' => $m['version'] ?? null,
             'released_at' => $m['released_at'] ?? null,
             'license' => $m['license'] ?? null,
+            'license_file' => $m['license_file'] ?? null,
             'file_size' => $m['file_size'] ?? null,
             'download_url' => $m['download']['url'] ?? ($downloads[0]['url'] ?? null),
             'fallback_url' => $m['download']['fallback'],

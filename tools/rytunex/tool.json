@@ -8,6 +8,7 @@
     "version": "v1.8.1",
     "released_at": "2026-12-16T14:30:31Z",
     "license": "AGPL-3.0",
+    "license_file": "LICENSE.md",
     "homepage": "https://rayenghanmi.github.io/rytunex/docs.html",
     "download": {
         "fallback": "https://github.com/rayenghanmi/rytunex/releases/latest"

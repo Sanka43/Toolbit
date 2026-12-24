@@ -45,6 +45,7 @@ class ToolsSync extends Command
                 'platforms' => $m['platforms'],
                 'file_size' => $m['file_size'],
                 'license' => $m['license'],
+                'license_file' => $m['license_file'],
                 'features' => $m['features'],
                 'screenshots' => $m['screenshots'],
                 'status' => $m['status'],

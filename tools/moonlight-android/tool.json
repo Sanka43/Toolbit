@@ -8,6 +8,7 @@
     "version": "v12.2",
     "released_at": "2026-09-12T19:28:27Z",
     "license": "GPL-3.0",
+    "license_file": "LICENSE.txt",
     "homepage": "https://moonlight-stream.org",
     "download": {
         "url": "https://github.com/moonlight-stream/moonlight-android/releases/download/v12.2/app-nonRoot-release.apk",

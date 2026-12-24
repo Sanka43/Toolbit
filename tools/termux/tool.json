@@ -24,5 +24,6 @@
     "platforms": [
         "android"
     ],
-    "featured": false
+    "featured": false,
+    "license_file": "LICENSE.md"
 }
