@@ -1,0 +1,38 @@
+{
+    "name": "Lutris",
+    "slug": "lutris",
+    "category": "games",
+    "status": "published",
+    "repo": "lutris/lutris",
+    "description": "Lutris is a free, open-source game launcher for Linux that installs and runs games from many platforms through Wine, emulators and engine re-implementations, with scripted installers.",
+    "version": "v0.5.23",
+    "released_at": "2026-11-26T01:45:06Z",
+    "license": "GPL-3.0",
+    "homepage": "https://lutris.net",
+    "download": {
+        "url": "https://github.com/lutris/lutris/releases/download/v0.5.23/Lutris-0.5.23-x86_64.AppImage",
+        "fallback": "https://github.com/lutris/lutris/releases/latest"
+    },
+    "downloads": [
+        {
+            "platform": "linux",
+            "label": "Linux (x86_64 AppImage)",
+            "file": "Lutris-0.5.23-x86_64.AppImage",
+            "url": "https://github.com/lutris/lutris/releases/download/v0.5.23/Lutris-0.5.23-x86_64.AppImage",
+            "size_bytes": 137761984
+        }
+    ],
+    "platforms": [
+        "linux"
+    ],
+    "features": [
+        "One interface for games from many platforms, built on existing emulators, engine re-implementations and compatibility layers.",
+        "Connects to Humble Bundle, GOG and Steam to make your game libraries available.",
+        "Automated installers written as scripts in JSON or YAML.",
+        "Optional lutris.net account that syncs your library; only a token is stored, not your login credentials.",
+        "Game, runner and system configuration layers: game settings override runner settings, which override system settings.",
+        "Command-line options to list games, install runners, run a program in the Lutris runtime and generate a launch script.",
+        "Export and import of games as archives.",
+        "lutris: links that install a game or launch it if it is already installed."
+    ]
+}
