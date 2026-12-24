@@ -1,0 +1,35 @@
+{
+    "name": "PCL CE",
+    "slug": "pcl-ce",
+    "category": "games",
+    "status": "published",
+    "repo": "PCL-Community/PCL-CE",
+    "description": "PCL CE (PCL Community Edition) is a community-developed Minecraft launcher based on the open-source PCL code, with features and improvements the main PCL line does not yet have.",
+    "version": "v2.15.1",
+    "released_at": "2026-10-20T12:47:51Z",
+    "license": "Apache-2.0 and custom PCL licence",
+    "download": {
+        "url": "https://github.com/PCL-Community/PCL-CE/releases/download/v2.15.1/PCL2_CE_Release_x64.exe",
+        "fallback": "https://github.com/PCL-Community/PCL-CE/releases/latest"
+    },
+    "downloads": [
+        {
+            "platform": "windows",
+            "label": "Windows (x64)",
+            "file": "PCL2_CE_Release_x64.exe",
+            "url": "https://github.com/PCL-Community/PCL-CE/releases/download/v2.15.1/PCL2_CE_Release_x64.exe",
+            "size_bytes": 23486024
+        }
+    ],
+    "platforms": [
+        "windows"
+    ],
+    "features": [
+        "Community edition built on the open-source PCL code, with features and improvements not yet in the main PCL line.",
+        "Windows builds for x64 and ARM64; the README requires the .NET 10 Runtime.",
+        "The README also lists support tiers for Linux (x64 and ARM64) and macOS (Apple Silicon and Intel).",
+        "Windows releases are single .exe files, each with a Sigstore bundle file next to it.",
+        "Community-supported: user and developer groups are listed in the README.",
+        "Version numbers do not strictly match the main PCL line, and issues go to this repository."
+    ]
+}
