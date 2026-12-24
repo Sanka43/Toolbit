@@ -1,0 +1,35 @@
+{
+    "name": "LosslessCut",
+    "slug": "lossless-cut",
+    "category": "system-utilities",
+    "status": "published",
+    "repo": "mifi/lossless-cut",
+    "description": "LosslessCut is a free, open-source FFmpeg GUI for fast, lossless cutting, trimming and merging of video and audio files, plus remuxing, track editing, chapters and snapshots, for Windows, macOS and Linux.",
+    "version": "v3.70.2",
+    "released_at": "2026-10-28T06:48:01Z",
+    "license": "GPL-2.0",
+    "download": {
+        "url": "https://github.com/mifi/lossless-cut/releases/download/v3.70.2/LosslessCut-win-x64.7z",
+        "fallback": "https://github.com/mifi/lossless-cut/releases/latest"
+    },
+    "downloads": [
+        {"platform": "windows", "label": "Windows x64 (.7z, extract and run)", "file": "LosslessCut-win-x64.7z", "url": "https://github.com/mifi/lossless-cut/releases/download/v3.70.2/LosslessCut-win-x64.7z", "size_bytes": 151717535},
+        {"platform": "macos", "label": "macOS Apple silicon (.dmg)", "file": "LosslessCut-mac-arm64.dmg", "url": "https://github.com/mifi/lossless-cut/releases/download/v3.70.2/LosslessCut-mac-arm64.dmg", "size_bytes": 165792537},
+        {"platform": "linux", "label": "Linux x64 AppImage", "file": "LosslessCut-linux-x86_64.AppImage", "url": "https://github.com/mifi/lossless-cut/releases/download/v3.70.2/LosslessCut-linux-x86_64.AppImage", "size_bytes": 221357823}
+    ],
+    "platforms": ["windows", "macos", "linux"],
+    "features": [
+        "Cut and trim video and audio losslessly, in seconds, with no re-encode.",
+        "Merge cut segments, or whole files with identical codecs, losslessly.",
+        "Add, remove, replace or extract tracks: audio, subtitles and more.",
+        "Change the container format (remux), for example from MKV to MP4, without re-encoding.",
+        "Segments, markers and tags, with import and export of chapters, CSV, EDL and more.",
+        "Detect scenes, black frames and silence, and split by them.",
+        "Edit metadata and rotation, and create chapters.",
+        "Opens almost any format FFmpeg can decode, even ones your player cannot play.",
+        "Snapshots and frame export, keyboard shortcuts, a CLI and an HTTP API."
+    ],
+    "screenshots": [
+        {"file": "lossless-cut-segments-and-export.webp", "alt": "LosslessCut main window with a video preview, a segment list on the right, a coloured timeline of segments and the Export button"}
+    ]
+}
