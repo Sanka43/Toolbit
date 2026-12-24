@@ -1,0 +1,35 @@
+{
+    "name": "Files",
+    "slug": "files",
+    "category": "system-utilities",
+    "status": "published",
+    "repo": "files-community/Files",
+    "description": "Files is a free, open-source file manager for Windows with tabs, dual pane, a columns layout, colour tags, a command palette and built-in Git, made to be used alongside File Explorer.",
+    "version": "v4.4",
+    "released_at": "2026-12-06T20:51:19Z",
+    "license": "MIT",
+    "homepage": "https://files.community",
+    "download": {
+        "fallback": "https://github.com/files-community/Files/releases/latest"
+    },
+    "platforms": [
+        "windows"
+    ],
+    "features": [
+        "Tabs, plus reopening of closed tabs with Ctrl+Shift+T.",
+        "Dual pane: two folders side by side in one window, with drag and drop between them.",
+        "Columns layout: each folder you open appears as a new column next to the last one.",
+        "Colour tags for files and folders, with tag shortcuts in the sidebar.",
+        "Omnibar and command palette: find any command, with shortcuts you can change.",
+        "Built-in Git view: changed files, last commit, author and SHA, plus branch, pull and push.",
+        "Customisable toolbar, folder sizes in the file list and custom backgrounds.",
+        "Smart extract for archives and password-protected 7z and ZIP creation.",
+        "File hashes (MD5, SHA-1, SHA-256) in Properties, filter by name, compact overlay window."
+    ],
+    "screenshots": [
+        {
+            "file": "files-file-manager-window.webp",
+            "alt": "Files file manager window with a tab bar, an address bar, a sidebar with pinned folders, drives and cloud storage, a toolbar and a grid of folders and documents"
+        }
+    ]
+}

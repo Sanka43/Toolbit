@@ -16,7 +16,7 @@ Add one at a time, in this order. Each tool: `tools/<slug>/` (tool.json + long i
 | 10 | [x] | BandarHL/BHTwitter | bhtwitter |
 | 11 | [x] | mifi/lossless-cut | lossless-cut |
 | 12 | [x] | mltframework/shotcut | shotcut |
-| 13 | [ ] | files-community/Files | files |
+| 13 | [x] | files-community/Files | files |
 | 14 | [ ] | ImranR98/Obtainium | obtainium |
 | 15 | [ ] | lutris/lutris | lutris |
 | 16 | [ ] | PCL-community/PCL-CE | pcl-ce |
