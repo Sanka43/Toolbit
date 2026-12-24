@@ -1,0 +1,38 @@
+{
+    "name": "ApkStart",
+    "slug": "apkstart",
+    "category": "mobile-tools",
+    "status": "published",
+    "repo": "routinemiku/apkstart",
+    "description": "Free, open-source Android app runner for Windows 10/11 x64. Double-click an .apk to install it, get a desktop icon and run the app in its own window, with a self-contained Android runtime.",
+    "version": "v0.6.7",
+    "released_at": "2026-12-15T13:58:51Z",
+    "license": "MIT",
+    "download": {
+        "url": "https://github.com/RoutineMiku/apkstart/releases/download/v0.6.7/ApkStart-v0.6.7-win64-portable.zip",
+        "fallback": "https://github.com/routinemiku/apkstart/releases/latest"
+    },
+    "downloads": [
+        {"platform": "windows", "label": "Windows portable (.zip, downloads the runtime on first start)", "file": "ApkStart-v0.6.7-win64-portable.zip", "url": "https://github.com/RoutineMiku/apkstart/releases/download/v0.6.7/ApkStart-v0.6.7-win64-portable.zip", "size_bytes": 103480094}
+    ],
+    "platforms": ["windows"],
+    "features": [
+        "Double-click an .apk file to install it, create a desktop and Start menu shortcut with the app's own icon, and run it in its own window.",
+        "Self-contained Android runtime (adb, Android Emulator and an Android system image); no third-party emulator needed.",
+        "Full-screen or resizable window mode with F11, and a remembered size for each app.",
+        "Two-way shared folder between Windows and Android, kept in sync.",
+        "Built-in checks and auto-diagnosis for hardware acceleration, adb connection, storage and network.",
+        "Online updates that test GitHub and Gitee and pick the faster source.",
+        "Interface in several languages, including English; open source under the MIT license, no ads."
+    ],
+    "screenshots": [
+        {
+            "file": "apkstart-main-window.webp",
+            "alt": "ApkStart main window showing the Android runtime setup checklist with adb, emulator, system image and hardware acceleration ready"
+        },
+        {
+            "file": "apkstart-runtime-setup.webp",
+            "alt": "ApkStart runtime setup wizard asking to enable hardware acceleration before the first start"
+        }
+    ]
+}

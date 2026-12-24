@@ -7,7 +7,7 @@ Add one at a time, in this order. Each tool: `tools/<slug>/` (tool.json + long i
 | 1 | [x] | claration/feather | feather |
 | 2 | [x] | Nyasami/Ksign | ksign |
 | 3 | SKIP (adult-content gallery viewer; does not fit a general catalogue, ad/SEO risk. Default taken 2026-12-24, no answer from Sanka) | xiaojieonly/Ehviewer_CN_SXJ | ehviewer-cn-sxj |
-| 4 | [ ] | routinemiku/apkstart | apkstart |
+| 4 | [x] | routinemiku/apkstart | apkstart |
 | 5 | [ ] | Koimsurai/Arke | arke |
 | 6 | SKIP (repo archived on GitHub) | filebrowser/filebrowser | filebrowser |
 | 7 | SKIP (repo archived on GitHub) | venera-app/venera | venera |
