@@ -60,8 +60,8 @@ This route builds an IPA or package in your own copy of the repository.
 
 The README describes a local build with Theos.
 
-1. Install [Theos](https://github.com/theos/theos).
-2. For sideload or TrollStore builds, install [cyan](https://github.com/asdfzxcvbn/pyzule-rw).
+1. Install Theos.
+2. For sideload or TrollStore builds, install cyan (the pyzule-rw project).
 3. Clone the repository with its submodules and make the script executable:
 
 ```bash

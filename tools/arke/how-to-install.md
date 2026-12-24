@@ -47,7 +47,7 @@ Save `arke-0.15.0.exe` in any folder, for example a USB drive or `C:\Tools`, and
 
 ## Install with Scoop
 
-If you use [Scoop](https://scoop.sh), run these commands. The README says Scoop then keeps Arke up to date:
+If you use Scoop, run these commands. The README says Scoop then keeps Arke up to date:
 
 ```bash
 scoop bucket add arke https://github.com/Koimsurai/scoop-bucket

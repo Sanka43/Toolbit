@@ -28,9 +28,9 @@ YTLite only runs on iOS. The README and FAQ give three routes, and the right one
 
 The FAQ describes this route for a jailbroken device:
 
-1. [Jailbreak your device](https://ios.cfw.guide/get-started/), using the guide linked in the FAQ.
+1. Jailbreak your device, using the guide linked in the FAQ.
 2. Install the latest YouTube version your iOS release supports from the App Store.
-3. Install YouTube Plus as a tweak. The FAQ points to the author's page at [dvntm0.github.io](http://dvntm0.github.io/#jb) for the jailbreak instructions.
+3. Install YouTube Plus as a tweak. The FAQ points to the author's page (dvntm0.github.io) for the jailbreak instructions.
 4. Open YouTube and look for YouTube Plus in its settings.
 
 The `.deb` files on the release page are the tweak packages for this route.
@@ -39,8 +39,8 @@ The `.deb` files on the release page are the tweak packages for this route.
 
 This second route from the FAQ needs a device where TrollStore works:
 
-1. [Install TrollStore](https://ios.cfw.guide/installing-trollstore/) by following the guide linked in the FAQ.
-2. Install [TrollFools](https://github.com/Lessica/TrollFools/releases/) from its releases.
+1. Install TrollStore by following the guide linked in the FAQ.
+2. Install TrollFools from its releases.
 3. Install the latest supported YouTube version from the App Store.
 4. Use TrollFools to inject YouTube Plus into the YouTube app. The FAQ links the [YTLite releases](https://github.com/dayanch96/YTLite/releases/) as the source of the tweak.
 

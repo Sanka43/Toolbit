@@ -26,7 +26,7 @@ These come from the project's README and release notes:
 - **AltStore repository support.** You can add AltStore-style sources and install apps listed in them. The v2.10.1 release also added MikeBuildsApps as a default source.
 - **App and certificate details.** View detailed information about your apps and certificates. v2.10.1 added minimum iOS information to the app details.
 - **Signing options** for modifying an app, such as its appearance and support for the Files app. They include patching apps for compatibility and for Liquid Glass, Apple's newer interface style. v2.10.1 added an option to force-disable Liquid Glass and an option to merge entitlements.
-- **Tweak support** for advanced users, using [Ellekit](https://github.com/tealbathingsuit/ellekit) for injection. Feather can inject `.deb` and `.dylib` files.
+- **Tweak support** for advanced users, using Ellekit for injection. Feather can inject `.deb` and `.dylib` files.
 - **An update checker** for the apps in your library (new in v2.10.1).
 - **Localization.** All translations live in `Feather/Resources/Localizable.xcstrings`, and v2.10.1 added Korean.
 - **No tracking or analytics**, which is the project's own statement in its README.

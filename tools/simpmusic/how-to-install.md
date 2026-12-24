@@ -63,7 +63,7 @@ The README notes that some distributions may have stability issues, and that ARM
 
 ## First start
 
-Open the app and you land on Home. The README describes YouTube sign-ins (including multiple accounts) for personalised data and library sync. The project has a [log-in guide for the desktop app](https://www.simpmusic.org/blogs/en/how-to-log-in-on-desktop-app), and the release notes mention a QR-code way to send sign-ins from Android to Desktop. Settings has a search box and a Lyrics section for choosing your lyrics sources.
+Open the app and you land on Home. The README describes YouTube sign-ins (including multiple accounts) for personalised data and library sync. The project has a log-in guide for the desktop app on its own website, and the release notes mention a QR-code way to send sign-ins from Android to Desktop. Settings has a search box and a Lyrics section for choosing your lyrics sources.
 
 ## Updates
 
