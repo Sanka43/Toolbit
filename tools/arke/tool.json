@@ -1,0 +1,39 @@
+{
+    "name": "Arke",
+    "slug": "arke",
+    "category": "system-utilities",
+    "status": "published",
+    "repo": "Koimsurai/Arke",
+    "description": "Free, open-source file explorer for Windows 10/11, written in Rust. GPU-rendered and built to stay responsive, with tabs, split view, Quick Look previews and instant whole-drive search.",
+    "version": "v0.15.0",
+    "released_at": "2026-12-24T08:33:50Z",
+    "license": "AGPL-3.0",
+    "download": {
+        "url": "https://github.com/Koimsurai/Arke/releases/download/v0.15.0/arke-0.15.0-setup.exe",
+        "fallback": "https://github.com/Koimsurai/Arke/releases/latest"
+    },
+    "downloads": [
+        {"platform": "windows", "label": "Windows x64 installer (.exe)", "file": "arke-0.15.0-setup.exe", "url": "https://github.com/Koimsurai/Arke/releases/download/v0.15.0/arke-0.15.0-setup.exe", "size_bytes": 22426025}
+    ],
+    "platforms": ["windows"],
+    "features": [
+        "Listing, sorting, thumbnails, search and file operations run off the UI thread, so the window stays responsive on large folders and offline network shares.",
+        "Instant search from a file name index of local drives, with filters for type, size and date, plus search inside files.",
+        "Tabs in a vertical sidebar, workspaces, and split view with two panes that browse in sync or compare contents.",
+        "Press Space for Quick Look previews of images, camera raw, PDF, Office, Markdown, code, archives, video and audio.",
+        "Details, List, icon, column and Photos views; each folder remembers its view, sorting, grouping and columns.",
+        "Parallel file copies, pausable jobs, undo and redo, batch rename and a Shelf for collecting files.",
+        "Network shares, OneDrive status, phones, SFTP, WebDAV and FTP (experimental), and zip, 7z, tar and RAR archives.",
+        "Layout editor, light, dark and dark gray themes, accent colors, and remappable keyboard shortcuts with screen reader support.",
+        "No telemetry, accounts or ads; free and open source under AGPL-3.0."
+    ],
+    "screenshots": [
+        {"file": "arke-file-explorer-window.webp", "alt": "Arke file explorer showing a folder with a file list, a preview pane for an image and the right-click context menu"},
+        {"file": "arke-split-view.webp", "alt": "Arke tab split into two panes, details view on the left and icon view on the right"},
+        {"file": "arke-quick-look-preview.webp", "alt": "Arke Quick Look previewing a Markdown file"},
+        {"file": "arke-context-menu.webp", "alt": "Arke's own context menu with cut, copy, rename and delete icons and common file commands"},
+        {"file": "arke-themes-and-accent-colors.webp", "alt": "Arke theme and accent color settings in light and dark modes"},
+        {"file": "arke-layout-editor.webp", "alt": "Arke layout editor with the Delete toolbar button being dragged into the bin"},
+        {"file": "arke-photos-view.webp", "alt": "Arke Photos view showing pictures at their own shapes grouped by month"}
+    ]
+}
