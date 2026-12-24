@@ -1,0 +1,28 @@
+{
+    "name": "YTLite",
+    "slug": "ytlite",
+    "category": "mobile-tools",
+    "status": "published",
+    "repo": "dayanch96/YTLite",
+    "description": "YouTube Plus (formerly YTLite) is a tweak for the iOS YouTube app with over a hundred options: video and audio downloads, interface and player settings, built-in SponsorBlock, Picture-in-Picture, 4K quality and Return YouTube Dislike.",
+    "version": "v6.0.3",
+    "released_at": "2026-12-21T03:02:08Z",
+    "download": {
+        "url": "https://github.com/dayanch96/YTLite/releases/download/v6.0.3/com.dvntm.ytlite_6.0.3_iphoneos-arm64.deb",
+        "fallback": "https://github.com/dayanch96/YTLite/releases/latest"
+    },
+    "downloads": [
+        {"platform": "ios", "label": "iOS tweak package (.deb, arm64)", "file": "com.dvntm.ytlite_6.0.3_iphoneos-arm64.deb", "url": "https://github.com/dayanch96/YTLite/releases/download/v6.0.3/com.dvntm.ytlite_6.0.3_iphoneos-arm64.deb", "size_bytes": 14115940}
+    ],
+    "platforms": ["ios"],
+    "features": [
+        "Download videos, audio (with audio track selection), thumbnails, posts and profile pictures.",
+        "Copy video, comment and post information.",
+        "Interface customization: remove feed elements, reorder tabs, OLED mode and a Shorts-only mode.",
+        "Player settings: gestures, default quality and preferred audio track.",
+        "Save, load and restore settings, and clear the cache once or on every app start.",
+        "Built-in SponsorBlock.",
+        "Bundled tweaks: YouPiP (Picture-in-Picture), YTUHD (1440p and 2160p), Return YouTube Dislikes, YouQuality and DontEatMyContent.",
+        "Over a hundred customizable options, found in the YouTube app's own Settings."
+    ]
+}
