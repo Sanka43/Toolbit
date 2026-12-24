@@ -1,0 +1,32 @@
+{
+    "name": "Open Video Downloader",
+    "slug": "youtube-dl-gui",
+    "category": "system-utilities",
+    "status": "published",
+    "repo": "jely2002/youtube-dl-gui",
+    "description": "Open Video Downloader (youtube-dl-gui) is a free, open-source desktop app that wraps yt-dlp so you can download video, audio, subtitles and metadata from many sites without the command line.",
+    "version": "app-v3.2.1",
+    "released_at": "2026-07-05T12:06:40Z",
+    "license": "AGPL-3.0",
+    "homepage": "https://jely2002.github.io/youtube-dl-gui",
+    "download": {
+        "url": "https://github.com/jely2002/youtube-dl-gui/releases/download/app-v3.2.1/Open.Video.Downloader_3.2.1_x64-setup.exe",
+        "fallback": "https://github.com/jely2002/youtube-dl-gui/releases/latest"
+    },
+    "downloads": [
+        {"platform": "windows", "label": "Windows x64 (setup .exe)", "file": "Open.Video.Downloader_3.2.1_x64-setup.exe", "url": "https://github.com/jely2002/youtube-dl-gui/releases/download/app-v3.2.1/Open.Video.Downloader_3.2.1_x64-setup.exe", "size_bytes": 4480753},
+        {"platform": "macos", "label": "macOS Apple silicon (.dmg)", "file": "Open.Video.Downloader_3.2.1_aarch64.dmg", "url": "https://github.com/jely2002/youtube-dl-gui/releases/download/app-v3.2.1/Open.Video.Downloader_3.2.1_aarch64.dmg", "size_bytes": 7454313},
+        {"platform": "linux", "label": "Linux x64 AppImage", "file": "Open.Video.Downloader_3.2.1_amd64.AppImage", "url": "https://github.com/jely2002/youtube-dl-gui/releases/download/app-v3.2.1/Open.Video.Downloader_3.2.1_amd64.AppImage", "size_bytes": 117205210}
+    ],
+    "platforms": ["windows", "macos", "linux"],
+    "features": [
+        "Downloads video, audio, subtitles and metadata from many websites, built on yt-dlp.",
+        "Choose resolution, frame rate and output format such as MP4 or MKV, or extract only audio.",
+        "Downloads whole playlists, with a queue that balances several downloads.",
+        "Custom download folder and filename presets or templates.",
+        "Browser cookie files, basic auth and video passwords for sites that need them.",
+        "Updates the app and yt-dlp automatically (GitHub build).",
+        "Light and dark mode, notifications and shortcuts.",
+        "Windows, macOS and Linux builds, no command line needed."
+    ]
+}
