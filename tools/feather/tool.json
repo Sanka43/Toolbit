@@ -1,0 +1,36 @@
+{
+    "name": "Feather",
+    "slug": "feather",
+    "category": "mobile-tools",
+    "status": "published",
+    "repo": "claration/feather",
+    "description": "Free, open-source on-device iOS and iPadOS app signer and installer. Sign IPA files with your own Apple Developer certificate, add AltStore-style sources and install apps without a computer.",
+    "version": "v2.10.1",
+    "released_at": "2026-12-09T05:49:34Z",
+    "license": "GPL-3.0",
+    "download": {
+        "url": "https://github.com/claration/feather/releases/download/v2.10.1/Feather.ipa",
+        "fallback": "https://github.com/claration/feather/releases/latest"
+    },
+    "downloads": [
+        {"platform": "ios", "label": "iOS and iPadOS app (.ipa)", "file": "Feather.ipa", "url": "https://github.com/claration/feather/releases/download/v2.10.1/Feather.ipa", "size_bytes": 14207944},
+        {"platform": "macos", "label": "Mac Catalyst build (.zip)", "file": "Feather_Catalyst.zip", "url": "https://github.com/claration/feather/releases/download/v2.10.1/Feather_Catalyst.zip", "size_bytes": 22864087}
+    ],
+    "platforms": ["ios", "macos"],
+    "features": [
+        "Signs and installs IPA files on the device itself, using a certificate from the Apple Developer Program.",
+        "Supports AltStore repositories (sources), so apps from a source can be browsed and installed.",
+        "Shows detailed information about apps and your certificates.",
+        "Configurable signing options for modifying an app, including patching for compatibility and Liquid Glass, and merging entitlements.",
+        "Tweak support through Ellekit: inject .deb and .dylib files.",
+        "App update checker inside the library (added in v2.10.1).",
+        "No tracking or analytics, according to the README.",
+        "Free and open source under GPL-3.0."
+    ],
+    "screenshots": [
+        {
+            "file": "feather-screens.webp",
+            "alt": "Feather on iPhone: library, sources, signing options and certificate screens"
+        }
+    ]
+}
