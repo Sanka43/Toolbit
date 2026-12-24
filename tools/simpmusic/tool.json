@@ -1,0 +1,40 @@
+{
+    "name": "SimpMusic",
+    "slug": "simpmusic",
+    "category": "mobile-tools",
+    "status": "published",
+    "repo": "maxrave-dev/SimpMusic",
+    "description": "Free, open-source YouTube Music client for Android, iOS and desktop. Ad-free background playback, synced lyrics, equalizer, offline downloads, SponsorBlock and Listen Together, built with Compose Multiplatform.",
+    "version": "v2.9.0",
+    "released_at": "2026-12-19T06:24:45Z",
+    "license": "GPL-3.0",
+    "download": {
+        "url": "https://github.com/maxrave-dev/SimpMusic/releases/download/v2.9.0/SimpMusic-full-universal-release.apk",
+        "fallback": "https://github.com/maxrave-dev/SimpMusic/releases/latest"
+    },
+    "downloads": [
+        {"platform": "android", "label": "Android APK (Full build, universal)", "file": "SimpMusic-full-universal-release.apk", "url": "https://github.com/maxrave-dev/SimpMusic/releases/download/v2.9.0/SimpMusic-full-universal-release.apk", "size_bytes": 59809654},
+        {"platform": "windows", "label": "Windows installer (.zip, run install.bat)", "file": "SimpMusic-Windows-installer.zip", "url": "https://github.com/maxrave-dev/SimpMusic/releases/download/v2.9.0/SimpMusic-Windows-installer.zip", "size_bytes": 274306721},
+        {"platform": "macos", "label": "macOS Apple silicon (.dmg)", "file": "SimpMusic-2.9.0-mac-aarch64.dmg", "url": "https://github.com/maxrave-dev/SimpMusic/releases/download/v2.9.0/SimpMusic-2.9.0-mac-aarch64.dmg", "size_bytes": 269845657},
+        {"platform": "linux", "label": "Linux AppImage (x86_64)", "file": "SimpMusic-x86_64.AppImage", "url": "https://github.com/maxrave-dev/SimpMusic/releases/download/v2.9.0/SimpMusic-x86_64.AppImage", "size_bytes": 200058048},
+        {"platform": "ios", "label": "iOS unsigned IPA (sign it yourself)", "file": "SimpMusic-2.9.0-c2162d5-unsigned.ipa", "url": "https://github.com/maxrave-dev/SimpMusic/releases/download/v2.9.0/SimpMusic-2.9.0-c2162d5-unsigned.ipa", "size_bytes": 34695327}
+    ],
+    "platforms": ["android", "ios", "windows", "macos", "linux"],
+    "features": [
+        "Play music and video from YouTube Music or YouTube for free, without ads and in the background.",
+        "Library sync between phone and computer: likes, followed artists, saved albums and podcasts, playlists and listening history.",
+        "Synced lyrics from SimpMusic Lyrics, LRCLIB, BetterLyrics, Spotify (requires login) and YouTube Transcript, with word-by-word lyrics and romanization for 12 languages.",
+        "Ten-band equalizer with presets and AutoEq headphone profiles, plus Delay and Reverb effects, and crossfade.",
+        "Caching and offline playback, with smart downloads of the songs you play most (Android and iOS).",
+        "SponsorBlock and Return YouTube Dislike support, sleep timer and Android Auto.",
+        "Listen Together: shared rooms that play in sync with friends, joined by QR code or link.",
+        "On-device listening analytics and SimpMusic Wrapped, your year in music.",
+        "Themes including Light, Dark, AMOLED and color presets; Discord Rich Presence; multi-account support.",
+        "Free and open source under GPL-3.0; the FOSS Android build has no trackers and no Google Play Services."
+    ],
+    "screenshots": [
+        {"file": "simpmusic-equalizer-settings.webp", "alt": "SimpMusic equalizer settings with a ten-band curve, presets and the Save playback state switch"},
+        {"file": "simpmusic-listen-together.webp", "alt": "SimpMusic Listen Together screen showing a connected room with a room code and share options"},
+        {"file": "simpmusic-playlists-library.webp", "alt": "SimpMusic library screen with a grid of custom playlists and a Create tile"}
+    ]
+}

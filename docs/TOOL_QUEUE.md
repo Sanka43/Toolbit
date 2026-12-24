@@ -11,7 +11,7 @@ Add one at a time, in this order. Each tool: `tools/<slug>/` (tool.json + long i
 | 5 | [x] | Koimsurai/Arke | arke |
 | 6 | SKIP (repo archived on GitHub) | filebrowser/filebrowser | filebrowser |
 | 7 | SKIP (repo archived on GitHub) | venera-app/venera | venera |
-| 8 | [ ] | maxrave-dev/simpmusic | simpmusic |
+| 8 | [x] | maxrave-dev/simpmusic | simpmusic |
 | 9 | [ ] | dayanch96/YTLite | ytlite |
 | 10 | [ ] | BandarHL/BHTwitter | bhtwitter |
 | 11 | [ ] | mifi/lossless-cut | lossless-cut |
