@@ -23,7 +23,7 @@ Add one at a time, in this order. Each tool: `tools/<slug>/` (tool.json + long i
 | 17 | [x] | rayenghanmi/rytunex | rytunex |
 | 18 | [x] | moonlight-stream/moonlight-android | moonlight-android |
 | 19 | [x] | jely2002/youtube-dl-gui | youtube-dl-gui |
-| 20 | [ ] | willfaust/madeira | madeira |
+| 20 | [x] | willfaust/madeira | madeira |
 
 ## Notes
 - Skip/flag any repo that is private, archived, has no releases, or whose licence/content is unsuitable (e.g. #3 is an adult-content gallery viewer; confirm with Sanka before publishing).

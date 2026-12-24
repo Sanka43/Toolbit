@@ -1,0 +1,29 @@
+{
+    "name": "Madeira",
+    "slug": "madeira",
+    "category": "games",
+    "status": "published",
+    "repo": "willfaust/madeira",
+    "description": "Madeira is a free, open-source iPhone app that runs unmodified Windows PC games with FEX-Emu, Wine and Metal-based graphics layers. It needs iOS 26, JIT and a sideloaded install.",
+    "version": "v0.3.1",
+    "released_at": "2026-12-24T08:25:26Z",
+    "license": "GPL-3.0-or-later with Madeira Converter Exception",
+    "download": {
+        "url": "https://github.com/willfaust/madeira/releases/download/v0.3.1/Madeira-0.3.1.ipa",
+        "fallback": "https://github.com/willfaust/madeira/releases/latest"
+    },
+    "downloads": [
+        {"platform": "ios", "label": "iPhone (IPA for sideloading)", "file": "Madeira-0.3.1.ipa", "url": "https://github.com/willfaust/madeira/releases/download/v0.3.1/Madeira-0.3.1.ipa", "size_bytes": 402593416}
+    ],
+    "platforms": ["ios"],
+    "features": [
+        "Runs unmodified Windows PC games on an iPhone, with no jailbreak, inside a single iOS app.",
+        "Game library with artwork, search and a Windows desktop session.",
+        "Steam sign-in, library, installs and updates through Valve's Windows Steam client (Madeira Dock).",
+        "Steam Cloud save sync that asks before overwriting saves changed on both sides.",
+        "Bluetooth controllers through XInput, customisable on-screen touch controls, keyboard, mouse and trackpad.",
+        "Video and audio through FFmpeg, VideoToolbox and AudioToolbox.",
+        "Per-game Japanese locale with Shift-JIS and a bundled Japanese font.",
+        "Open source (GPL-3.0-or-later with an exception); research project, so performance and compatibility vary."
+    ]
+}
