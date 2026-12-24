@@ -21,7 +21,7 @@ Add one at a time, in this order. Each tool: `tools/<slug>/` (tool.json + long i
 | 15 | [x] | lutris/lutris | lutris |
 | 16 | [x] | PCL-community/PCL-CE | pcl-ce |
 | 17 | [x] | rayenghanmi/rytunex | rytunex |
-| 18 | [ ] | moonlight-stream/moonlight-android | moonlight-android |
+| 18 | [x] | moonlight-stream/moonlight-android | moonlight-android |
 | 19 | [ ] | jely2002/youtube-dl-gui | youtube-dl-gui |
 | 20 | [ ] | willfaust/madeira | madeira |
 

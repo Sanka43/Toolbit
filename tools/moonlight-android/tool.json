@@ -1,0 +1,36 @@
+{
+    "name": "Moonlight Android",
+    "slug": "moonlight-android",
+    "category": "games",
+    "status": "published",
+    "repo": "moonlight-stream/moonlight-android",
+    "description": "Moonlight for Android is a free, open-source client for NVIDIA GameStream and Sunshine that streams games from your Windows PC to an Android device at home or over the internet.",
+    "version": "v12.2",
+    "released_at": "2026-09-12T19:28:27Z",
+    "license": "GPL-3.0",
+    "homepage": "https://moonlight-stream.org",
+    "download": {
+        "url": "https://github.com/moonlight-stream/moonlight-android/releases/download/v12.2/app-nonRoot-release.apk",
+        "fallback": "https://github.com/moonlight-stream/moonlight-android/releases/latest"
+    },
+    "downloads": [
+        {
+            "platform": "android",
+            "label": "Android (standard APK)",
+            "file": "app-nonRoot-release.apk",
+            "url": "https://github.com/moonlight-stream/moonlight-android/releases/download/v12.2/app-nonRoot-release.apk",
+            "size_bytes": 11137885
+        }
+    ],
+    "platforms": [
+        "android"
+    ],
+    "features": [
+        "Streams games from a Windows PC to an Android device, at home or over the internet.",
+        "Works as a client for NVIDIA GameStream and Sunshine hosts.",
+        "Open source (GPL-3.0), with the build steps in the repository.",
+        "Listed for Android TV, with a leanback launcher entry in the app manifest.",
+        "Translations are managed through Weblate.",
+        "Also available through Google Play, Amazon Appstore and F-Droid."
+    ]
+}
