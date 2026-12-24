@@ -1,0 +1,28 @@
+{
+    "name": "BHTwitter",
+    "slug": "bhtwitter",
+    "category": "mobile-tools",
+    "status": "published",
+    "repo": "BandarHL/BHTwitter",
+    "description": "BHTwitter is a tweak for the Twitter/X app on iOS with video downloads, a custom tab bar, themes, an app icon changer, undo tweet and more. It ships as rootless and rootfull packages, a sideloaded IPA and a TrollStore build.",
+    "version": "4.4",
+    "released_at": "2025-05-13T20:33:01Z",
+    "download": {
+        "url": "https://github.com/BandarHL/BHTwitter/releases/download/4.4/com.bandarhl.bhtwitter_4.4-1+debug_iphoneos-arm64.deb",
+        "fallback": "https://github.com/BandarHL/BHTwitter/releases/latest"
+    },
+    "downloads": [
+        {"platform": "ios", "label": "iOS tweak package (.deb, rootless arm64)", "file": "com.bandarhl.bhtwitter_4.4-1+debug_iphoneos-arm64.deb", "url": "https://github.com/BandarHL/BHTwitter/releases/download/4.4/com.bandarhl.bhtwitter_4.4-1+debug_iphoneos-arm64.deb", "size_bytes": 7336826}
+    ],
+    "platforms": ["ios"],
+    "features": [
+        "Download videos, even from private accounts, and load photos in the highest quality available.",
+        "Save Tweets as images, undo a Tweet, and enable voice Tweets and voice messages in DMs.",
+        "Custom tab bar, themes like Twitter Blue, an app icon changer and a font changer.",
+        "Hide the Spaces bar and topic Tweets, disable edge-to-edge Tweet style, and always open links in Safari.",
+        "Padlock, a no history feature, and confirm alerts before you Tweet, Like or Follow.",
+        "Twitter Circle feature, copy profile information and translate bio.",
+        "FLEX debugging tool for developers.",
+        "Builds for rootless and rootfull jailbreaks, sideloading and TrollStore."
+    ]
+}
