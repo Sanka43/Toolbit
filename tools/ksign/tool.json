@@ -1,0 +1,28 @@
+{
+    "name": "Ksign",
+    "slug": "ksign",
+    "category": "mobile-tools",
+    "status": "published",
+    "repo": "Nyasami/Ksign",
+    "description": "Free, open-source iOS and iPadOS code-signing app with an Esign-style interface, built on Feather. Sign and install IPA files on your device, with bulk install, tweak injection and the idevice install method.",
+    "version": "v1.6",
+    "released_at": "2026-05-24T22:10:32Z",
+    "license": "GPL-3.0",
+    "download": {
+        "url": "https://github.com/Nyasami/Ksign/releases/download/v1.6/Ksign.ipa",
+        "fallback": "https://github.com/Nyasami/Ksign/releases/latest"
+    },
+    "downloads": [
+        {"platform": "ios", "label": "iOS and iPadOS app (.ipa)", "file": "Ksign.ipa", "url": "https://github.com/Nyasami/Ksign/releases/download/v1.6/Ksign.ipa", "size_bytes": 16394645}
+    ],
+    "platforms": ["ios"],
+    "features": [
+        "Code-signing app for iOS and iPadOS, built on Feather and modelled on the interface of Esign.",
+        "Bulk install of several signed apps (added in v1.6).",
+        "Install methods include the idevice method and RSD support (added in v1.6).",
+        "Tweak injection with a configurable injection path, including injection into app extensions.",
+        "Supports .bundle files as tweaks, copied into the app.",
+        "Optimized for iOS 26; v1.6 updated German, Russian, Arabic and Vietnamese translations.",
+        "Free and open source under GPL-3.0."
+    ]
+}
