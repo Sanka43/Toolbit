@@ -1,0 +1,28 @@
+{
+    "name": "RyTuneX",
+    "slug": "rytunex",
+    "category": "system-utilities",
+    "status": "published",
+    "repo": "rayenghanmi/rytunex",
+    "description": "RyTuneX is a free, open-source system tuning tool for Windows 10 and 11 with tweaks, debloating, privacy settings, network options, a stress test and per-item rollback.",
+    "version": "v1.8.1",
+    "released_at": "2026-12-16T14:30:31Z",
+    "license": "AGPL-3.0",
+    "homepage": "https://rayenghanmi.github.io/rytunex/docs.html",
+    "download": {
+        "fallback": "https://github.com/rayenghanmi/rytunex/releases/latest"
+    },
+    "platforms": [
+        "windows"
+    ],
+    "features": [
+        "Tuning engine with hardware-aware recommendations and risk badges: Safe, Cosmetic, Moderate and Caution.",
+        "Presets (Recommended, Safe, Moderate) and per-item rollback, plus a one-click Revert All Changes.",
+        "Debloat tool for pre-installed apps and a Deep Clean for 12 cache targets.",
+        "Privacy page for telemetry, activity history, Copilot and Recall settings.",
+        "Network page with custom DNS presets and TCP/IP options.",
+        "Management pages for startup apps, processes, services, policies and WinGet packages.",
+        "Built-in CPU, RAM and GPU stress test with live hardware readings.",
+        "Interface in 17 languages."
+    ]
+}
