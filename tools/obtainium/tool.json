@@ -1,0 +1,45 @@
+{
+    "name": "Obtainium",
+    "slug": "obtainium",
+    "category": "mobile-tools",
+    "status": "published",
+    "repo": "ImranR98/Obtainium",
+    "description": "Obtainium is a free, open-source Android app that installs and updates apps straight from their release pages on GitHub, GitLab, F-Droid and other sources, with update notifications.",
+    "version": "v1.7.6",
+    "released_at": "2026-12-18T05:01:20Z",
+    "license": "GPL-3.0",
+    "homepage": "https://obtainium.imranr.dev",
+    "download": {
+        "url": "https://github.com/ImranR98/Obtainium/releases/download/v1.7.6/app-release.apk",
+        "fallback": "https://github.com/ImranR98/Obtainium/releases/latest"
+    },
+    "downloads": [
+        {
+            "platform": "android",
+            "label": "Android (universal APK)",
+            "file": "app-release.apk",
+            "url": "https://github.com/ImranR98/Obtainium/releases/download/v1.7.6/app-release.apk",
+            "size_bytes": 93769141
+        }
+    ],
+    "platforms": [
+        "android"
+    ],
+    "features": [
+        "Installs and updates Android apps directly from their release pages, with notifications when a new release appears.",
+        "Many sources: GitHub, GitLab, Forgejo and Codeberg, F-Droid, IzzyOnDroid, SourceHut, direct APK links and more.",
+        "Per-app options: include prereleases, filter release titles and notes with regular expressions, sort method and track-only mode.",
+        "Crowdsourced app configurations on apps.obtainium.imranr.dev.",
+        "Background update checks, with optional silent installs.",
+        "Install through the stock installer, Shizuku, root or an external installer app.",
+        "Handles split-APK bundles (.xapk, .apkm, .apks) as well as plain APKs.",
+        "Signed releases: package name, signing-certificate hash and PGP key are published in the README.",
+        "Material 3 interface with light and dark themes, translated by the community."
+    ],
+    "screenshots": [
+        {
+            "file": "obtainium-app-options.webp",
+            "alt": "Obtainium additional options screen with toggles for prereleases, fallback to older releases, regular-expression release filters, sort method and track-only mode"
+        }
+    ]
+}
