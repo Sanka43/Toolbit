@@ -15,7 +15,7 @@ Add one at a time, in this order. Each tool: `tools/<slug>/` (tool.json + long i
 | 9 | [x] | dayanch96/YTLite | ytlite |
 | 10 | [x] | BandarHL/BHTwitter | bhtwitter |
 | 11 | [x] | mifi/lossless-cut | lossless-cut |
-| 12 | [ ] | mltframework/shotcut | shotcut |
+| 12 | [x] | mltframework/shotcut | shotcut |
 | 13 | [ ] | files-community/Files | files |
 | 14 | [ ] | ImranR98/Obtainium | obtainium |
 | 15 | [ ] | lutris/lutris | lutris |
