@@ -1,6 +1,6 @@
 ---
-title: "ReVanced Manager: Patch Android Apps on Your Phone"
-description: "Download ReVanced Manager, the free open-source Android app that applies ReVanced patches to apps you have, for example to remove ads or add features."
+title: "ReVanced Manager: Latest APK from GitHub Releases"
+description: "Free open-source Android app that applies ReVanced patches to apps you already have. Get the latest APK from the official GitHub releases page."
 ---
 
 # ReVanced Manager
@@ -15,7 +15,7 @@ ReVanced Manager is an Android app that patches other Android apps using ReVance
 
 ## Downloads and platforms
 
-Version 2.6.0 on GitHub releases provides `revanced-manager-2.6.0.apk`, with a matching `.asc` signature file. It is an Android app only. See the [installation guide](/revanced-manager/how-to-install).
+Version 2.6.0 on GitHub releases provides `revanced-manager-2.6.0.apk`, with a matching `.asc` signature file. It is an Android app only. See the [installation guide](/revanced-manager/how-to-install). If patching stops with an error, read [ReVanced Manager patching failed: common errors and fixes](/blog/revanced-manager-patching-failed-fixes).
 
 ## Frequently asked questions
 

@@ -1,6 +1,6 @@
 ---
-title: "How to Install ReVanced Manager on Android"
-description: "Download the ReVanced Manager APK from GitHub, install it on your Android phone and patch your first app."
+title: "ReVanced Manager APK from GitHub: How to Install"
+description: "Get the ReVanced Manager APK from the official GitHub releases page, allow unknown-app installs on Android and patch your first app."
 ---
 
 # How to install ReVanced Manager
@@ -22,4 +22,4 @@ You need an Android phone and permission to install apps from outside the Play S
 ## Troubleshooting
 
 - **"App not installed":** an existing app with a different signature may be in the way. Follow the patch's notes, which sometimes need a companion app such as GmsCore for Google sign-in.
-- **Patching fails:** use the app version the patch recommends; the manager shows which versions are supported.
+- **Patching fails:** use the app version the patch recommends; the manager shows which versions are supported. More causes are in [ReVanced Manager patching failed? Common errors and fixes](/blog/revanced-manager-patching-failed-fixes).

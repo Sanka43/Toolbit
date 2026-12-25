@@ -5,7 +5,7 @@ description: "Download Syncthing, a free open-source program that keeps folders 
 
 # Syncthing
 
-Syncthing is a continuous file synchronisation program. It keeps files in sync between two or more computers. It is developed by the [Syncthing project](https://github.com/syncthing/syncthing) and released under the MPL-2.0 licence. This page describes version 2.2.0. Toolbit is not affiliated with or endorsed by the Syncthing project. The official source is the [Syncthing GitHub repository](https://github.com/syncthing/syncthing), and the project's site is [syncthing.net](https://syncthing.net).
+Syncthing is a continuous file synchronisation program. It keeps files in sync between two or more computers. It is developed by the [Syncthing project](https://github.com/syncthing/syncthing) and released under the MPL-2.0 licence. This page describes version 2.2.0. Toolbit is not affiliated with or endorsed by the Syncthing project. The official source is the [Syncthing GitHub repository](https://github.com/syncthing/syncthing), and the project's site is [syncthing.net](https://syncthing.net). For how it compares with other sync options, see [Syncthing vs Resilio Sync vs Nextcloud](/blog/syncthing-vs-resilio-sync-vs-nextcloud).
 
 ## What Syncthing does
 

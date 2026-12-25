@@ -1,14 +1,14 @@
 ---
-title: "How to Create an iOS Pairing File with idevice_pair for SideStore"
-meta_title: "Create an iOS Pairing File with idevice_pair"
-description: "SideStore says no valid pairing file? Create a lockdown or remote pairing file with idevice_pair on Windows, macOS or Linux and place it in the app."
+title: "SideStore Pairing File Errors: Create a New One with idevice_pair"
+meta_title: "SideStore Pairing File Error: Fix with idevice_pair"
+description: "SideStore \"no valid pairing file\" or \"ambiguous\"? Create a new pairing file with idevice_pair on Windows, macOS or Linux and place it in the app."
 excerpt: "idevice_pair makes the pairing file that SideStore and similar apps need. This guide covers what it does, which option to pick, and how to validate the result."
 published_at: 2026-12-22
 updated_at: 2026-12-22
 tool: idevice-pair
 ---
 
-When SideStore reports a missing or ambiguous pairing file, idevice_pair is the tool the SideStore docs point to. It creates a pairing file for your device, either saved to disk or written straight into an app's Documents folder.
+When [SideStore](/sidestore) reports a missing or ambiguous pairing file, idevice_pair is the tool the SideStore docs point to. It creates a pairing file for your device, either saved to disk or written straight into an app's Documents folder.
 
 This guide is compiled from the idevice_pair README and SideStore's docs, not tested on a device. See the [idevice_pair page](/idevice-pair) and [how to install](/idevice-pair/how-to-install) for download details.
 
@@ -35,6 +35,8 @@ The SideStore docs give this rule:
 
 - iOS below 17.4: choose **lockdown**, then click **load**.
 - iOS 17.4 or later: choose **remote pairing**, then click **create**. The device may ask you to trust the computer.
+
+If you installed SideStore with [iloader](/iloader), iloader can also place the pairing file for you.
 
 ## Steps
 

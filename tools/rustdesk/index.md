@@ -5,7 +5,7 @@ description: "Download RustDesk, a free open-source remote desktop app for Windo
 
 # RustDesk
 
-RustDesk is a remote desktop program written in Rust. You install it on two devices, then view and control one from the other. It is developed by the [RustDesk team](https://github.com/rustdesk/rustdesk) and released under the AGPL-3.0 licence. This page describes version 1.5.5. Toolbit is not affiliated with or endorsed by the RustDesk project. The official source is the [RustDesk GitHub repository](https://github.com/rustdesk/rustdesk).
+RustDesk is a remote desktop program written in Rust. You install it on two devices, then view and control one from the other. It is developed by the [RustDesk team](https://github.com/rustdesk/rustdesk) and released under the AGPL-3.0 licence. This page describes version 1.5.5. Toolbit is not affiliated with or endorsed by the RustDesk project. The official source is the [RustDesk GitHub repository](https://github.com/rustdesk/rustdesk). For how it compares with commercial tools, see [RustDesk vs AnyDesk vs TeamViewer](/blog/rustdesk-vs-anydesk-vs-teamviewer).
 
 ## What RustDesk does
 

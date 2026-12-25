@@ -77,5 +77,6 @@ NixOS users can install `iloader` from nixpkgs-unstable. Community packages for 
 - Saved log files are in `%APPDATA%\me.nabdev.iloader\logs` on Windows, `~/Library/Application Support/me.nabdev.iloader/logs` on macOS and `~/.local/share/me.nabdev.iloader/logs/` on Linux.
 - Copy the full error message when asking for help on the idevice Discord server or in a [GitHub issue](https://github.com/nab138/iloader/issues).
 - Login problems: update to the latest version, then use "Reset Anisette State" before signing in again.
+- Error codes such as -80045, 503 or a missing pairing file are covered in the [iloader guide: install SideStore and fix errors](/blog/iloader-guide).
 
 Back to the [iloader overview](/iloader).

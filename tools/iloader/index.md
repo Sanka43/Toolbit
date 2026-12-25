@@ -57,7 +57,7 @@ Yes, the workflow starts by signing into your Apple ID. Read the project's discl
 
 ### What if login fails?
 
-Update to the latest version first. The 2.4.3 release notes suggest choosing "Reset Anisette State" before logging in. Our [guide to installing SideStore with iloader](/blog/iloader-guide) covers the common error codes. For other errors, use "View Logs" in the app. If the log is empty, raise the log level to Debug. You can also ask on the idevice Discord server or open an issue on GitHub.
+Update to the latest version first. The 2.4.3 release notes suggest choosing "Reset Anisette State" before logging in. Our [guide to installing SideStore with iloader](/blog/iloader-guide) covers the common error codes, and you can also [fix the SideStore pairing file error](/blog/fix-sidestore-pairing-file-errors) with idevice_pair. For other errors, use "View Logs" in the app. If the log is empty, raise the log level to Debug. You can also ask on the idevice Discord server or open an issue on GitHub.
 
 ### Is there a newer version coming?
 

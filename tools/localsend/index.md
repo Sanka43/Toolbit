@@ -29,7 +29,7 @@ The official builds for version 1.19.0 are on GitHub releases.
 | Linux | AppImage, `.deb`, `.rpm`, `.tar.gz` |
 | Android | `.apk` for arm64-v8a, armeabi-v7a and x86_64 |
 
-The README also lists the Microsoft Store route, Winget, Scoop, Chocolatey, the Mac App Store, Homebrew, Flathub, Snap, F-Droid, Google Play and the iOS App Store. It says to prefer a store or package manager when you can, because the app has no auto-update. Minimum versions per the README: Windows 10, macOS 11, Android 7.0, iOS 13. The [installation guide](/localsend/how-to-install) has details.
+The README also lists the Microsoft Store route, Winget, Scoop, Chocolatey, the Mac App Store, Homebrew, Flathub, Snap, F-Droid, Google Play and the iOS App Store. It says to prefer a store or package manager when you can, because the app has no auto-update. Minimum versions per the README: Windows 10, macOS 11, Android 7.0, iOS 13. The [installation guide](/localsend/how-to-install) has details. If devices do not see each other, read [LocalSend not finding devices: fixes](/blog/localsend-not-finding-devices-fix).
 
 ## Frequently asked questions
 

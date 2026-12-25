@@ -34,3 +34,5 @@ You need an iPhone or iPad with a passcode set, a USB cable and a computer with 
 3. Choose **Lockdown** or **Remote pairing**, then click **Load** or **Create**. Remote pairing needs iOS 17.4 or later.
 4. Keep the device unlocked on the home screen while it pairs.
 5. Click **Save to file…**, or click an app's name to write the file straight into that app.
+
+For which type SideStore needs and how to import it, see the [SideStore pairing file guide](/blog/fix-sidestore-pairing-file-errors).

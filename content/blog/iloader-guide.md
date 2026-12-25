@@ -1,7 +1,7 @@
 ---
 title: "How to Use iloader to Install SideStore on iPhone (and Fix Errors)"
-meta_title: "iloader Guide: Install SideStore on iPhone and Fix Errors"
-description: "Use iloader to install SideStore on your iPhone or iPad from Windows, macOS or Linux, then fix login error -80045, 503, pairing file and 0xe8008024 errors."
+meta_title: "iloader Guide: Install SideStore on iPhone, Fix Errors"
+description: "Install SideStore on iPhone with iloader from Windows, macOS or Linux, then fix login -80045, 503, pairing file and 0xe8008024 errors."
 excerpt: "Install SideStore from Windows, macOS or Linux, finish the setup on your iPhone, and fix the login, pairing file and provisioning errors people report most."
 published_at: 2026-12-12
 updated_at: 2026-12-12
@@ -89,7 +89,7 @@ SideStore will not open until you trust it, so don't stop when iloader says it i
 
 A successful refresh sends you back to the Home Screen. That is expected, and you can open SideStore again afterwards.
 
-Do this refresh before you install anything else. SideStore's documentation says the first refresh corrects the app group ID that iloader's install leaves behind.
+Do this refresh before you install anything else. SideStore's documentation says the first refresh corrects the app group ID that iloader's install leaves behind. If the refresh fails, read [SideStore not refreshing: LocalDevVPN and anisette fixes](/blog/sidestore-not-refreshing-localdevvpn-anisette-fixes).
 
 If you chose LiveContainer, you also need to import SideStore's certificate into it. Follow the [LiveContainer + SideStore setup steps](https://livecontainer.github.io/docs/installation/lc_sidestore).
 
@@ -101,7 +101,7 @@ These limits come from Apple, so iloader can't remove them:
 - **3 apps:** you can have three sideloaded apps at once, and SideStore counts as one.
 - **10 App IDs:** you can register ten in any seven-day period.
 
-Refreshing needs Wi-Fi and LocalDevVPN connected. Open SideStore once or twice a week and check the counters.
+Refreshing needs Wi-Fi and LocalDevVPN connected. Open SideStore once or twice a week and check the counters. For more detail, see the [free Apple Account 7-day limit explained](/blog/free-apple-account-sideloading-7-day-limit-explained).
 
 The paid Apple Developer Program costs $99 a year. SideStore's FAQ says it removes the three-app limit and extends the expiry to 365 days. LiveContainer is the free way around the app limit, because it runs other apps inside itself.
 
@@ -143,7 +143,7 @@ The iloader developer's advice in [issue 333](https://github.com/nab138/iloader/
 4. Click **Manage Pairing File**.
 5. Click **Place** next to SideStore.
 
-A pairing file can stop working after an iOS update or a device reset. If replacing it doesn't help, restart both the iPhone and the computer.
+A pairing file can stop working after an iOS update or a device reset. If replacing it doesn't help, restart both the iPhone and the computer. You can also make a fresh file with [idevice_pair](/idevice-pair): see how to [create a pairing file with idevice_pair](/blog/fix-sidestore-pairing-file-errors).
 
 ### Provisioning profile banned (0xe8008024)
 

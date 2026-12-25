@@ -15,7 +15,7 @@ idevice_pair is a small desktop program that creates pairing files for an iPhone
 - **Checks the file works** right after you create it.
 - **Turns on developer mode and wireless debugging** over USB, so the device can be reached over Wi-Fi later.
 
-It knows where to put the file for SideStore, LiveContainer+SideStore, StikDebug, SparseBox, Feather, Protokolle, Antrag, KSign and others.
+It knows where to put the file for SideStore, LiveContainer+SideStore, StikDebug, SparseBox, Feather, Protokolle, Antrag, KSign and others. For a step-by-step walkthrough, see [how to create a SideStore pairing file with idevice_pair](/blog/fix-sidestore-pairing-file-errors).
 
 ## Downloads and platforms
 

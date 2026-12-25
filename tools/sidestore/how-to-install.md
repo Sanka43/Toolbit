@@ -13,7 +13,7 @@ You need an iPhone or iPad on iOS 14 or later with a passcode set, an Apple ID, 
 
 ## iOS
 
-1. On your computer, install a desktop sideloader such as [iloader](/iloader) or [Impactor](/impactor). Both can install SideStore directly and place its pairing file.
+1. On your computer, install a desktop sideloader such as [iloader](/iloader) or [Impactor](/impactor). Both can install SideStore directly and place its pairing file. The [iloader guide for installing SideStore](/blog/iloader-guide) walks through it step by step.
 2. Connect your device, unlock it and tap **Trust**.
 3. In the sideloader, sign in with your Apple ID and choose to install SideStore. If it asks for a file, use `SideStore.ipa` from the GitHub release.
 4. On the device, open **Settings → General → VPN & Device Management** and trust your developer certificate.

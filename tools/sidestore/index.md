@@ -29,6 +29,10 @@ You cannot open an `.ipa` straight on the phone. The first install is done once 
 
 Only for the first install and the pairing file. After that, SideStore refreshes apps on the device using LocalDevVPN.
 
+### What if SideStore stops refreshing?
+
+Most refresh failures come from the VPN connection, the pairing file or the Anisette server. See [SideStore not refreshing: LocalDevVPN and anisette fixes](/blog/sidestore-not-refreshing-localdevvpn-anisette-fixes), and for import errors, [SideStore pairing file errors](/blog/fix-sidestore-pairing-file-errors).
+
 ### Is SideStore free?
 
 Yes. It is open source under the AGPL-3.0 licence and works with a free Apple ID.

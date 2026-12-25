@@ -38,6 +38,8 @@ The docs describe the cause as SideStore failing to import the placed pairing fi
 4. Relaunch SideStore and import the file when it asks. For standalone SideStore it is at On My iPhone/iPad, SideStore, `ALTPairingFile.mobiledevicepairing`. With LiveContainer+SideStore the path is under LiveContainer, SideStore, Documents.
 5. Restart SideStore again.
 
+For more on choosing lockdown or remote pairing, see how to [fix SideStore pairing file errors](/blog/fix-sidestore-pairing-file-errors).
+
 ## Fix login errors 503, -22441 and -45063
 
 The docs say Apple changes Anisette often, which can break SideStore. Their sequence:
