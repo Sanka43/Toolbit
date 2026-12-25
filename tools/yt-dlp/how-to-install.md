@@ -40,15 +40,15 @@ sudo mv yt-dlp /usr/local/bin/
 
 yt-dlp needs the ffmpeg *binary*. The README warns that the Python package named `ffmpeg` is not the same thing.
 
-- **Windows:** download a build from [yt-dlp/FFmpeg-Builds](https://github.com/yt-dlp/FFmpeg-Builds/releases) or the links on [ffmpeg.org](https://www.ffmpeg.org/download.html), then put `ffmpeg.exe` and `ffprobe.exe` in the same folder as `yt-dlp.exe` or on your PATH.
-- **macOS:** with [Homebrew](https://brew.sh), run `brew install ffmpeg`.
+- **Windows:** download a build from [yt-dlp/FFmpeg-Builds](https://github.com/yt-dlp/FFmpeg-Builds/releases) or the links on ffmpeg.org, then put `ffmpeg.exe` and `ffprobe.exe` in the same folder as `yt-dlp.exe` or on your PATH.
+- **macOS:** with Homebrew, run `brew install ffmpeg`.
 - **Linux:** install the `ffmpeg` package with your distribution's package manager, for example `sudo apt install ffmpeg` on Debian or Ubuntu.
 
 Check it with `ffmpeg -version`.
 
 ## Install with pip
 
-If you already use Python 3.11 or newer, you can install from [PyPI](https://pypi.org/project/yt-dlp) instead of a binary:
+If you already use Python 3.11 or newer, you can install from PyPI instead of a binary:
 
 ```bash
 python -m pip install -U "yt-dlp[default]"

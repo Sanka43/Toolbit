@@ -48,7 +48,7 @@ If you are not sure, the universal APK is the safe choice.
 
 ## First steps after installing
 
-These commands come from the [Termux wiki](https://wiki.termux.com/wiki/Package_Management):
+These commands come from the Termux wiki:
 
 ```sh
 pkg upgrade                 # update the base packages
@@ -82,7 +82,7 @@ The README lists these optional plugins. Each must be installed from the same so
 
 The README warns that Android 12+ kills phantom processes beyond a limit of 32 across all apps, and processes using a lot of CPU. You may see `[Process completed (signal 9) - press Enter]` without exiting the shell yourself. The project links [issue #2366](https://github.com/termux/termux-app/issues/2366) for ways to turn this off.
 
-For everything else, the [Termux Wiki](https://wiki.termux.com/wiki/) and its [FAQ](https://wiki.termux.com/wiki/FAQ) are the official references.
+For everything else, the Termux Wiki and its FAQ are the official references.
 
 ## Frequently asked questions
 
