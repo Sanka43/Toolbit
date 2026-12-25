@@ -20,7 +20,12 @@ These steps use version 0.118.3 from the [official GitHub releases page](https:/
 4. Run `pkg update` to update packages, then `pkg install <name>` to add tools.
 5. Install any plugins from the same GitHub source.
 
+Next, read [what to do after installing Termux](/blog/termux-for-beginners-first-commands-storage-ssh): storage access, essential packages and SSH.
+
 ## Troubleshooting
 
 - **"App not installed" or signature errors:** another Termux app from a different source is still installed. Uninstall every Termux app and plugin, then try again.
-- **Termux stops in the background:** disable battery optimisation for Termux in Android settings.
+- **Termux stops in the background:** disable battery optimisation for Termux in Android settings. On Android 12 and later, `[Process completed (signal 9)]` can also mean Android killed a phantom process; see [issue #2366](https://github.com/termux/termux-app/issues/2366).
+- **"Repository is under maintenance or down" when running `pkg`:** the [Package Management wiki page](https://github.com/termux/termux-packages/wiki/Package-Management) explains how to switch mirrors. Running `pkg upgrade` first also fixes many install errors.
+- **"Permission denied" in `~/storage` after `termux-setup-storage`:** on Android 11 the wiki suggests revoking the Storage permission for Termux in Android settings and granting it again.
+- **Install errors such as `INSTALL_FAILED_UPDATE_INCOMPATIBLE` or "signatures do not match":** the same mixed-source problem as above. Uninstall every Termux app and plugin first.

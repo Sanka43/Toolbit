@@ -36,6 +36,26 @@ chmod +x yt-dlp
 sudo mv yt-dlp /usr/local/bin/
 ```
 
+## Install ffmpeg
+
+yt-dlp needs the ffmpeg *binary*. The README warns that the Python package named `ffmpeg` is not the same thing.
+
+- **Windows:** download a build from [yt-dlp/FFmpeg-Builds](https://github.com/yt-dlp/FFmpeg-Builds/releases) or the links on [ffmpeg.org](https://www.ffmpeg.org/download.html), then put `ffmpeg.exe` and `ffprobe.exe` in the same folder as `yt-dlp.exe` or on your PATH.
+- **macOS:** with [Homebrew](https://brew.sh), run `brew install ffmpeg`.
+- **Linux:** install the `ffmpeg` package with your distribution's package manager, for example `sudo apt install ffmpeg` on Debian or Ubuntu.
+
+Check it with `ffmpeg -version`.
+
+## Install with pip
+
+If you already use Python 3.11 or newer, you can install from [PyPI](https://pypi.org/project/yt-dlp) instead of a binary:
+
+```bash
+python -m pip install -U "yt-dlp[default]"
+```
+
+To update a pip install, run the same command again. `yt-dlp -U` only updates the release binaries.
+
 ## Download a video
 
 ```bash
@@ -56,7 +76,8 @@ The release has `SHA2-256SUMS` and `SHA2-512SUMS` files with GPG signatures. The
 
 ## Troubleshooting
 
-- If a download fails, update first. Sites change often.
+- If a download fails, update first. Sites change often. If you still get a 403 error, see the [yt-dlp 403 Forbidden fixes](/blog/yt-dlp-http-error-403-forbidden-fix).
+- If `yt-dlp -U` itself fails with HTTP 403, GitHub is rate-limiting your IP. Use `yt-dlp --update-to stable@TAG` with a specific release tag.
 - If video and audio come in separate files, install ffmpeg so they can be merged.
 - Report bugs on the [yt-dlp issues page](https://github.com/yt-dlp/yt-dlp/issues), after reading its issue guidelines.
 

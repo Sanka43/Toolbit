@@ -14,6 +14,16 @@
             @endif
         </div>
 
+        @php
+            // Intro (H1 + text before the first H2) goes above the tool grid; the rest goes below it.
+            [$intro, $rest] = $page ? array_pad(preg_split('/(?=<h2[\s>])/i', $page['html'], 2), 2, '') : ['', ''];
+        @endphp
+        @if ($page)
+            <div class="prose-content mt-6">{!! $intro !!}</div>
+        @else
+            <h1 class="mt-6 text-[30px] leading-9 font-bold md:text-[40px] md:leading-[48px]">{{ $category->name }} tools</h1>
+        @endif
+
         @if ($tools->isNotEmpty())
             <div class="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
                 @foreach ($tools as $tool)<x-tool-card :tool="$tool" />@endforeach
@@ -21,10 +31,8 @@
             <x-ad-slot name="content-mid" />
         @endif
 
-        @if ($page)
-            <article class="prose-content mt-6">{!! $page['html'] !!}</article>
-        @else
-            <h1 class="mt-6 text-[30px] leading-9 font-bold md:text-[40px] md:leading-[48px]">{{ $category->name }} tools</h1>
+        @if ($rest !== '')
+            <article class="prose-content mt-10">{!! $rest !!}</article>
         @endif
     </div>
 
