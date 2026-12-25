@@ -29,7 +29,7 @@ Version 5.1 on GitHub releases has:
 | macOS (Apple silicon, Intel) | `.tar.gz` |
 | Linux x86_64 | `.tar.gz` |
 
-Checksums (`SHA256SUMS.txt`) are attached to the release. The device needs Android 5.0 or later with USB debugging turned on. See the [installation guide](/scrcpy/how-to-install).
+Checksums (`SHA256SUMS.txt`) are attached to the release. The device needs Android 5.0 or later with USB debugging turned on. See the [installation guide](/scrcpy/how-to-install). If it connects but typing, the video encoder or Wayland gives trouble, read [scrcpy typing, MediaCodec and Wayland fixes](/blog/scrcpy-typing-mediacodec-and-wayland-problems).
 
 ## Frequently asked questions
 

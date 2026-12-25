@@ -33,7 +33,7 @@ The official builds for version 1.1.19 are on GitHub releases.
 | Linux | `ventoy-1.1.19-linux.tar.gz` |
 | Live CD (any PC) | `ventoy-1.1.19-livecd.iso` |
 
-There is no macOS build. The [installation guide](/ventoy/how-to-install) has the steps.
+There is no macOS build. The [installation guide](/ventoy/how-to-install) has the steps. To keep changes on a live Linux USB between boots, see [Ventoy persistence: setup and common mistakes](/blog/ventoy-persistence-setup-and-common-mistakes).
 
 ## Frequently asked questions
 
