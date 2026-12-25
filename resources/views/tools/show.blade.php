@@ -41,7 +41,7 @@
     <x-slot:head>
         {{-- Without JS every download and install tab is shown instead of hidden. --}}
         <noscript><style>[x-cloak] { display: block !important; }</style></noscript>
-        <script type="application/ld+json">{!! \App\Core\StructuredData::encode($sd->softwareApplication($tool, url('/'.$tool->slug))) !!}</script>
+        <script type="application/ld+json">{!! \App\Core\StructuredData::encode($sd->softwareApplication($tool, url('/'.$tool->slug), $screenshots->pluck('src')->all())) !!}</script>
         @if ($faq)
             <script type="application/ld+json">{!! \App\Core\StructuredData::encode($faq) !!}</script>
         @endif

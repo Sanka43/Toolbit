@@ -121,6 +121,36 @@ it('emits SoftwareApplication and FAQ JSON-LD without ratings', function () {
     expect($types['FAQPage']['mainEntity'][0]['name'])->toBe('Is iloader free?');
 });
 
+it('emits valid JSON-LD with only supported SoftwareApplication fields on every published tool', function () {
+    $this->artisan('tools:sync')->assertSuccessful();
+
+    foreach (glob(base_path('tools/*/tool.json')) as $file) {
+        $m = json_decode(file_get_contents($file), true);
+        if ($m['status'] !== 'published') {
+            continue;
+        }
+        $html = $this->get('/'.$m['slug'])->assertOk()->getContent();
+        preg_match_all('#<script type="application/ld\+json">(.*?)</script>#s', $html, $blocks);
+        expect($blocks[1])->not->toBeEmpty();
+        $types = [];
+        foreach ($blocks[1] as $json) {
+            $data = json_decode($json, true, 512, JSON_THROW_ON_ERROR);
+            expect($data['@context'])->toBe('https://schema.org');
+            $types[$data['@type']] = $data;
+        }
+        $app = $types['SoftwareApplication'];
+        expect($app)->not->toHaveKeys(['codeRepository', 'aggregateRating', 'review', 'offers'])
+            ->and($app['author']['name'])->toBe(explode('/', $m['repo'])[0], $m['slug'])
+            ->and($types['BreadcrumbList']['itemListElement'])->toHaveCount(3);
+        if (isset($app['datePublished'])) {
+            expect($app['datePublished'])->toMatch('/^\d{4}-\d{2}-\d{2}$/');
+        }
+        foreach (array_merge((array) ($app['image'] ?? []), (array) ($app['screenshot'] ?? [])) as $u) {
+            expect($u)->toStartWith('http')->not->toContain('/tools/'.$m['slug'].'/screenshots/');
+        }
+    }
+});
+
 it('escapes HTML inside JSON-LD', function () {
     $json = StructuredData::encode(['name' => '</script><script>alert(1)</script>']);
     expect($json)->not->toContain('</script>');

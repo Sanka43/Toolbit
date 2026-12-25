@@ -21,7 +21,10 @@ class StructuredData
         'developer-tools' => 'DeveloperApplication',
     ];
 
-    public function softwareApplication(Tool $tool, string $url): array
+    /**
+     * @param  list<string>  $screenshots  built URLs of the screenshots shown on the page
+     */
+    public function softwareApplication(Tool $tool, string $url, array $screenshots = []): array
     {
         $downloads = collect($tool->downloads ?? [])->pluck('url')->filter()->values()->all();
         if ($downloads === [] && ($tool->download_url ?? null)) {
@@ -40,11 +43,30 @@ class StructuredData
             'downloadUrl' => count($downloads) === 1 ? $downloads[0] : ($downloads ?: null),
             'license' => $tool->license && strtoupper($tool->license) !== 'NOASSERTION'
                 ? 'https://spdx.org/licenses/'.rawurlencode($tool->license).'.html' : null,
-            'codeRepository' => $tool->repo_url ?? null,
             'sameAs' => array_values(array_filter([$tool->repo_url ?? null, $tool->homepage_url ?? null])) ?: null,
+            // released_at is the release date of softwareVersion (manifest/GitHub), never a page-updated date.
+            'datePublished' => $tool->version && $tool->released_at ? $tool->released_at->toDateString() : null,
+            'author' => $this->repoOwner($tool->repo_url ?? null),
+            'image' => ($icon = $tool->iconUrl()) ? $this->absolute($icon) : null,
+            'screenshot' => array_map(fn (string $s) => $this->absolute($s), $screenshots) ?: null,
         ];
 
         return array_filter($data, fn ($v) => $v !== null && $v !== '');
+    }
+
+    /** The project behind the tool (GitHub repo owner), never Toolbit. */
+    private function repoOwner(?string $repoUrl): ?array
+    {
+        if (! $repoUrl || ! preg_match('#^https://github\.com/([A-Za-z0-9-]+)/[^/]+/?$#', $repoUrl, $m)) {
+            return null;
+        }
+
+        return ['@type' => 'Organization', 'name' => $m[1], 'url' => 'https://github.com/'.$m[1]];
+    }
+
+    private function absolute(string $u): string
+    {
+        return str_starts_with($u, 'http') ? $u : url($u);
     }
 
     public function article(BlogPost $post, string $url, ?string $image): array
