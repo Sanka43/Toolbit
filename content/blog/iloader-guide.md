@@ -14,6 +14,8 @@ tool: iloader
 
 iloader is a free, open-source desktop app that installs SideStore and other IPA files on an iPhone or iPad. You connect the device by USB, sign in with an Apple Account, and choose **Install SideStore (Stable)**. You then trust the app on your phone, turn on Developer Mode, and refresh SideStore once over LocalDevVPN.
 
+**Is iloader safe?** It is open source under the MIT licence and the developer says the downloads are built by GitHub Actions from that code, but Toolbit has not audited it. You type your Apple Account password into the app, so use a separate Apple Account for sideloading. [Details below.](#is-iloader-safe)
+
 The computer part is short. The iPhone steps afterwards are easy to miss, and Apple login errors are common, so this guide covers both in detail.
 
 It is based on iloader 2.4.4, released on 5 December 2026. We compiled it from the official iloader and SideStore documentation, the iloader release notes and its GitHub issue tracker. We have not tested these steps on a device ourselves, and where a fix comes from user reports we say so.
@@ -104,6 +106,14 @@ These limits come from Apple, so iloader can't remove them:
 Refreshing needs Wi-Fi and LocalDevVPN connected. Open SideStore once or twice a week and check the counters. For more detail, see the [free Apple Account 7-day limit explained](/blog/free-apple-account-sideloading-7-day-limit-explained).
 
 The paid Apple Developer Program costs $99 a year. SideStore's FAQ says it removes the three-app limit and extends the expiry to 365 days. LiveContainer is the free way around the app limit, because it runs other apps inside itself.
+
+## How to update SideStore
+
+SideStore's [FAQ](https://docs.sidestore.io/docs/faq) says it supports over-the-air updates: when an update is available, an update button appears in the app, and you tap it. Open SideStore on Wi-Fi with LocalDevVPN connected, and keep it open on the Home Screen until it finishes. The [troubleshooting guide](https://docs.sidestore.io/docs/troubleshooting) says that if an update hangs near the end, go to the Home Screen so it can finish.
+
+If SideStore won't launch or the update fails, the [common issues page](https://docs.sidestore.io/docs/troubleshooting/common-issues) tells you to reinstall SideStore with iloader. Long-pressing the app and choosing **Reinstall > From Source** is its fix for the "Could not locate signing certificate" error. Nightly builds are optional: the FAQ says you can enable beta updates and pick "nightly" in Settings, and that data is not guaranteed on unofficial or nightly builds.
+
+We have not tested these steps on a device.
 
 ## iloader errors and how to fix them
 

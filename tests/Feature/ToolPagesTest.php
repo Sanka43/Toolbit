@@ -3,6 +3,7 @@
 use App\Core\StructuredData;
 use App\Core\ToolManifest;
 use App\Core\ToolRegistry;
+use App\Models\BlogPost;
 use App\Models\Category;
 use App\Models\Tool;
 use Database\Seeders\CategorySeeder;
@@ -52,13 +53,65 @@ it('makes a category indexable once it has a published tool', function () {
     $this->get('/games')->assertDontSee('noindex', false);
 });
 
-it('shows related tools from the same category first', function () {
-    makeTool('alpha', 'games');
+it('splits same-category and related tools without repeats or unpublished tools', function () {
+    $alpha = makeTool('alpha', 'games');
+    $alpha->update(['platforms' => ['android']]);
     makeTool('beta', 'games');
-    makeTool('gamma', 'text-tools');
+    makeTool('hidden', 'games', 'draft');
+    makeTool('gamma', 'text-tools')->update(['platforms' => ['windows']]);
+    makeTool('delta', 'text-tools')->update(['platforms' => ['android']]);
+    makeTool('draftother', 'text-tools', 'draft')->update(['platforms' => ['android']]);
 
-    $related = app(ToolRegistry::class)->related(Tool::where('slug', 'alpha')->first());
-    expect($related->pluck('slug')->all())->toBe(['beta', 'gamma']);
+    $reg = app(ToolRegistry::class);
+    $same = $reg->sameCategory($alpha->fresh());
+    expect($same->pluck('slug')->all())->toBe(['beta']);
+    // Other categories only, shared platform (android) first, never the tool, a same-category tool or a draft.
+    expect($reg->related($alpha->fresh(), 3, $same)->pluck('slug')->all())->toBe(['delta', 'gamma']);
+
+    $this->get('/alpha')->assertOk()
+        ->assertSeeInOrder(['More in Games', 'Beta', 'Related tools', 'Delta', 'Gamma'])
+        ->assertDontSee('Hidden')->assertDontSee('Draftother');
+});
+
+it('links the install guide to a next step: the tool blog guide, else a same-category tool', function () {
+    $alpha = makeTool('alpha', 'games');
+    makeTool('beta', 'games');
+    $reg = app(ToolRegistry::class);
+
+    expect($reg->nextStep($alpha)['url'])->toBe(url('/beta'));
+
+    BlogPost::create(['title' => 'Draft alpha post', 'slug' => 'draft-alpha', 'content' => 'x', 'tool_slug' => 'alpha', 'status' => 'draft']);
+    expect($reg->nextStep($alpha)['url'])->toBe(url('/beta'));
+
+    BlogPost::create(['title' => 'Alpha errors fixed', 'slug' => 'alpha-errors', 'content' => 'x', 'tool_slug' => 'alpha', 'status' => 'published', 'published_at' => now()->subDay()]);
+    expect($reg->nextStep($alpha))->toBe(['url' => url('/blog/alpha-errors'), 'label' => 'Alpha errors fixed']);
+
+    expect($reg->nextStep(makeTool('lonely', 'text-tools')))->toBeNull();
+});
+
+it('shows the next step at the end of real install guides only', function () {
+    $this->artisan('tools:sync')->assertSuccessful();
+    $this->artisan('blog:sync')->assertSuccessful();
+    $post = BlogPost::published()->where('tool_slug', 'termux')->first();
+
+    $this->get('/termux/how-to-install')->assertOk()
+        ->assertSee('data-next-step', false)
+        ->assertSee('href="'.url('/blog/'.$post->slug).'"', false);
+    $this->get('/termux')->assertOk()->assertDontSee('data-next-step', false);
+});
+
+it('marks each download with the platform from its filename and keeps every link without JS', function () {
+    $this->artisan('tools:sync')->assertSuccessful();
+    $html = $this->get('/iloader')->assertOk()->getContent();
+
+    expect($html)->toContain('data-os="windows"')->toContain('data-os="macos"')
+        ->toContain('<noscript>')->toContain('navigator.userAgentData');
+    // Every download link stays server-rendered and on an allow-listed GitHub host.
+    preg_match_all('#href="([^"]+)" rel="nofollow noopener" data-platform#', $html, $m);
+    expect($m[1])->not->toBeEmpty();
+    foreach ($m[1] as $url) {
+        expect(parse_url(html_entity_decode($url), PHP_URL_HOST))->toBeIn(['github.com', 'objects.githubusercontent.com', 'release-assets.githubusercontent.com']);
+    }
 });
 
 it('renders the default tool page sections from the manifest', function () {

@@ -236,7 +236,18 @@
 
         <x-ad-slot name="content-mid" />
 
-        {{-- 4. Related --}}
+        {{-- 4. Same category, then related (other categories, shared platforms). Published tools only. --}}
+        @if (($sameCategory ?? collect())->isNotEmpty())
+            <section aria-labelledby="same-category-h">
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                    <h2 id="same-category-h" class="{{ $h2 }}">More in {{ $tool->category->name }}</h2>
+                    <a href="{{ url('/'.$tool->category->slug) }}" class="inline-flex min-h-11 items-center gap-1.5 rounded text-sm font-medium text-primary-ink hover:underline focus-ring">All {{ $tool->category->name }} <x-icons.arrow-right class="size-4" /></a>
+                </div>
+                <div class="grid grid-cols-[minmax(0,1fr)] gap-3 sm:gap-6 md:grid-cols-3">
+                    @foreach ($sameCategory as $r)<x-home.tool-card :tool="$r" />@endforeach
+                </div>
+            </section>
+        @endif
         @if ($related->isNotEmpty())
             <section aria-labelledby="related-h">
                 <h2 id="related-h" class="{{ $h2 }}">Related tools</h2>

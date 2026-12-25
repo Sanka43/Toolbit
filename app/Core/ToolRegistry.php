@@ -2,6 +2,7 @@
 
 namespace App\Core;
 
+use App\Models\BlogPost;
 use App\Models\Category;
 use App\Models\Tool;
 use Illuminate\Database\Eloquent\Collection;
@@ -62,17 +63,46 @@ class ToolRegistry
         return $category->tools()->published()->with('category')->orderBy('sort_order')->orderBy('name')->get();
     }
 
-    /** Same category first, then featured, never the tool itself. */
-    public function related(Tool $tool, int $limit = 4): Collection
+    /** Other published tools in the same category, never the tool itself. */
+    public function sameCategory(Tool $tool, int $limit = 3): Collection
     {
-        $same = Tool::published()->with('category')->where('category_id', $tool->category_id)
+        return Tool::published()->with('category')->where('category_id', $tool->category_id)
             ->whereKeyNot($tool->getKey())->orderBy('sort_order')->orderBy('name')->limit($limit)->get();
-        if ($same->count() >= $limit) {
-            return $same;
-        }
+    }
 
-        return $same->concat(Tool::published()->with('category')->whereKeyNot([$tool->getKey(), ...$same->modelKeys()])
-            ->orderByDesc('is_featured')->orderBy('name')->limit($limit - $same->count())->get());
+    /**
+     * Published tools from other categories, most shared platforms first, then featured, then name.
+     * Pass the same-category list as $exclude so a tool never shows twice on one page.
+     */
+    public function related(Tool $tool, int $limit = 3, ?Collection $exclude = null): Collection
+    {
+        $mine = $tool->platforms ?? [];
+        $skip = [$tool->getKey(), ...($exclude?->modelKeys() ?? [])];
+
+        return Tool::published()->with('category')->whereKeyNot($skip)
+            ->where('category_id', '!=', $tool->category_id)->get()
+            ->sortBy([
+                fn ($a, $b) => count(array_intersect($b->platforms ?? [], $mine)) <=> count(array_intersect($a->platforms ?? [], $mine)),
+                fn ($a, $b) => $b->is_featured <=> $a->is_featured,
+                fn ($a, $b) => strcmp($a->name, $b->name),
+            ])->take($limit)->values();
+    }
+
+    /**
+     * "Next step" at the end of an install guide: the newest published blog guide for this tool,
+     * otherwise the first other tool in its category. Null when neither exists.
+     *
+     * @return array{url: string, label: string}|null
+     */
+    public function nextStep(Tool $tool): ?array
+    {
+        $post = BlogPost::published()->where('tool_slug', $tool->slug)->orderByDesc('published_at')->first();
+        if ($post !== null) {
+            return ['url' => url('/blog/'.$post->slug), 'label' => $post->title];
+        }
+        $other = $this->sameCategory($tool, 1)->first();
+
+        return $other ? ['url' => url('/'.$other->slug), 'label' => 'More '.$tool->category->name.': '.$other->name] : null;
     }
 
     /** Number of distinct platforms across published tools. */

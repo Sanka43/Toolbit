@@ -21,13 +21,15 @@ class ToolController extends Controller
         $view = view()->exists("tools.{$slug}") ? "tools.{$slug}" : 'tools.show';
         $install = $this->tools->page($tool, 'how-to-install');
         $page = $this->tools->page($tool);
+        $sameCategory = $this->tools->sameCategory($tool);
 
         return view($view, [
             'tool' => $tool,
             'page' => $page,
             'overview' => $this->overview($page['html'] ?? ''),
             'pages' => $this->tools->supportingPages($tool),
-            'related' => $this->tools->related($tool),
+            'sameCategory' => $sameCategory,
+            'related' => $this->tools->related($tool, 3, $sameCategory),
             'installSteps' => $install ? $this->installSections($install['html']) : [],
             'releaseNotes' => $tool->release_notes ? $this->content->untrusted($tool->release_notes) : null,
         ]);
@@ -40,7 +42,10 @@ class ToolController extends Controller
         $content = $this->tools->page($tool, $page);
         abort_if($content === null, 404);
 
-        return view('tools.supporting', ['tool' => $tool, 'page' => $content, 'pageSlug' => $page, 'pages' => $this->tools->supportingPages($tool)]);
+        return view('tools.supporting', [
+            'tool' => $tool, 'page' => $content, 'pageSlug' => $page, 'pages' => $this->tools->supportingPages($tool),
+            'nextStep' => $page === 'how-to-install' ? $this->tools->nextStep($tool) : null,
+        ]);
     }
 
     /**

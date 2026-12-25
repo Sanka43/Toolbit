@@ -11,6 +11,7 @@
 - 2026-12-12 (Sanka bot): blog posts (uncommitted). Source `content/blog/<slug>.md`, `php artisan blog:sync` fills `blog_posts` (needs the new migration), page at `/blog/{slug}`, images in `resources/images/blog/`. First post `iloader-guide`. Added `/sitemap.xml`, robots Sitemap line, BlogPosting JSON-LD, og:image. iloader updated to 2.4.4.
 - 2026-12-12 (Sanka bot): tool pages rebuilt from Sanka's `tool_page_vaultbox_desktop.html` (uncommitted): `tools/show.blade.php`, `tools/supporting.blade.php`, `x-tool.{panel,sidebar,download-card}`. `ToolController::overview()` splits index.md into intro / H2 cards / FAQ accordion. Design's "Requirements" card not built: the manifest has no such field.
 - 2026-12-25 (Pixel, GSC plan `docs/seo/gsc-2026-12-25-plan.md`): new titles/meta (revanced-manager x2, iloader-guide, pairing-file post), internal links B1/B2, SoftwareApplication JSON-LD without `codeRepository` plus `author` (repo owner), `datePublished` (release date), `image`/`screenshot` (built assets only); JSON-LD parse test on every tool page. Depth added to termux, yt-dlp; network-tools copy rewritten to its real tools; category intro now sits above the grid (`pages/category.blade.php` splits at the first H2). Nova's ventoy/scrcpy posts linked from their tool pages.
+- 2026-12-25 (Pixel, sprint B + OS detect, uncommitted): tool page shows "More in <category>" (`ToolRegistry::sameCategory`) then "Related tools" (other categories, most shared platforms first, no repeats, published only). Install guides end with a "Next step" link (`ToolRegistry::nextStep`: newest published blog post with `tool:` = slug, else a same-category tool). Download card maps each asset to a platform via `app/Core/AssetPlatform.php` (filename extension, declared platform as fallback), detects OS from `userAgentData.platform` + UA, selects and moves that asset first with "Your system"; `<noscript>` lists every download. Links unchanged and server-rendered.
 
 ## Next
 - Re-check the 4 retitled URLs in Search Console after 7 and 14 days. `/scrcpy` title renders 65 chars (not in plan). Blog hero images have no `srcset` (iloader 1280px shown at ~634px).
@@ -20,6 +21,7 @@
 - Needs from Sanka: list of existing tool repos and their platforms.
 
 ## Gotchas
+- Asset→platform mapping lives only in `AssetPlatform::EXTENSIONS`; don't add a second map in JS or Blade.
 - Use token classes (`bg-surface`, `text-ink`, `text-primary-ink`), never `bg-white`, or dark mode breaks.
 - Tool data lives in `tools/<slug>/tool.json` (data only); no PHP per tool. `modules/` is not used.
 - Tool routes must register before the `/{category}` catch-all.

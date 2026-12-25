@@ -12,6 +12,10 @@ When [SideStore](/sidestore) reports a missing or ambiguous pairing file, idevic
 
 This guide is compiled from the idevice_pair README and SideStore's docs, not tested on a device. See the [idevice_pair page](/idevice-pair) and [how to install](/idevice-pair/how-to-install) for download details.
 
+## "No pairing file": what the error means
+
+"No pairing file" means SideStore cannot find a usable pairing file for your device, so it cannot talk to the phone it is running on. A pairing file can stop working after an iOS update or a device reset, and some users report files that SideStore does not recognise at all, as in [SideStore issue 1707](https://github.com/SideStore/SideStore/issues/1707) (open when we checked). The fix is to create a new file with idevice_pair, or to replace it with iloader, as below.
+
 ## What idevice_pair does
 
 From the README:
