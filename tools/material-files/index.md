@@ -20,7 +20,7 @@ It is open source, so you can check what it does with root access, which was one
 
 ## Downloads and platforms
 
-Version 1.7.5 on GitHub releases provides `app-release-universal.apk`, an F-Droid-flavour APK and an `.aab` bundle. It is an Android app only. It is also on Google Play and F-Droid; those builds are signed differently, so updates only come from the store you installed from. See the [installation guide](/material-files/how-to-install).
+Version 1.7.5 on GitHub releases provides `app-release-universal.apk`, an F-Droid-flavour APK and an `.aab` bundle. It is an Android app only. It is also on Google Play and F-Droid; those builds are signed differently, so updates only come from the store you installed from. See the [installation guide](/material-files#install).
 
 ## Frequently asked questions
 

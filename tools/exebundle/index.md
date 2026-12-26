@@ -32,7 +32,7 @@ The official builds for version 0.94 are on GitHub releases.
 | --- | --- |
 | Windows | `ExeBundle.exe`, `ExeBundle-0.94-x64.zip` |
 
-ExeBundle runs on Windows only. The README says it has no runtime dependencies and needs no kernel drivers. The [installation guide](/exebundle/how-to-install) shows how to get and use it.
+ExeBundle runs on Windows only. The README says it has no runtime dependencies and needs no kernel drivers. The [installation guide](/exebundle#install) shows how to get and use it.
 
 ## Frequently asked questions
 

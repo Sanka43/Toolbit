@@ -27,7 +27,7 @@ Version 1.2.0 on GitHub releases has:
 | macOS (universal) | `.dmg` |
 | Linux (x86_64, aarch64) | AppImage |
 
-USB use needs usbmuxd: install iTunes on Windows, or the `usbmuxd` package on Linux. See the [installation guide](/idevice-pair/how-to-install).
+USB use needs usbmuxd: install iTunes on Windows, or the `usbmuxd` package on Linux. See the [installation guide](/idevice-pair#install).
 
 ## Frequently asked questions
 

@@ -3,6 +3,7 @@
     "slug": "imagemagick",
     "category": "image-tools",
     "status": "published",
+    "install_page": false,
     "repo": "ImageMagick/ImageMagick",
     "description": "Free, open-source software suite for creating, editing, converting and displaying images in more than 200 formats, from the command line.",
     "homepage": "https://imagemagick.org",

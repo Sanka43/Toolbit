@@ -37,7 +37,7 @@ The official builds for version 0.102.3290 are on GitHub releases. Choose by pro
 | Windows ARM64, per-user | `PowerToysUserSetup-0.102.3290.0-arm64.exe` |
 | Windows ARM64, machine-wide | `PowerToysSetup-0.102.3290.0-arm64.exe` |
 
-PowerToys runs on Windows only. The README says that for most devices the right choice is x64 per-user. See the [installation guide](/powertoys/how-to-install) for steps, and Microsoft's [installation docs](https://learn.microsoft.com/windows/powertoys/install) for system requirements.
+PowerToys runs on Windows only. The README says that for most devices the right choice is x64 per-user. See the [installation guide](/powertoys#install) for steps, and Microsoft's [installation docs](https://learn.microsoft.com/windows/powertoys/install) for system requirements.
 
 ## Frequently asked questions
 

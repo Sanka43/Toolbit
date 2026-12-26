@@ -10,7 +10,7 @@ tool: imagemagick
 
 In ImageMagick 7, every task starts with the `magick` command: `magick input.png output.jpg`. For a whole folder, loop over the files in your shell, or use `magick mogrify` with `-path` so the originals stay untouched. The commands below cover the common jobs.
 
-We ran these on **Windows with ImageMagick 7.1.2-37 (Q16 x64, portable build)** on 22 December 2026, using generated test images. We did not run them on macOS or Linux, though the `magick` syntax is the same. If you have not installed it yet, see [how to install ImageMagick](/imagemagick/how-to-install). The [ImageMagick page](/imagemagick) has the current download.
+We ran these on **Windows with ImageMagick 7.1.2-37 (Q16 x64, portable build)** on 22 December 2026, using generated test images. We did not run them on macOS or Linux, though the `magick` syntax is the same. If you have not installed it yet, see [how to install ImageMagick](/imagemagick#install). The [ImageMagick page](/imagemagick) has the current download.
 
 ## magick vs convert
 

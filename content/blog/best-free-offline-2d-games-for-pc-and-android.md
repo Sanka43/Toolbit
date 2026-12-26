@@ -8,7 +8,7 @@ updated_at: 2026-12-22
 tool: 2d-gamehub
 ---
 
-GameHub (also titled MAZE ARCADE) bundles six 2D arcade and puzzle games in one launcher. This overview is compiled from the project's README, not tested on a device. Get it from the [2D GameHub page](/2d-gamehub) and see [how to install](/2d-gamehub/how-to-install).
+GameHub (also titled MAZE ARCADE) bundles six 2D arcade and puzzle games in one launcher. This overview is compiled from the project's README, not tested on a device. Get it from the [2D GameHub page](/2d-gamehub) and see [how to install](/2d-gamehub#install).
 
 ## The six games
 

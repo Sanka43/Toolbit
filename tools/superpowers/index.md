@@ -18,7 +18,7 @@ The skills trigger on their own, so you do not need to call them.
 
 ## Supported agents
 
-The project provides install steps for Claude Code, Codex (app and CLI), Cursor, Gemini CLI, GitHub Copilot CLI, Antigravity, Devin CLI, Factory Droid, Grok Build CLI, Kimi Code, OpenCode, Qwen Code and others. See [how to install Superpowers](/superpowers/how-to-install).
+The project provides install steps for Claude Code, Codex (app and CLI), Cursor, Gemini CLI, GitHub Copilot CLI, Antigravity, Devin CLI, Factory Droid, Grok Build CLI, Kimi Code, OpenCode, Qwen Code and others. See [how to install Superpowers](/superpowers#install).
 
 ## Price and licence
 

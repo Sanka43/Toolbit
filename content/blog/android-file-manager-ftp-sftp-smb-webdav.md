@@ -8,7 +8,7 @@ updated_at: 2026-12-22
 tool: material-files
 ---
 
-Material Files is an open source file manager for Android 5.0 and later with a Material Design interface. This summary is compiled from its README, not tested on a device. Downloads are on the [Material Files page](/material-files) and [how to install](/material-files/how-to-install).
+Material Files is an open source file manager for Android 5.0 and later with a Material Design interface. This summary is compiled from its README, not tested on a device. Downloads are on the [Material Files page](/material-files) and [how to install](/material-files#install).
 
 ## What it can do
 

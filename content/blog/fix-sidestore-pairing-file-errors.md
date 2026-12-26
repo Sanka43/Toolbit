@@ -10,7 +10,7 @@ tool: idevice-pair
 
 When [SideStore](/sidestore) reports a missing or ambiguous pairing file, idevice_pair is the tool the SideStore docs point to. It creates a pairing file for your device, either saved to disk or written straight into an app's Documents folder.
 
-This guide is compiled from the idevice_pair README and SideStore's docs, not tested on a device. See the [idevice_pair page](/idevice-pair) and [how to install](/idevice-pair/how-to-install) for download details.
+This guide is compiled from the idevice_pair README and SideStore's docs, not tested on a device. See the [idevice_pair page](/idevice-pair) and [how to install](/idevice-pair#install) for download details.
 
 ## "No pairing file": what the error means
 

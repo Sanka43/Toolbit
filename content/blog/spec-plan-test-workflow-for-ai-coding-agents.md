@@ -8,7 +8,7 @@ updated_at: 2026-12-22
 tool: superpowers
 ---
 
-Superpowers is a development methodology for coding agents, delivered as a set of skills plus starting instructions. This overview is compiled from the project README, not tested in an agent. See the [Superpowers page](/superpowers) and [how to install](/superpowers/how-to-install).
+Superpowers is a development methodology for coding agents, delivered as a set of skills plus starting instructions. This overview is compiled from the project README, not tested in an agent. See the [Superpowers page](/superpowers) and [how to install](/superpowers#install).
 
 ## The idea
 

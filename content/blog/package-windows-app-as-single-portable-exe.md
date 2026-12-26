@@ -8,7 +8,7 @@ updated_at: 2026-12-22
 tool: exebundle
 ---
 
-ExeBundle packages an application and its files into one self-contained Windows `.exe`. This guide is compiled from its README, not tested on a machine. Downloads are on the [ExeBundle page](/exebundle) and [how to install](/exebundle/how-to-install).
+ExeBundle packages an application and its files into one self-contained Windows `.exe`. This guide is compiled from its README, not tested on a machine. Downloads are on the [ExeBundle page](/exebundle) and [how to install](/exebundle#install).
 
 ## Install it
 

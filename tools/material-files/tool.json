@@ -3,6 +3,7 @@
     "slug": "material-files",
     "category": "mobile-tools",
     "status": "published",
+    "install_page": false,
     "repo": "zhanghai/MaterialFiles",
     "description": "Open-source Material Design file manager for Android with archive, FTP, SFTP, SMB and WebDAV support and no ads.",
     "version": "v1.7.5",

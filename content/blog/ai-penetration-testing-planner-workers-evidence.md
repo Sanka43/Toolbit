@@ -10,7 +10,7 @@ tool: artex
 
 **Only test systems you own or have written permission to test.** Unauthorized testing is illegal in most places, and an autonomous tool makes that risk larger, not smaller.
 
-ARTEX is a self-hosted, LLM-driven penetration testing platform. This overview is compiled from the project README, not tested, and nothing here was run against any target. See the [ARTEX page](/artex) and [how to install](/artex/how-to-install).
+ARTEX is a self-hosted, LLM-driven penetration testing platform. This overview is compiled from the project README, not tested, and nothing here was run against any target. See the [ARTEX page](/artex) and [how to install](/artex#install).
 
 ## The model: planner, workers, two graphs
 

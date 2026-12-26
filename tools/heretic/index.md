@@ -28,7 +28,7 @@ You can also write your own scorer plugin to aim at something else.
 
 The project says a 4-billion-parameter model takes about 30 to 40 minutes on an RTX 3090 with the default settings.
 
-See [how to install Heretic](/heretic/how-to-install).
+See [how to install Heretic](/heretic#install).
 
 ## Use it responsibly
 

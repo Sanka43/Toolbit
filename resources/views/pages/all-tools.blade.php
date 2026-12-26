@@ -6,6 +6,7 @@
     :breadcrumbs="[['label' => 'Home', 'url' => url('/')], ['label' => 'All Tools']]">
     <div class="mx-auto max-w-6xl px-4 pb-12 sm:px-6 lg:px-8">
         <h1 class="mt-4 text-[30px] leading-9 font-bold md:text-[40px] md:leading-[48px]">All tools</h1>
+        @if ($intro ?? null)<div class="prose-content mt-4 max-w-3xl">{!! $intro['html'] !!}</div>@endif
         <x-search class="mt-6 max-w-2xl" :value="$q" id="tools-search" />
 
         @if ($tools->isNotEmpty())

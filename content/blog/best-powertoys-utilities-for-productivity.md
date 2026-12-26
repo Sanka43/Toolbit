@@ -10,7 +10,7 @@ tool: powertoys
 
 Microsoft PowerToys ships a long list of utilities, and most people use only a few. A good starting set is FancyZones for window layouts, PowerToys Run or Command Palette for launching things, PowerRename for bulk renaming, Color Picker for screen colours and Always On Top for pinning a window. Turn on only what you will use.
 
-The shortcuts and descriptions below come from the official [PowerToys documentation on Microsoft Learn](https://learn.microsoft.com/windows/powertoys/), read on 22 December 2026, for version 0.102.3290. We have not tested each utility ourselves. Shortcuts can be changed in PowerToys Settings, and defaults change between releases, so confirm them in your version. Install steps are in [how to install PowerToys](/powertoys/how-to-install), and the [PowerToys page](/powertoys) has the current download.
+The shortcuts and descriptions below come from the official [PowerToys documentation on Microsoft Learn](https://learn.microsoft.com/windows/powertoys/), read on 22 December 2026, for version 0.102.3290. We have not tested each utility ourselves. Shortcuts can be changed in PowerToys Settings, and defaults change between releases, so confirm them in your version. Install steps are in [how to install PowerToys](/powertoys#install), and the [PowerToys page](/powertoys) has the current download.
 
 ## Start with these five
 
@@ -67,7 +67,7 @@ PowerToys has a Settings page where you can turn each utility on or off. The doc
 
 ### Is PowerToys safe?
 
-It is a Microsoft open-source project under the MIT licence. Download it from the official GitHub releases, Microsoft Store or WinGet, as the [install guide](/powertoys/how-to-install) explains.
+It is a Microsoft open-source project under the MIT licence. Download it from the official GitHub releases, Microsoft Store or WinGet, as the [install guide](/powertoys#install) explains.
 
 ### What is the PowerToys Run shortcut?
 

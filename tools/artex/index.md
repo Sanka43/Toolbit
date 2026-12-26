@@ -25,7 +25,7 @@ ARTEX is a self-hosted penetration testing platform driven by large language mod
 | macOS (Apple silicon and Intel) | `artex-0.7.2-darwin-arm64.zip`, `artex-0.7.2-darwin-amd64.zip` |
 | Linux (x64 and ARM64) | `artex-0.7.2-linux-amd64.zip`, `artex-0.7.2-linux-arm64.zip` |
 
-The project recommends the Docker setup, which also needs PostgreSQL. See [how to install ARTEX](/artex/how-to-install).
+The project recommends the Docker setup, which also needs PostgreSQL. See [how to install ARTEX](/artex#install).
 
 ## Price and licence
 

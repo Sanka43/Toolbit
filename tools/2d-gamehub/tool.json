@@ -3,6 +3,7 @@
     "slug": "2d-gamehub",
     "category": "games",
     "status": "published",
+    "install_page": false,
     "repo": "rajpoot-8047/2D-GameHub",
     "description": "Six 2D arcade and puzzle games in one free app (Tap Away, Gravity Shift, Color Switch, Tetris, Bricks Ball and Ludo) for Windows, Android, Linux and the web.",
     "homepage": "https://2dgamehub.netlify.app/",

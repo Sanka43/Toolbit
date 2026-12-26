@@ -161,8 +161,12 @@
                     <x-tool.panel :title="$section['title']"><div class="prose-content tool-prose">{!! $section['html'] !!}</div></x-tool.panel>
                 @endforeach
 
-                @if ($installSteps)
+                @if ($installSteps || $installMerged)
                     <x-tool.panel title="How to install" id="install">
+                        @if ($installMerged && $installMerged['intro'] !== '')
+                            <div class="prose-content tool-prose">{!! $installMerged['intro'] !!}</div>
+                        @endif
+                        @if ($installSteps)
                         <div x-data="{ tab: @js($installSteps[0]['platform']) }"
                              x-init="const ua = navigator.userAgent; const tabs = {{ Js::from(array_column($installSteps, 'platform')) }};
                                      const g = /Android/i.test(ua) ? 'android' : /iPhone|iPad|iPod/i.test(ua) ? 'ios' : /Mac OS X/i.test(ua) ? 'macos' : /Windows/i.test(ua) ? 'windows' : /Linux|X11/i.test(ua) ? 'linux' : null;
@@ -184,6 +188,11 @@
                                      class="prose-content tool-prose install-steps pt-5">{!! $s['html'] !!}</div>
                             @endforeach
                         </div>
+                        @endif
+                        @foreach ($installMerged['sections'] ?? [] as $s)
+                            <h3 class="mt-6 text-lg font-semibold text-ink">{{ $s['title'] }}</h3>
+                            <div class="prose-content tool-prose install-steps pt-2">{!! $s['html'] !!}</div>
+                        @endforeach
                         @if (in_array('how-to-install', $pages, true))
                             <a href="{{ url('/'.$tool->slug.'/how-to-install') }}" class="mt-2 inline-flex min-h-11 items-center gap-1 rounded text-sm font-medium text-primary-ink hover:underline focus-ring">Full install guide <x-icons.arrow-right class="size-4" /></a>
                         @endif

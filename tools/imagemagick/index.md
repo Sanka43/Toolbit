@@ -35,7 +35,7 @@ The official builds for version 7.1.2-37 on GitHub are portable builds.
 | macOS (Apple Silicon) | `...-macos-arm64.tar.xz` |
 | Linux (x64) | `...-linux-x64.tar.xz` |
 
-HDRI variants of the builds are also published. See the [installation guide](/imagemagick/how-to-install), and the [official download page](https://imagemagick.org/script/download.php) for installers and other options.
+HDRI variants of the builds are also published. See the [installation guide](/imagemagick#install), and the [official download page](https://imagemagick.org/script/download.php) for installers and other options.
 
 ## Frequently asked questions
 

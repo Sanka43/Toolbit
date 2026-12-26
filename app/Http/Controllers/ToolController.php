@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Core\ContentManager;
 use App\Core\ToolRegistry;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
 class ToolController extends Controller
@@ -31,14 +32,19 @@ class ToolController extends Controller
             'sameCategory' => $sameCategory,
             'related' => $this->tools->related($tool, 3, $sameCategory),
             'installSteps' => $install ? $this->installSections($install['html']) : [],
+            // Merged guide (install_page false): the whole guide lives in the tool page's #install panel.
+            'installMerged' => $install && $tool->install_page === false ? $this->mergedInstall($install['html']) : null,
             'releaseNotes' => $tool->release_notes ? $this->content->untrusted($tool->release_notes) : null,
         ]);
     }
 
-    public function page(string $slug, string $page): View
+    public function page(string $slug, string $page): View|RedirectResponse
     {
         $tool = $this->tools->find($slug);
         abort_if($tool === null || $page === 'index', 404);
+        if ($page === 'how-to-install' && $tool->install_page === false) {
+            return redirect()->to(url('/'.$tool->slug).'#install', 301);
+        }
         $content = $this->tools->page($tool, $page);
         abort_if($content === null, 404);
 
@@ -70,6 +76,26 @@ class ToolController extends Controller
                 }
             } else {
                 $out['sections'][] = ['title' => $title, 'html' => $body];
+            }
+        }
+
+        return $out;
+    }
+
+    /**
+     * A merged install guide: intro text, platform tabs, then every other H2 section (steps, troubleshooting).
+     *
+     * @return array{intro: string, sections: list<array{title: string, html: string}>}
+     */
+    private function mergedInstall(string $html): array
+    {
+        $tabs = array_column($this->installSections($html), 'label');
+        $parts = preg_split('#<h2>(.*?)</h2>#s', $html, -1, PREG_SPLIT_DELIM_CAPTURE) ?: [''];
+        $out = ['intro' => trim(preg_replace('#<h1>.*?</h1>#s', '', $parts[0], 1)), 'sections' => []];
+        for ($i = 1; $i + 1 < count($parts); $i += 2) {
+            $title = trim(html_entity_decode(strip_tags($parts[$i])));
+            if (! in_array($title, $tabs, true)) {
+                $out['sections'][] = ['title' => $title, 'html' => trim($parts[$i + 1])];
             }
         }
 

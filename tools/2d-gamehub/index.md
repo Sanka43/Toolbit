@@ -30,7 +30,7 @@ GameHub, also called MAZE ARCADE, is a collection of six 2D arcade, puzzle and b
 | Linux (Debian, Ubuntu) | `gamehub_7.8.1_all.deb` |
 | Web, including macOS and iOS | [Play in your browser](https://2dgamehub.netlify.app/) |
 
-See [how to install 2D GameHub](/2d-gamehub/how-to-install) for the steps on each platform.
+See [how to install 2D GameHub](/2d-gamehub#install) for the steps on each platform.
 
 ## Price and source code
 

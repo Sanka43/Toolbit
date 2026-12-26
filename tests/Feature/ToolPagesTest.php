@@ -31,7 +31,7 @@ it('loads the real 2d-gamehub manifest and serves its pages', function () {
         ->assertSee('https://github.com/rajpoot-8047/2D-GameHub/releases"', false)
         ->assertDontSee('>License<', false)
         ->assertDontSee('noindex', false);
-    $this->get('/2d-gamehub/how-to-install')->assertOk();
+    $this->get('/2d-gamehub/how-to-install')->assertStatus(301)->assertRedirect(url('/2d-gamehub').'#install');
     $this->get('/2d-gamehub/nope')->assertNotFound();
     $this->get('/2d-gamehub/index')->assertNotFound();
     $this->get('/games')->assertOk()->assertSee('2D GameHub')->assertDontSee('noindex', false);
@@ -225,7 +225,9 @@ it('serves every published tool folder with its install page and real downloads'
             expect($html)->toContain(e($d['url']));
         }
         if (is_file(dirname($file).'/how-to-install.md')) {
-            $this->get("/{$slug}/how-to-install")->assertOk();
+            ($m['install_page'] ?? true)
+                ? $this->get("/{$slug}/how-to-install")->assertOk()
+                : $this->get("/{$slug}/how-to-install")->assertStatus(301);
         }
     }
 });

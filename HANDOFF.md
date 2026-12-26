@@ -12,8 +12,12 @@
 - 2026-12-12 (Sanka bot): tool pages rebuilt from Sanka's `tool_page_vaultbox_desktop.html` (uncommitted): `tools/show.blade.php`, `tools/supporting.blade.php`, `x-tool.{panel,sidebar,download-card}`. `ToolController::overview()` splits index.md into intro / H2 cards / FAQ accordion. Design's "Requirements" card not built: the manifest has no such field.
 - 2026-12-25 (Pixel, GSC plan `docs/seo/gsc-2026-12-25-plan.md`): new titles/meta (revanced-manager x2, iloader-guide, pairing-file post), internal links B1/B2, SoftwareApplication JSON-LD without `codeRepository` plus `author` (repo owner), `datePublished` (release date), `image`/`screenshot` (built assets only); JSON-LD parse test on every tool page. Depth added to termux, yt-dlp; network-tools copy rewritten to its real tools; category intro now sits above the grid (`pages/category.blade.php` splits at the first H2). Nova's ventoy/scrcpy posts linked from their tool pages.
 - 2026-12-25 (Pixel, sprint B + OS detect, uncommitted): tool page shows "More in <category>" (`ToolRegistry::sameCategory`) then "Related tools" (other categories, most shared platforms first, no repeats, published only). Install guides end with a "Next step" link (`ToolRegistry::nextStep`: newest published blog post with `tool:` = slug, else a same-category tool). Download card maps each asset to a platform via `app/Core/AssetPlatform.php` (filename extension, declared platform as fallback), detects OS from `userAgentData.platform` + UA, selects and moves that asset first with "Your system"; `<noscript>` lists every download. Links unchanged and server-rendered.
+- 2026-12-26 (Forge, install-page merge): `install_page: false` in tool.json (migration adds `tools.install_page`, default true). Set on heretic, 2d-gamehub, artex, exebundle, idevice-pair, imagemagick, material-files, powertoys, superpowers: guide renders in the tool page `#install` panel (intro, platform tabs, other H2s), `/<slug>/how-to-install` 301s to `/<slug>#install`, dropped from sitemap/sidebar; internal links repointed. magisk, revanced-manager, sidestore guides deepened from upstream docs. Hub intros: `content/hubs/{categories,all-tools}.md`; games + developer-tools intros rewritten to the tools actually listed.
 
 ## Next
+- Deploy must run `php artisan migrate` then `tools:sync`, or merged tools keep serving their install page.
+- Re-check GSC around 2027-01-05; then decide on the 5 thin guides not merged (altstore, app-manager, cinetic, scrcpy, syncthing).
+- `/all-tools` is crawled but not in the sitemap (a test asserts it's absent); decide whether to add it.
 - Re-check the 4 retitled URLs in Search Console after 7 and 14 days. `/scrcpy` title renders 65 chars (not in plan). Blog hero images have no `srcset` (iloader 1280px shown at ~634px).
 - Deploy runs `blog:sync` but not `tools:sync` or the category seeder; run those on the server or tool pages 404.
 - `/<slug>/download` page (BLUEPRINT §12) is not built. Release resolver should fill `release_notes`. Copy button for code blocks; arrow-key nav for install tabs.
@@ -21,6 +25,7 @@
 - Needs from Sanka: list of existing tool repos and their platforms.
 
 ## Gotchas
+- Merged guides keep `how-to-install.md` as their source; don't delete it or the `#install` panel disappears.
 - Asset→platform mapping lives only in `AssetPlatform::EXTENSIONS`; don't add a second map in JS or Blade.
 - Use token classes (`bg-surface`, `text-ink`, `text-primary-ink`), never `bg-white`, or dark mode breaks.
 - Tool data lives in `tools/<slug>/tool.json` (data only); no PHP per tool. `modules/` is not used.

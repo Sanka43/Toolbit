@@ -19,6 +19,7 @@ Data only, never code. Validated by `App\Core\ToolManifest` and loaded into the 
 | `homepage` | no | any `https://` URL (project website / web version); shown as "Website", never as a download |
 | `version`, `released_at`, `license`, `file_size` | no | strings, max 50. `released_at` is a date. Omit `license` when GitHub reports `NOASSERTION`; the page then says "See repository". |
 | `license_file` | no | repo-relative path of the licence file when it is not `LICENSE` (e.g. `LICENSE.txt`). Used by the sidebar and screenshot-credit links. |
+| `install_page` | no | bool, default `true`. `false` = short guide: `how-to-install.md` is shown only in the tool page's `#install` section, `/<slug>/how-to-install` 301-redirects to `/<slug>#install`, and the URL is left out of the sitemap, sidebar and links. |
 | `features` | no | list of strings |
 | `screenshots` | no | `[{ "file": "main.webp", "alt": "…" }]`, files in `screenshots/` |
 | `featured` | no | bool (homepage "Popular") |

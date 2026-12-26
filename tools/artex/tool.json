@@ -3,6 +3,7 @@
     "slug": "artex",
     "category": "developer-tools",
     "status": "published",
+    "install_page": false,
     "repo": "BaaRai/ARTEX",
     "description": "Self-hosted, AI-driven penetration testing platform: a planner splits a goal into tasks, workers run real security tools, and every finding keeps the HTTP traffic that proves it.",
     "version": "v0.7.2",

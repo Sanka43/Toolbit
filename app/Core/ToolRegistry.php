@@ -130,12 +130,15 @@ class ToolRegistry
         return $this->content->fromFile($this->path()."/{$tool->slug}/{$page}.md");
     }
 
-    /** @return list<string> supporting page slugs (all *.md except index) */
+    /** @return list<string> supporting page slugs (all *.md except index; how-to-install only while install_page is on) */
     public function supportingPages(Tool $tool): array
     {
         $pages = [];
         foreach (glob($this->path()."/{$tool->slug}/*.md") ?: [] as $file) {
             $name = basename($file, '.md');
+            if ($name === 'how-to-install' && $tool->install_page === false) {
+                continue;
+            }
             if ($name !== 'index' && preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/', $name)) {
                 $pages[] = $name;
             }

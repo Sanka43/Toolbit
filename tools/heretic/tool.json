@@ -3,6 +3,7 @@
     "slug": "heretic",
     "category": "developer-tools",
     "status": "published",
+    "install_page": false,
     "repo": "p-e-w/heretic",
     "description": "Command-line tool that changes how a language model behaves without retraining it: fewer refusals, less slop or sycophancy, shorter answers. The project is archived.",
     "homepage": "https://heretic-project.org",

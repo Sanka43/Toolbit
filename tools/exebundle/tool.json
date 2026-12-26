@@ -3,6 +3,7 @@
     "slug": "exebundle",
     "category": "system-utilities",
     "status": "published",
+    "install_page": false,
     "repo": "fmuecke/ExeBundle",
     "description": "Windows tool that packs an application and its files into one self-contained portable executable, with no installer or MSI.",
     "version": "v0.94",

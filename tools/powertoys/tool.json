@@ -3,6 +3,7 @@
     "slug": "powertoys",
     "category": "system-utilities",
     "status": "published",
+    "install_page": false,
     "repo": "microsoft/PowerToys",
     "description": "Free, open-source set of Windows utilities from Microsoft, including FancyZones, PowerToys Run, Color Picker, PowerRename and more.",
     "version": "v0.102.3290",

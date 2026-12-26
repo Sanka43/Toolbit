@@ -106,6 +106,9 @@ class ToolManifest
         if (isset($m['license_file']) && (! is_string($m['license_file']) || ! preg_match('#^[A-Za-z0-9._-]+(/[A-Za-z0-9._-]+)*$#', $m['license_file']) || str_contains($m['license_file'], '..') || mb_strlen($m['license_file']) > 100)) {
             $e[] = 'license_file must be a relative repo file path (letters, digits, . _ - /; max 100)';
         }
+        if (isset($m['install_page']) && ! is_bool($m['install_page'])) {
+            $e[] = 'install_page must be true or false';
+        }
         if (isset($m['featured']) && ! is_bool($m['featured'])) {
             $e[] = 'featured must be true or false';
         }
@@ -242,6 +245,7 @@ class ToolManifest
             'platforms' => array_values(array_unique($platforms)),
             'features' => $m['features'] ?? [],
             'screenshots' => $m['screenshots'] ?? [],
+            'install_page' => $m['install_page'] ?? true,
             'featured' => $m['featured'] ?? false,
             'sort_order' => $m['sort_order'] ?? 0,
         ];

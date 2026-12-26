@@ -49,12 +49,13 @@ class SiteController extends Controller
             'q' => $q,
             'tools' => $tools,
             'hasTools' => $this->tools->hasPublished(),
+            'intro' => $q === '' ? $this->content->get('hubs/all-tools') : null,
         ]);
     }
 
     public function categoryIndex(): View
     {
-        return view('pages.categories', ['categories' => $this->publishedCategories()]);
+        return view('pages.categories', ['categories' => $this->publishedCategories(), 'intro' => $this->content->get('hubs/categories')]);
     }
 
     public function category(string $slug): View

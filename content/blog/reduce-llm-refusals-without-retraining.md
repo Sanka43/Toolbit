@@ -8,7 +8,7 @@ updated_at: 2026-12-22
 tool: heretic
 ---
 
-Heretic is a command-line tool that modifies a language model's behavior without training. The repository is **archived** (a banner on the README points to issue 601 for details), so expect no further updates. This overview is compiled from the README, not tested. See the [Heretic page](/heretic) and [how to install](/heretic/how-to-install).
+Heretic is a command-line tool that modifies a language model's behavior without training. The repository is **archived** (a banner on the README points to issue 601 for details), so expect no further updates. This overview is compiled from the README, not tested. See the [Heretic page](/heretic) and [how to install](/heretic#install).
 
 ## What it does
 

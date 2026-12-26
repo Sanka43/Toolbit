@@ -3,6 +3,7 @@
     "slug": "idevice-pair",
     "category": "mobile-tools",
     "status": "published",
+    "install_page": false,
     "repo": "jkcoxson/idevice_pair",
     "description": "Small desktop app that generates an iPhone or iPad pairing file and saves it for apps such as SideStore and StikDebug. Windows, macOS and Linux.",
     "version": "v1.2.0",
