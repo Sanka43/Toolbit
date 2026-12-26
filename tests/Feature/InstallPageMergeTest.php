@@ -60,3 +60,14 @@ it('shows hub intros on categories and all-tools but not on search results', fun
     $this->get('/all-tools')->assertOk()->assertSee('This is the full list of tools on Toolbit');
     $this->get('/all-tools?q=android')->assertOk()->assertDontSee('This is the full list of tools on Toolbit');
 });
+
+it('renders each hub intro exactly once', function (string $url, string $phrase) {
+    $html = $this->get($url)->assertOk()->getContent();
+    expect(substr_count($html, $phrase))->toBe(1);
+})->with([
+    ['/categories', 'The categories below group those tools'],
+    ['/all-tools', 'This is the full list of tools on Toolbit'],
+    ['/games', 'Lutris is a Linux launcher that installs and runs games'],
+    ['/developer-tools', 'This category lists open-source tools for programmers'],
+    ['/network-tools', 'Send files to nearby devices'],
+]);

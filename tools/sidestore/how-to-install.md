@@ -25,7 +25,7 @@ These steps cover version 0.7.0-alpha. Get the app file only from the [official 
 
 ## Check it worked
 
-With LocalDevVPN connected, open SideStore's **My Apps** tab and tap the refresh button. If SideStore shows a new expiry date about seven days ahead, installing and refreshing both work.
+With LocalDevVPN connected, open SideStore's **My Apps** tab and tap the refresh button. If the refresh completes without an error, installing and refreshing both work.
 
 ## Free account limits
 

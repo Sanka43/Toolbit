@@ -32,7 +32,7 @@ With Magisk in Recovery, root is active only when you boot through the recovery 
 
 ## Check it worked
 
-Open the Magisk app after the reboot. If it asks for an environment fix, tap it and let the phone restart once more. The **Magisk** card should then show an installed version instead of "N/A".
+Open the Magisk app after the reboot. If it asks for an environment fix, tap it and let the phone restart once more.
 
 ## Samsung devices
 

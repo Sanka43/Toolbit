@@ -27,12 +27,11 @@ Some patched apps need a companion app such as GmsCore to sign in with a Google 
 
 ## Check it worked
 
-The patched app appears in your app drawer and on the manager's dashboard. Open it and check the features you patched in, for example the patch's own settings screen.
+The patched app appears in your app drawer and in the manager's **Apps** tab. Open it and check the features you patched in, for example the patch's own settings screen.
 
 ## Troubleshooting
 
 - **Patching fails or the patched app crashes:** update ReVanced Manager, reset the safeguard settings under **Settings → Advanced**, reset or correct the patch options, and make sure you used a full APK, not a bundle.
-- **Out of memory during patching:** turn on **(Experimental) Run patcher in another process** in settings.
 - **"Patches fail to load":** the patch source is not in the ReVanced API format, or its URL cannot be reached. Check your patch source in settings.
 - **Patching takes very long:** free some storage and memory, close other apps, and wait.
 - **"App not installed":** an existing app with a different signature may be in the way. Uninstall the old patched copy first.
